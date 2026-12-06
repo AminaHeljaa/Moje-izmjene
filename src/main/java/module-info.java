@@ -1,0 +1,8 @@
+module ba.unze.drivedesk.drivedesk {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+
+    opens ba.unze.drivedesk.drivedesk to javafx.fxml;
+    exports ba.unze.drivedesk.drivedesk;
+}
