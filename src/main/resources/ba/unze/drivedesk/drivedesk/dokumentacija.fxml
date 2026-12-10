@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      styleClass="main-content"
+      alignment="CENTER"
+      spacing="8">
+
+    <Label text="Dobrodošli na stranicu dokumentacija" styleClass="page-title"/>
+    <Label text="Sadržaj ove stranice dolazi uskoro." styleClass="page-subtitle"/>
+
+</VBox>
