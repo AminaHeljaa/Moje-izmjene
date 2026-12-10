@@ -15,7 +15,7 @@ public class HelloApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 HelloApplication.class.getResource(
-                        "/ba/unze/drivedesk/drivedesk/dashboard.fxml"
+                        "/ba/unze/drivedesk/drivedesk/login.fxml"
                 )
         );
 
