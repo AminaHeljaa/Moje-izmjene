@@ -1,0 +1,380 @@
+
+/* =====================================================
+   OSNOVNI IZGLED STRANICE
+===================================================== */
+
+.main-content {
+    -fx-background-color: #F5F6FA;
+    -fx-font-family: "Segoe UI";
+}
+
+.ispiti-body {
+    -fx-background-color: transparent;
+}
+
+/* =====================================================
+   NASLOV I BROJ ISPITA
+===================================================== */
+
+.page-heading {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #25243A;
+}
+
+.count-badge {
+    -fx-background-color: #F0ECFB;
+    -fx-background-radius: 15px;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 11px;
+}
+
+/* =====================================================
+   GLAVNA DUGMAD
+===================================================== */
+
+.action-button {
+    -fx-background-color: white;
+    -fx-text-fill: #55546A;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E7E6EF;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 13px;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #F5F2FC;
+    -fx-border-color: #CFC2EF;
+    -fx-text-fill: #6540C9;
+}
+
+.action-primary {
+    -fx-background-color: #6540C9;
+    -fx-border-color: #6540C9;
+    -fx-text-fill: white;
+}
+
+.action-primary:hover {
+    -fx-background-color: #5230B3;
+    -fx-border-color: #5230B3;
+    -fx-text-fill: white;
+}
+
+.action-primary-icon {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.action-icon {
+    -fx-fill: #77748B;
+    -fx-stroke: #77748B;
+    -fx-stroke-width: 0.5px;
+}
+
+.action-primary .action-icon {
+    -fx-fill: white;
+    -fx-stroke: white;
+}
+
+.clear-button {
+    -fx-background-color: #F1EFF7;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 11px;
+    -fx-padding: 10px 15px;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #E8E1FA;
+}
+
+/* =====================================================
+   FILTERI I PRETRAGA
+===================================================== */
+
+.filter-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11px;
+    -fx-border-color: #ECECF2;
+    -fx-border-radius: 11px;
+    -fx-padding: 13px 15px;
+}
+
+.filter-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #77768A;
+}
+
+.filter-search,
+.filter-combo,
+.filter-date {
+    -fx-background-color: #FAFAFC;
+    -fx-border-color: #E9E9F0;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-font-size: 10px;
+    -fx-pref-height: 35px;
+}
+
+.filter-search {
+    -fx-padding: 0 10px;
+    -fx-prompt-text-fill: #A4A4B2;
+}
+
+.filter-search:focused,
+.filter-combo:focused,
+.filter-date:focused {
+    -fx-border-color: #9B83E0;
+    -fx-background-color: white;
+}
+
+.filter-combo .list-cell,
+.filter-date .text-field {
+    -fx-font-size: 10px;
+    -fx-text-fill: #55546A;
+}
+
+.filter-combo .arrow {
+    -fx-background-color: #77768A;
+}
+
+.filter-combo .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #E9E9F0;
+}
+
+.filter-combo .list-cell:hover {
+    -fx-background-color: #F1EDFB;
+    -fx-text-fill: #6540C9;
+}
+
+.filter-date .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.filter-date .arrow {
+    -fx-background-color: #77768A;
+}
+
+/* =====================================================
+   LIJEVE STATISTIČKE KARTICE
+===================================================== */
+
+.side-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #ECECF2;
+    -fx-border-radius: 12px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(35,35,70,0.035), 10, 0, 0, 2);
+}
+
+.side-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29283D;
+}
+
+.donut-value {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6540C9;
+}
+
+.donut-caption {
+    -fx-font-size: 10px;
+    -fx-text-fill: #9998A8;
+}
+
+.summary-row {
+    -fx-padding: 5px 0;
+    -fx-border-color: transparent transparent #F0F0F4 transparent;
+}
+
+.summary-row-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #77768A;
+}
+
+.summary-row-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29283D;
+}
+
+.dot-green {
+    -fx-text-fill: #35A879;
+    -fx-font-size: 12px;
+}
+
+.dot-red {
+    -fx-text-fill: #E36B75;
+    -fx-font-size: 12px;
+}
+
+.dot-orange {
+    -fx-text-fill: #E99A3D;
+    -fx-font-size: 12px;
+}
+
+.summary-title {
+    -fx-font-size: 10px;
+    -fx-text-fill: #9291A3;
+}
+
+.summary-value {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29283D;
+}
+
+/* =====================================================
+   KOLONE ISPITA
+===================================================== */
+
+.exam-column {
+    -fx-background-color: white;
+    -fx-background-radius: 11px;
+    -fx-border-color: #ECECF2;
+    -fx-border-radius: 11px;
+    -fx-padding: 0;
+}
+
+.column-header {
+    -fx-padding: 13px 12px;
+    -fx-background-radius: 11px 11px 0 0;
+    -fx-border-color: transparent transparent #EEEEF3 transparent;
+}
+
+.header-orange {
+    -fx-background-color: #FFF9F0;
+}
+
+.header-green {
+    -fx-background-color: #F0FAF5;
+}
+
+.header-red {
+    -fx-background-color: #FFF4F5;
+}
+
+.column-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #39384D;
+}
+
+.column-count {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55546A;
+}
+
+.column-body {
+    -fx-background-color: transparent;
+    -fx-padding: 12px;
+}
+
+.table-empty-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #77768A;
+}
+
+.table-empty-description {
+    -fx-font-size: 10px;
+    -fx-text-fill: #A1A0AF;
+}
+
+/* =====================================================
+   KARTICE ISPITA - ZA BUDUĆE PODATKE
+===================================================== */
+
+.exam-card {
+    -fx-background-color: #FCFCFE;
+    -fx-background-radius: 9px;
+    -fx-border-color: #EEEEF3;
+    -fx-border-radius: 9px;
+    -fx-padding: 11px;
+}
+
+.exam-card:hover {
+    -fx-background-color: #F8F5FE;
+    -fx-border-color: #DCD2F4;
+}
+
+.cell-name {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333248;
+}
+
+.cell-muted {
+    -fx-font-size: 10px;
+    -fx-text-fill: #9291A3;
+}
+
+.cell-text {
+    -fx-font-size: 10px;
+    -fx-text-fill: #55546A;
+}
+
+.category-chip {
+    -fx-background-color: #F0ECFB;
+    -fx-background-radius: 5px;
+    -fx-padding: 4px 7px;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6540C9;
+}
+
+.pill {
+    -fx-background-radius: 12px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.pill-green {
+    -fx-background-color: #E7F7EF;
+    -fx-text-fill: #299768;
+}
+
+.pill-red {
+    -fx-background-color: #FCEAEC;
+    -fx-text-fill: #D75D68;
+}
+
+.row-icon-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #77768A;
+    -fx-cursor: hand;
+}
+
+.row-menu-button {
+    -fx-font-size: 15px;
+}
+
+.row-icon-button:hover {
+    -fx-background-color: #F0ECFB;
+    -fx-background-radius: 6px;
+}
+
+/* =====================================================
+   OPĆI IZGLED TEKSTA
+===================================================== */
+
+.label {
+    -fx-font-smoothing-type: gray;
+}

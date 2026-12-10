@@ -1,0 +1,405 @@
+
+/* =========================================
+   DRIVEDESK - INSTRUKTOR DASHBOARD
+   Usklađen dizajn sa administratorskim dashboardom
+   ========================================= */
+
+
+/* GLAVNI SIDEBAR */
+
+.sidebar {
+    -fx-background-color: #19172F;
+    -fx-padding: 0 0 15 0;
+}
+
+
+/* LOGO */
+
+.logo-container {
+    -fx-border-color: transparent transparent #35324D transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+
+/* NAVIGACIJA */
+
+.navigation {
+    -fx-padding: 12 9 0 9;
+}
+
+.nav-item {
+    -fx-padding: 11 12 11 12;
+    -fx-spacing: 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: #302C4D;
+}
+
+.nav-item.active {
+    -fx-background-color: #6540C9;
+}
+
+.nav-label {
+    -fx-text-fill: #E2DFED;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.active .nav-label {
+    -fx-text-fill: white;
+}
+
+
+/* ODJAVA */
+
+.logout-item {
+    -fx-padding: 13 21 10 21;
+    -fx-spacing: 12;
+    -fx-cursor: hand;
+}
+
+.logout-item:hover {
+    -fx-background-color: #302C4D;
+}
+
+
+/* DESNI DIO */
+
+.main-content {
+    -fx-background-color: #F5F6FA;
+}
+
+.dashboard-body {
+    -fx-padding: 24 30 40 30;
+}
+
+
+/* ZAGLAVLJE */
+
+.header {
+    -fx-background-color: white;
+    -fx-padding: 20 30 20 30;
+    -fx-border-color: transparent transparent #E8E9F0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #6B6F85;
+    -fx-font-size: 13px;
+}
+
+
+/* PRETRAGA */
+
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 10;
+    -fx-padding: 0 14 0 14;
+    -fx-spacing: 10;
+    -fx-pref-width: 340;
+    -fx-min-width: 340;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+}
+
+.search-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1B1A2E;
+    -fx-prompt-text-fill: #6B6F85;
+    -fx-highlight-fill: #6540C9;
+}
+
+
+/* OBAVIJESTI */
+
+.icon-button {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 10;
+    -fx-min-width: 40;
+    -fx-pref-width: 40;
+    -fx-max-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: #F5F6FA;
+}
+
+.notification-dot {
+    -fx-background-color: #EF4444;
+    -fx-background-radius: 10;
+    -fx-min-width: 8;
+    -fx-pref-width: 8;
+    -fx-max-width: 8;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+}
+
+
+/* PROFIL */
+
+.profile-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 10;
+    -fx-padding: 0 14 0 8;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+    -fx-cursor: hand;
+}
+
+.profile-box:hover {
+    -fx-background-color: #F5F6FA;
+}
+
+.profile-name {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.profile-role {
+    -fx-text-fill: #6B6F85;
+    -fx-font-size: 11px;
+}
+
+
+/* STATISTIČKE KARTICE */
+
+.stat-card {
+    -fx-background-radius: 12, 0 0 12 12;
+    -fx-background-insets: 0, 5 0 0 0;
+    -fx-padding: 15 16 9 16;
+    -fx-spacing: 4;
+    -fx-min-height: 126;
+    -fx-pref-height: 126;
+    -fx-max-height: 126;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.08), 12, 0, 0, 3);
+}
+
+/* Prva boja = gornji dio, druga = bijela kartica */
+
+.stat-purple {
+    -fx-background-color: #7C3AED, white;
+}
+
+.stat-blue {
+    -fx-background-color: #4F8DE8, white;
+}
+
+.stat-orange {
+    -fx-background-color: #F5A524, white;
+}
+
+.stat-violet {
+    -fx-background-color: #A855F7, white;
+}
+
+.stat-title {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.stat-footer {
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+    -fx-max-height: 26;
+}
+
+
+/* IKONE STATISTIČKIH KARTICA */
+
+.stat-icon-box {
+    -fx-background-radius: 9;
+    -fx-min-width: 32;
+    -fx-pref-width: 32;
+    -fx-max-width: 32;
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-max-height: 32;
+}
+
+.icon-purple {
+    -fx-background-color: #7C3AED;
+}
+
+.icon-blue {
+    -fx-background-color: #4F8DE8;
+}
+
+.icon-orange {
+    -fx-background-color: #F5A524;
+}
+
+.icon-violet {
+    -fx-background-color: #A855F7;
+}
+
+
+/* OZNAKE */
+
+.stat-badge {
+    -fx-background-radius: 6;
+    -fx-padding: 3 8 3 8;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.badge-purple {
+    -fx-background-color: #EDE7FB;
+    -fx-text-fill: #6540C9;
+}
+
+.badge-green {
+    -fx-background-color: #DCF5E5;
+    -fx-text-fill: #1E8E4E;
+}
+
+.stat-note {
+    -fx-text-fill: #6B6F85;
+    -fx-font-size: 11px;
+}
+
+
+/* ZAJEDNIČKI PANELI */
+
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-padding: 15 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
+}
+
+.panel-title {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.panel-subtitle {
+    -fx-text-fill: #777B8D;
+    -fx-font-size: 10px;
+}
+
+.panel-link {
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+
+/* TABELA ČASOVA */
+
+.schedule-header {
+    -fx-padding: 8 5 8 5;
+    -fx-background-color: #FAFAFC;
+    -fx-border-color: transparent transparent #E9EAF0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.schedule-header .label {
+    -fx-text-fill: #343447;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+
+/* PRAZNA TABELA */
+
+.empty-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #EEF0F4 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.empty-title {
+    -fx-text-fill: #55596B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.empty-description {
+    -fx-text-fill: #9699A7;
+    -fx-font-size: 10px;
+}
+
+
+/* BRZE AKCIJE */
+
+.quick-button {
+    -fx-background-color: white;
+    -fx-border-color: #DADCE5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #29283A;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 8 7 8;
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-max-height: 32;
+    -fx-cursor: hand;
+}
+
+.quick-button:hover {
+    -fx-background-color: #F6F4FC;
+    -fx-border-color: #BDB0E8;
+}
+
+.quick-primary {
+    -fx-background-color: #6540C9;
+    -fx-border-color: #6540C9;
+    -fx-text-fill: white;
+}
+
+.quick-primary:hover {
+    -fx-background-color: #5634B4;
+}
+
+.quick-blue {
+    -fx-background-color: #4F8DE8;
+    -fx-border-color: #4F8DE8;
+    -fx-text-fill: white;
+}
+
+.quick-blue:hover {
+    -fx-background-color: #3979D5;
+}
+
+
+/* PODSJETNICI */
+
+.reminders-panel {
+    -fx-background-color: #FAFAFC;
+    -fx-background-radius: 9;
+    -fx-padding: 12;
+}

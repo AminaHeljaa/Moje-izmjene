@@ -1,0 +1,375 @@
+/* ===== Stranica INSTRUKTORI (samo sadržaj, bez sidebara i zaglavlja) ===== */
+
+.main-content {
+    -fx-background-color: #F5F6FA;
+}
+
+.instruktori-body {
+    -fx-background-color: #F5F6FA;
+    -fx-padding: 8 12 8 12;
+}
+
+/* ========== NASLOV + AKCIJE ========== */
+.page-heading {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.count-badge {
+    -fx-background-color: #ECEDF3;
+    -fx-background-radius: 7;
+    -fx-text-fill: #55596B;
+    -fx-font-size: 12px;
+    -fx-padding: 3 9 3 9;
+}
+
+.action-button {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 9;
+    -fx-text-fill: #29283A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 14 0 14;
+    -fx-graphic-text-gap: 8;
+    -fx-min-height: 38;
+    -fx-pref-height: 38;
+    -fx-max-height: 38;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #F6F4FC;
+    -fx-border-color: #BDB0E8;
+}
+
+.action-primary {
+    -fx-background-color: #6540C9;
+    -fx-border-color: #6540C9;
+    -fx-text-fill: white;
+}
+
+.action-primary:hover {
+    -fx-background-color: #5634B4;
+    -fx-border-color: #5634B4;
+}
+
+.action-primary-icon {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.action-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #29283A;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ========== FILTERI ========== */
+.filter-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
+}
+
+.filter-label {
+    -fx-text-fill: #343447;
+    -fx-font-size: 11px;
+}
+
+.filter-search {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 9;
+    -fx-padding: 0 12 0 12;
+    -fx-font-size: 12px;
+    -fx-min-height: 36;
+    -fx-pref-height: 36;
+    -fx-max-height: 36;
+    -fx-prompt-text-fill: #8A8DA0;
+    -fx-text-fill: #1B1A2E;
+}
+
+.filter-search:focused {
+    -fx-border-color: #6540C9;
+}
+
+.filter-combo,
+.filter-date {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 9;
+    -fx-font-size: 12px;
+    -fx-min-height: 36;
+    -fx-pref-height: 36;
+    -fx-max-height: 36;
+    -fx-cursor: hand;
+}
+
+.filter-combo:focused,
+.filter-date:focused {
+    -fx-border-color: #6540C9;
+    -fx-background-insets: 0;
+}
+
+.filter-combo > .list-cell {
+    -fx-text-fill: #1B1A2E;
+    -fx-padding: 0 0 0 12;
+    -fx-background-color: transparent;
+}
+
+.filter-combo > .arrow-button,
+.filter-date > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 6;
+}
+
+.filter-combo > .arrow-button > .arrow,
+.filter-date > .arrow-button > .arrow {
+    -fx-background-color: #6B6F85;
+}
+
+.filter-date > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0 0 0 12;
+    -fx-font-size: 12px;
+    -fx-text-fill: #1B1A2E;
+    -fx-prompt-text-fill: #8A8DA0;
+}
+
+.clear-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6B6F85;
+    -fx-font-size: 12px;
+    -fx-padding: 0 6 0 6;
+    -fx-min-height: 36;
+    -fx-pref-height: 36;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-text-fill: #6540C9;
+}
+
+/* ========== KARTICE SA BROJEVIMA ========== */
+.summary-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-padding: 10 16 10 16;
+    -fx-spacing: 2;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
+}
+
+.summary-title {
+    -fx-text-fill: #55596B;
+    -fx-font-size: 12px;
+}
+
+.summary-value {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* ========== TABELA ========== */
+.table-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
+}
+
+.table-header {
+    -fx-padding: 12 18 12 18;
+    -fx-background-color: #FAFAFC;
+    -fx-background-radius: 11 11 0 0;
+    -fx-border-color: transparent transparent #E9EAF0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-header .label {
+    -fx-text-fill: #343447;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.table-body {
+    -fx-background-color: white;
+}
+
+.table-empty-title {
+    -fx-text-fill: #55596B;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.table-empty-description {
+    -fx-text-fill: #9699A7;
+    -fx-font-size: 12px;
+}
+
+/* ----- Redovi (za kad se poveže baza) ----- */
+.table-row {
+    -fx-padding: 8 18 8 18;
+    -fx-alignment: center-left;
+    -fx-border-color: transparent transparent #EEF0F4 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row:hover {
+    -fx-background-color: #FAF9FE;
+}
+
+.cell-name {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cell-text {
+    -fx-text-fill: #343447;
+    -fx-font-size: 12px;
+}
+
+.cell-muted {
+    -fx-text-fill: #8A8DA0;
+    -fx-font-size: 11px;
+}
+
+.category-chip {
+    -fx-background-color: #ECEDF3;
+    -fx-background-radius: 6;
+    -fx-text-fill: #343447;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8 3 8;
+}
+
+.pill {
+    -fx-background-radius: 7;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+}
+
+.pill-green  { -fx-background-color: #DCF5E5; -fx-text-fill: #1E8E4E; }
+.pill-orange { -fx-background-color: #FDEFCF; -fx-text-fill: #B7791F; }
+.pill-blue   { -fx-background-color: #DCE9FB; -fx-text-fill: #2F6FD0; }
+.pill-purple { -fx-background-color: #EDE7FB; -fx-text-fill: #6540C9; }
+.pill-red    { -fx-background-color: #FCE1E4; -fx-text-fill: #D03A4A; }
+.pill-gray   { -fx-background-color: #ECEDF3; -fx-text-fill: #55596B; }
+
+.drive-progress {
+    -fx-pref-height: 5;
+    -fx-accent: #6540C9;
+}
+
+.drive-progress > .track {
+    -fx-background-color: #E9EAF0;
+    -fx-background-radius: 3;
+    -fx-background-insets: 0;
+}
+
+.drive-progress > .bar {
+    -fx-background-radius: 3;
+    -fx-background-insets: 0;
+    -fx-padding: 2.5;
+}
+
+.row-icon-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 8;
+    -fx-text-fill: #343447;
+    -fx-font-size: 12px;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.row-icon-button:hover {
+    -fx-background-color: #F6F4FC;
+    -fx-border-color: #BDB0E8;
+}
+
+.row-menu-button > .arrow-button {
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-min-width: 0;
+    -fx-max-width: 0;
+}
+
+.row-menu-button > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+/* ========== PAGINACIJA ========== */
+.table-footer {
+    -fx-padding: 10 18 10 18;
+    -fx-border-color: #E9EAF0 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-text {
+    -fx-text-fill: #55596B;
+    -fx-font-size: 12px;
+}
+
+.page-nav {
+    -fx-background-color: transparent;
+    -fx-text-fill: #55596B;
+    -fx-font-size: 12px;
+    -fx-padding: 6 8 6 8;
+    -fx-cursor: hand;
+}
+
+.page-nav:hover {
+    -fx-text-fill: #6540C9;
+}
+
+.page-nav:disabled {
+    -fx-opacity: 0.45;
+}
+
+.page-number {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7;
+    -fx-text-fill: #343447;
+    -fx-font-size: 12px;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.page-number:hover {
+    -fx-background-color: #F1EDFB;
+}
+
+.page-active,
+.page-active:hover {
+    -fx-background-color: #6540C9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.per-page-combo {
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-max-height: 32;
+}

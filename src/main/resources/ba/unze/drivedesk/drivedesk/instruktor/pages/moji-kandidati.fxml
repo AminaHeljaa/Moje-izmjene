@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      styleClass="main-content"
+      stylesheets="@../css/moji-kandidati.css">
+
+    <VBox styleClass="kandidati-body" spacing="12"
+          VBox.vgrow="ALWAYS" minHeight="0">
+
+        <!-- NASLOV I GLAVNA AKCIJA -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+
+            <Label text="Moji kandidati" styleClass="page-heading"/>
+            <Label text="(0 ukupno)" styleClass="count-badge"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="＋ Dodaj kandidata"
+                    styleClass="action-button, action-primary"/>
+
+        </HBox>
+
+        <!-- PRETRAGA I FILTERI -->
+        <HBox styleClass="filter-card"
+              spacing="12"
+              alignment="BOTTOM_LEFT">
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Pretraga" styleClass="filter-label"/>
+                <TextField promptText="Pretraži kandidata..."
+                           styleClass="filter-search"/>
+            </VBox>
+
+            <VBox spacing="4" prefWidth="110">
+                <Label text="Kategorija" styleClass="filter-label"/>
+                <ComboBox promptText="Sve"
+                          styleClass="filter-combo"
+                          maxWidth="Infinity">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Sve"/>
+                            <String fx:value="A"/>
+                            <String fx:value="B"/>
+                            <String fx:value="C"/>
+                            <String fx:value="C1"/>
+                            <String fx:value="D"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
+
+            <VBox spacing="4" prefWidth="155">
+                <Label text="Status obuke" styleClass="filter-label"/>
+                <ComboBox promptText="Svi statusi"
+                          styleClass="filter-combo"
+                          maxWidth="Infinity">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Svi statusi"/>
+                            <String fx:value="Teorijska obuka"/>
+                            <String fx:value="Aktivan - Vožnja"/>
+                            <String fx:value="Spreman za ispit"/>
+                            <String fx:value="Položio"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
+
+            <VBox spacing="4" prefWidth="145">
+                <Label text="Datum upisa" styleClass="filter-label"/>
+                <DatePicker promptText="Odaberi datum"
+                            styleClass="filter-date"
+                            maxWidth="Infinity"/>
+            </VBox>
+
+            <Button text="Primijeni"
+                    styleClass="action-button"/>
+
+            <Button text="Očisti"
+                    styleClass="clear-button"/>
+
+        </HBox>
+
+        <!-- STATISTIKA -->
+        <HBox spacing="12">
+
+            <VBox styleClass="summary-card"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label text="Ukupno kandidata" styleClass="summary-title"/>
+                <Label text="0" styleClass="summary-value"/>
+            </VBox>
+
+            <VBox styleClass="summary-card"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label text="Aktivni u vožnji" styleClass="summary-title"/>
+                <Label text="0" styleClass="summary-value"/>
+            </VBox>
+
+            <VBox styleClass="summary-card"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label text="Teorijska obuka" styleClass="summary-title"/>
+                <Label text="0" styleClass="summary-value"/>
+            </VBox>
+
+            <VBox styleClass="summary-card"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label text="Položili ispit" styleClass="summary-title"/>
+                <Label text="0" styleClass="summary-value"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- TABELA -->
+        <VBox styleClass="table-card"
+              VBox.vgrow="ALWAYS"
+              minHeight="0">
+
+            <GridPane styleClass="table-header" hgap="10">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="21"/>
+                    <ColumnConstraints percentWidth="15"/>
+                    <ColumnConstraints percentWidth="10"/>
+                    <ColumnConstraints percentWidth="13"/>
+                    <ColumnConstraints percentWidth="13"/>
+                    <ColumnConstraints percentWidth="17"/>
+                    <ColumnConstraints percentWidth="11"/>
+                </columnConstraints>
+
+                <Label text="Kandidat" GridPane.columnIndex="0"/>
+                <Label text="JMBG" GridPane.columnIndex="1"/>
+                <Label text="Kategorija" GridPane.columnIndex="2"/>
+                <Label text="Teorija" GridPane.columnIndex="3"/>
+                <Label text="Vožnja" GridPane.columnIndex="4"/>
+                <Label text="Status" GridPane.columnIndex="5"/>
+                <Label text="Akcije" GridPane.columnIndex="6"
+                       GridPane.halignment="RIGHT"/>
+
+            </GridPane>
+
+            <VBox styleClass="table-body"
+                  VBox.vgrow="ALWAYS"
+                  alignment="CENTER">
+
+                <VBox alignment="CENTER" spacing="6"
+                      VBox.vgrow="ALWAYS">
+                    <Label text="Nema još kandidata"
+                           styleClass="table-empty-title"/>
+                    <Label text="Kandidati će biti prikazani nakon povezivanja baze podataka."
+                           styleClass="table-empty-description"/>
+                </VBox>
+
+            </VBox>
+
+            <!-- PAGINACIJA -->
+            <HBox styleClass="table-footer"
+                  alignment="CENTER_LEFT">
+
+                <Label text="Prikazano 0 od 0 kandidata"
+                       styleClass="footer-text"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER" spacing="6">
+                    <Button text="‹ Prethodna"
+                            styleClass="page-nav"
+                            disable="true"/>
+                    <Button text="1"
+                            styleClass="page-number, page-active"/>
+                    <Button text="Sljedeća ›"
+                            styleClass="page-nav"
+                            disable="true"/>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_RIGHT" spacing="8">
+                    <Label text="Prikaži po stranici:"
+                           styleClass="footer-text"/>
+                    <ComboBox value="10"
+                              styleClass="filter-combo, per-page-combo"
+                              prefWidth="72">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="5"/>
+                                <String fx:value="10"/>
+                                <String fx:value="25"/>
+                                <String fx:value="50"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                </HBox>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</VBox>

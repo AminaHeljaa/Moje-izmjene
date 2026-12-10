@@ -1,14 +1,272 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
 
+<!-- Stranica ISPITI - samo sadržaj (sidebar i zaglavlje ostaju u glavnom prozoru). Bez skrolanja. -->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       styleClass="main-content"
-      alignment="CENTER"
-      spacing="8">
+      stylesheets="@css/ispiti.css">
 
-    <Label text="Dobrodošli na stranicu Ispiti" styleClass="page-title"/>
-    <Label text="Sadržaj ove stranice dolazi uskoro." styleClass="page-subtitle"/>
+    <VBox styleClass="ispiti-body" spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
+
+        <!-- NASLOV + GLAVNE AKCIJE (F07, F08, F14) -->
+        <HBox alignment="CENTER_LEFT" spacing="10" minHeight="-Infinity">
+            <Label text="Ispiti" styleClass="page-heading"/>
+            <Label text="(0 ukupno)" styleClass="count-badge"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="newExamButton" styleClass="action-button, action-primary" minWidth="-Infinity">
+                <graphic>
+                    <Label text="＋" styleClass="action-primary-icon"/>
+                </graphic>
+                <text>Novi ispitni termin</text>
+            </Button>
+
+            <Button fx:id="recordResultButton" text="Evidentiraj rezultat" styleClass="action-button" minWidth="-Infinity">
+                <graphic>
+                    <SVGPath styleClass="action-icon"
+                             content="M2.5 8.5 L6 12 L13.5 4"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="pdfButton" text="PDF izvještaj" styleClass="action-button" minWidth="-Infinity">
+                <graphic>
+                    <SVGPath styleClass="action-icon"
+                             content="M3.5 1.5 H9.5 L12.5 4.5 V14.5 H3.5 Z M9.5 1.5 V4.5 H12.5 M5.5 8 H10.5 M5.5 10.5 H10.5"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="exportButton" text="Izvoz" styleClass="action-button" minWidth="-Infinity">
+                <graphic>
+                    <SVGPath styleClass="action-icon"
+                             content="M8 1.5 V10 M4.5 6.5 L8 10 L11.5 6.5 M2 12 V14 H14 V12"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- PRETRAGA I FILTRIRANJE (F09) -->
+        <HBox styleClass="filter-card" spacing="10" alignment="BOTTOM_LEFT" minHeight="-Infinity">
+
+            <TextField fx:id="searchField"
+                       promptText="Pretraži kandidata..."
+                       styleClass="filter-search"
+                       HBox.hgrow="ALWAYS"
+                       minWidth="110"
+                       prefWidth="190"/>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="100" prefWidth="140">
+                <Label text="Vrsta ispita" styleClass="filter-label"/>
+                <ComboBox fx:id="typeFilter" promptText="Sve vrste" styleClass="filter-combo"
+                          maxWidth="Infinity" minWidth="0">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Sve vrste"/>
+                            <String fx:value="Teorijski"/>
+                            <String fx:value="Praktični"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="80" prefWidth="100">
+                <Label text="Kategorija" styleClass="filter-label"/>
+                <ComboBox fx:id="categoryFilter" promptText="Sve" styleClass="filter-combo"
+                          maxWidth="Infinity" minWidth="0">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Sve"/>
+                            <String fx:value="A"/>
+                            <String fx:value="B"/>
+                            <String fx:value="C"/>
+                            <String fx:value="C1"/>
+                            <String fx:value="D"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="100" prefWidth="125">
+                <Label text="Datum od" styleClass="filter-label"/>
+                <DatePicker fx:id="dateFromFilter" promptText="Odaberi datum" styleClass="filter-date"
+                            maxWidth="Infinity" minWidth="0"/>
+            </VBox>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="100" prefWidth="125">
+                <Label text="Datum do" styleClass="filter-label"/>
+                <DatePicker fx:id="dateToFilter" promptText="Odaberi datum" styleClass="filter-date"
+                            maxWidth="Infinity" minWidth="0"/>
+            </VBox>
+
+            <Button fx:id="applyFiltersButton" text="Primijeni" styleClass="action-button" minWidth="-Infinity">
+                <graphic>
+                    <SVGPath styleClass="action-icon"
+                             content="M2 2.5 H14 L9.5 8.2 V13.5 L6.5 12 V8.2 Z"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="clearFiltersButton" text="Očisti" styleClass="clear-button" minWidth="-Infinity"/>
+
+        </HBox>
+
+        <!-- GLAVNI DIO: LIJEVO STATISTIKA, DESNO TRI KOLONE ISPITA -->
+        <HBox spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
+
+            <!-- ===== LIJEVO: PROLAZNOST + PREGLED (F10) ===== -->
+            <VBox spacing="12" minWidth="230" prefWidth="240" maxWidth="240">
+
+                <VBox styleClass="side-card" spacing="10" alignment="TOP_LEFT" minHeight="-Infinity">
+                    <Label text="Statistika prolaznosti" styleClass="side-title"/>
+
+                    <StackPane minHeight="120" prefHeight="120">
+                        <Circle radius="48" fill="TRANSPARENT" stroke="#E9EAF0" strokeWidth="12"/>
+                        <VBox alignment="CENTER" spacing="1">
+                            <Label fx:id="passRateLabel" text="0%" styleClass="donut-value"/>
+                            <Label text="Prolaznost" styleClass="donut-caption"/>
+                        </VBox>
+                    </StackPane>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-green"/>
+                        <Label text="Položili" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="passedLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-red"/>
+                        <Label text="Pali" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="failedLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-orange"/>
+                        <Label text="Zakazani" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="scheduledLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="side-card" spacing="10" VBox.vgrow="ALWAYS" minHeight="0">
+                    <Label text="Pregled" styleClass="side-title"/>
+
+                    <VBox spacing="2">
+                        <Label text="Ispiti ove sedmice" styleClass="summary-title"/>
+                        <Label fx:id="weekExamsLabel" text="0" styleClass="summary-value"/>
+                    </VBox>
+
+                    <VBox spacing="2">
+                        <Label text="Prosječan broj bodova (teorija)" styleClass="summary-title"/>
+                        <Label fx:id="avgScoreLabel" text="0" styleClass="summary-value"/>
+                    </VBox>
+
+                    <VBox spacing="2">
+                        <Label text="Spremni za ispit" styleClass="summary-title"/>
+                        <Label fx:id="readyLabel" text="0" styleClass="summary-value"/>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+
+            <!-- ===== DESNO: KOLONE ZAKAZANI / POLOŽILI / PALI (F07) ===== -->
+            <HBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="0">
+
+                <!-- ZAKAZANI -->
+                <VBox styleClass="exam-column" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" minHeight="0">
+                    <HBox styleClass="column-header, header-orange" alignment="CENTER_LEFT" spacing="8" minHeight="-Infinity">
+                        <Label text="●" styleClass="dot-orange"/>
+                        <Label text="Zakazani ispiti" styleClass="column-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="scheduledCount" text="0" styleClass="column-count"/>
+                    </HBox>
+
+                    <!-- Kartice zakazanih ispita se dodaju u scheduledList kad se poveže baza -->
+                    <VBox fx:id="scheduledList" styleClass="column-body" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
+                        <VBox fx:id="scheduledEmpty" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
+                            <Label text="Nema zakazanih ispita" styleClass="table-empty-title"/>
+                            <Label text="Zakažite novi ispitni termin." styleClass="table-empty-description"/>
+                        </VBox>
+
+                        <!--
+                        PRIMJER KARTICE ISPITA (za kasnije, kad se poveže baza) - kopirati u kod kontrolera:
+
+                        <VBox styleClass="exam-card" spacing="6">
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label text="Emir Hadžić" styleClass="cell-name"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="B" styleClass="category-chip"/>
+                            </HBox>
+                            <Label text="Teorijski ispit • 2. pokušaj" styleClass="cell-muted"/>
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label text="15. 12. 2026. u 10:00" styleClass="cell-text"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="82 / 100 bodova" styleClass="pill, pill-green"/>
+                                <MenuButton text="⋯" styleClass="row-icon-button, row-menu-button">
+                                    <items>
+                                        <MenuItem text="Evidentiraj rezultat"/>
+                                        <MenuItem text="Uredi termin"/>
+                                        <MenuItem text="Obriši"/>
+                                    </items>
+                                </MenuButton>
+                            </HBox>
+                        </VBox>
+                        -->
+                    </VBox>
+                </VBox>
+
+                <!-- POLOŽILI -->
+                <VBox styleClass="exam-column" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" minHeight="0">
+                    <HBox styleClass="column-header, header-green" alignment="CENTER_LEFT" spacing="8" minHeight="-Infinity">
+                        <Label text="●" styleClass="dot-green"/>
+                        <Label text="Položili" styleClass="column-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="passedCount" text="0" styleClass="column-count"/>
+                    </HBox>
+
+                    <VBox fx:id="passedList" styleClass="column-body" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
+                        <VBox fx:id="passedEmpty" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
+                            <Label text="Nema položenih ispita" styleClass="table-empty-title"/>
+                            <Label text="Rezultati će se prikazati ovdje." styleClass="table-empty-description"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+                <!-- PALI -->
+                <VBox styleClass="exam-column" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" minHeight="0">
+                    <HBox styleClass="column-header, header-red" alignment="CENTER_LEFT" spacing="8" minHeight="-Infinity">
+                        <Label text="●" styleClass="dot-red"/>
+                        <Label text="Pali / ponavljanje" styleClass="column-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="failedCount" text="0" styleClass="column-count"/>
+                    </HBox>
+
+                    <VBox fx:id="failedList" styleClass="column-body" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
+                        <VBox fx:id="failedEmpty" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
+                            <Label text="Nema palih ispita" styleClass="table-empty-title"/>
+                            <Label text="Rezultati će se prikazati ovdje." styleClass="table-empty-description"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+
+        </HBox>
+
+    </VBox>
 
 </VBox>

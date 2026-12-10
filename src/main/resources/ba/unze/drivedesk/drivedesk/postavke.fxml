@@ -1,14 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Stranica POSTAVKE - lista opcija (sidebar i zaglavlje ostaju u glavnom prozoru). -->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       styleClass="main-content"
-      alignment="CENTER"
-      spacing="8">
+      stylesheets="@css/postavke.css">
 
-    <Label text="Dobrodošli na stranicu postavke" styleClass="page-title"/>
-    <Label text="Sadržaj ove stranice dolazi uskoro." styleClass="page-subtitle"/>
+    <VBox styleClass="settings-body" spacing="5" VBox.vgrow="ALWAYS" minHeight="0">
+
+        <Label text="Postavke" styleClass="page-heading"/>
+
+        <Label text="Račun" styleClass="section-title"/>
+        <VBox styleClass="options-card" minHeight="-Infinity">
+            <HBox styleClass="option-row" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Uredi profil" styleClass="option-title"/>
+                    <Label text="Ime i prezime, korisničko ime i e-mail" styleClass="option-desc"/>
+                </VBox>
+                <Button fx:id="editProfileButton" text="›" styleClass="option-arrow"/>
+            </HBox>
+            <HBox styleClass="option-row, option-row-last" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Promijeni lozinku" styleClass="option-title"/>
+                    <Label text="Postavite novu lozinku za prijavu" styleClass="option-desc"/>
+                </VBox>
+                <Button fx:id="changePasswordButton" text="›" styleClass="option-arrow"/>
+            </HBox>
+        </VBox>
+
+        <Label text="Autoškola" styleClass="section-title"/>
+        <VBox styleClass="options-card" minHeight="-Infinity">
+            <HBox styleClass="option-row, option-row-last" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Podaci o autoškoli" styleClass="option-title"/>
+                    <Label text="Naziv, adresa i kontakt telefon" styleClass="option-desc"/>
+                </VBox>
+                <Button fx:id="schoolInfoButton" text="›" styleClass="option-arrow"/>
+            </HBox>
+        </VBox>
+
+        <Label text="Aplikacija" styleClass="section-title"/>
+        <VBox styleClass="options-card" minHeight="-Infinity">
+            <HBox styleClass="option-row" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Jezik" styleClass="option-title"/>
+                    <Label text="Jezik korisničkog sučelja" styleClass="option-desc"/>
+                </VBox>
+                <ComboBox fx:id="languageCombo" promptText="Bosanski" styleClass="option-combo" prefWidth="140">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Bosanski"/>
+                            <String fx:value="English"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+            <HBox styleClass="option-row" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="E-mail obavijesti" styleClass="option-title"/>
+                    <Label text="Primajte obavijesti o važnim promjenama" styleClass="option-desc"/>
+                </VBox>
+                <CheckBox fx:id="emailNotificationsCheck" styleClass="option-switch" selected="true"/>
+            </HBox>
+            <HBox styleClass="option-row, option-row-last" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Podsjetnici za ispite i časove" styleClass="option-title"/>
+                    <Label text="Obavijest prije zakazanog termina" styleClass="option-desc"/>
+                </VBox>
+                <CheckBox fx:id="examRemindersCheck" styleClass="option-switch" selected="true"/>
+            </HBox>
+        </VBox>
+
+        <Label text="Podaci" styleClass="section-title"/>
+        <VBox styleClass="options-card" minHeight="-Infinity">
+            <HBox styleClass="option-row" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Napravi sigurnosnu kopiju" styleClass="option-title"/>
+                    <Label text="Sačuvajte kopiju baze podataka" styleClass="option-desc"/>
+                </VBox>
+                <Button fx:id="backupButton" text="Napravi kopiju" styleClass="action-button"/>
+            </HBox>
+            <HBox styleClass="option-row, option-row-last" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Vrati iz kopije" styleClass="option-title"/>
+                    <Label text="Vratite podatke iz sačuvane datoteke" styleClass="option-desc"/>
+                </VBox>
+                <Button fx:id="restoreButton" text="Vrati" styleClass="action-button"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
 
 </VBox>

@@ -1,5 +1,4 @@
 package ba.unze.drivedesk.drivedesk;
-
 import javafx.application.Application;
 
 public class Launcher {

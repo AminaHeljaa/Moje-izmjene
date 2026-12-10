@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="page-scroll"
+            stylesheets="@../css/evidencija-casova.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <VBox spacing="22" styleClass="page-container">
+
+        <padding>
+            <Insets top="28" right="32" bottom="30" left="32"/>
+        </padding>
+
+        <!-- NASLOV -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Evidencija časova" styleClass="page-title"/>
+                <Label text="Pregled i evidencija održanih časova vožnje"
+                       styleClass="page-subtitle"/>
+            </VBox>
+
+            <Button text="+ Evidentiraj čas"
+                    styleClass="primary-button"/>
+
+        </HBox>
+
+
+        <!-- STATISTIKA -->
+        <GridPane hgap="16" vgap="16">
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox styleClass="stat-card" spacing="10"
+                  GridPane.columnIndex="0">
+
+                <Label text="ODRŽANI ČASOVI" styleClass="stat-caption"/>
+                <Label text="0" styleClass="stat-number"/>
+                <Label text="Ukupno evidentirano" styleClass="stat-description"/>
+
+            </VBox>
+
+            <VBox styleClass="stat-card" spacing="10"
+                  GridPane.columnIndex="1">
+
+                <Label text="OVAJ MJESEC" styleClass="stat-caption"/>
+                <Label text="0" styleClass="stat-number"/>
+                <Label text="Održanih časova" styleClass="stat-description"/>
+
+            </VBox>
+
+            <VBox styleClass="stat-card" spacing="10"
+                  GridPane.columnIndex="2">
+
+                <Label text="UKUPNO SATI" styleClass="stat-caption"/>
+                <Label text="0 h" styleClass="stat-number"/>
+                <Label text="Provedeno u vožnji" styleClass="stat-description"/>
+
+            </VBox>
+
+            <VBox styleClass="stat-card" spacing="10"
+                  GridPane.columnIndex="3">
+
+                <Label text="KANDIDATI" styleClass="stat-caption"/>
+                <Label text="0" styleClass="stat-number"/>
+                <Label text="Sa evidentiranim časovima" styleClass="stat-description"/>
+
+            </VBox>
+
+        </GridPane>
+
+
+        <!-- MJESEČNI PREGLED -->
+        <HBox spacing="18" alignment="CENTER_LEFT">
+
+            <VBox styleClass="monthly-card" spacing="15"
+                  HBox.hgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Mjesečni pregled"
+                               styleClass="section-title"/>
+                        <Label text="Vaša aktivnost tokom tekućeg mjeseca"
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Label text="Ovaj mjesec"
+                           styleClass="month-badge"/>
+                </HBox>
+
+                <HBox spacing="25" alignment="CENTER_LEFT">
+
+                    <VBox spacing="5">
+                        <Label text="Evidentirani časovi"
+                               styleClass="progress-caption"/>
+                        <Label text="0 časova"
+                               styleClass="progress-value"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <VBox spacing="5" alignment="CENTER_RIGHT">
+                        <Label text="Ukupno trajanje"
+                               styleClass="progress-caption"/>
+                        <Label text="0 sati"
+                               styleClass="progress-value"/>
+                    </VBox>
+
+                </HBox>
+
+                <ProgressBar progress="0"
+                             maxWidth="Infinity"
+                             styleClass="monthly-progress"/>
+
+                <Label text="Časovi će se prikazivati nakon povezivanja evidencije."
+                       styleClass="progress-note"/>
+
+            </VBox>
+
+
+            <!-- INFORMACIJA -->
+            <VBox styleClass="info-card"
+                  spacing="12"
+                  prefWidth="245"
+                  minWidth="245">
+
+                <Label text="✦" styleClass="info-icon"/>
+                <Label text="Važna napomena"
+                       styleClass="info-title"/>
+
+                <Label text="Redovno evidentirajte održane časove kako biste imali tačan pregled obuke svakog kandidata."
+                       wrapText="true"
+                       styleClass="info-text"/>
+
+            </VBox>
+
+        </HBox>
+
+
+        <!-- TABELA I FILTERI -->
+        <VBox styleClass="table-section" spacing="18">
+
+            <HBox alignment="CENTER_LEFT">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Historija časova"
+                           styleClass="section-title"/>
+                    <Label text="Pregled svih prethodno održanih časova"
+                           styleClass="section-subtitle"/>
+                </VBox>
+
+                <Label text="0 zapisa"
+                       styleClass="record-badge"/>
+            </HBox>
+
+
+            <!-- FILTERI -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+
+                <TextField promptText="Pretraži kandidata..."
+                           styleClass="search-field"
+                           HBox.hgrow="ALWAYS"/>
+
+                <ComboBox promptText="Kategorija"
+                          prefWidth="145"
+                          styleClass="filter-field"/>
+
+                <ComboBox promptText="Vrsta časa"
+                          prefWidth="145"
+                          styleClass="filter-field"/>
+
+                <DatePicker promptText="Od datuma"
+                            prefWidth="145"
+                            styleClass="filter-field"/>
+
+                <Button text="Očisti"
+                        styleClass="clear-button"/>
+
+            </HBox>
+
+
+            <!-- TABELA -->
+            <TableView styleClass="lesson-table"
+                       prefHeight="330">
+
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="12">
+                        <Label text="▤" styleClass="empty-icon"/>
+                        <Label text="Nema evidentiranih časova"
+                               styleClass="empty-title"/>
+                        <Label text="Ovdje će biti prikazani svi održani časovi."
+                               styleClass="empty-description"/>
+                    </VBox>
+                </placeholder>
+
+                <columns>
+
+                    <TableColumn text="DATUM" prefWidth="100"/>
+                    <TableColumn text="KANDIDAT" prefWidth="155"/>
+                    <TableColumn text="KATEGORIJA" prefWidth="100"/>
+                    <TableColumn text="VRSTA ČASA" prefWidth="115"/>
+                    <TableColumn text="VRIJEME" prefWidth="105"/>
+                    <TableColumn text="TRAJANJE" prefWidth="90"/>
+                    <TableColumn text="NAPOMENA" prefWidth="155"/>
+                    <TableColumn text="AKCIJE" prefWidth="75"/>
+
+                </columns>
+
+            </TableView>
+
+
+            <!-- DONJI DIO -->
+            <HBox alignment="CENTER_LEFT">
+
+                <Label text="Prikazano 0 od 0 zapisa"
+                       styleClass="pagination-info"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="‹"
+                        styleClass="pagination-button"
+                        disable="true"/>
+
+                <Label text="1"
+                       styleClass="current-page"/>
+
+                <Button text="›"
+                        styleClass="pagination-button"
+                        disable="true"/>
+
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</ScrollPane>
