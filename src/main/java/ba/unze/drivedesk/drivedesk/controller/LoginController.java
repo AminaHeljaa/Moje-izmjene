@@ -24,6 +24,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 
+import ba.unze.drivedesk.drivedesk.service.UserSession;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -198,17 +199,25 @@ public class LoginController implements Initializable {
 
             if ("ADMIN".equals(role)) {
 
-                openDashboard(
+                boolean opened = openDashboard(
                         "/ba/unze/drivedesk/drivedesk/dashboard.fxml",
                         "DriveDesk - Administratorska kontrolna ploča"
                 );
 
+                if (opened) {
+                    UserSession.setCurrentUser(user);
+                }
+
             } else if ("EMPLOYEE".equals(role)) {
 
-                openDashboard(
+                boolean opened = openDashboard(
                         "/ba/unze/drivedesk/drivedesk/instruktor/IDashboard.fxml",
                         "DriveDesk - Instruktorska kontrolna ploča"
                 );
+
+                if (opened) {
+                    UserSession.setCurrentUser(user);
+                }
 
             } else {
 
@@ -240,7 +249,7 @@ public class LoginController implements Initializable {
         );
     }
 
-    private void openDashboard(String fxmlPath, String title) {
+    private boolean openDashboard(String fxmlPath, String title) {
 
         URL resource = getClass().getResource(fxmlPath);
 
@@ -252,8 +261,7 @@ public class LoginController implements Initializable {
                     "FXML datoteka nije pronađena: " + fxmlPath
             );
 
-            return;
-        }
+            return false;        }
 
         try {
 
@@ -266,7 +274,7 @@ public class LoginController implements Initializable {
             stage.setTitle(title);
             stage.setScene(new Scene(root));
             stage.show();
-
+            return true;
         } catch (IOException | RuntimeException e) {
 
             showAlert(
@@ -275,6 +283,7 @@ public class LoginController implements Initializable {
                     "Nije moguće otvoriti početni ekran: "
                             + e.getMessage()
             );
+            return false;
         }
     }
 

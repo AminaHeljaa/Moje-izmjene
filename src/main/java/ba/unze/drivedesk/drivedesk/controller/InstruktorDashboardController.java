@@ -8,7 +8,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
-
+import ba.unze.drivedesk.drivedesk.service.UserSession;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 public class InstruktorDashboardController {
 
     @FXML
@@ -112,6 +115,30 @@ public class InstruktorDashboardController {
             contentArea.getChildren().setAll(page);
 
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void handleLogout() {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/ba/unze/drivedesk/drivedesk/login.fxml"
+                    )
+            );
+
+            Parent loginRoot = loader.load();
+
+            Stage stage = (Stage) contentArea.getScene().getWindow();
+
+            UserSession.clear();
+
+            stage.setTitle("DriveDesk - Prijava");
+            stage.setScene(new Scene(loginRoot));
+            stage.show();
+
+        } catch (IOException | RuntimeException e) {
             e.printStackTrace();
         }
     }

@@ -16,7 +16,10 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
+import ba.unze.drivedesk.drivedesk.service.UserSession;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 public class DashboardController {
 
     @FXML private VBox reminderForm;
@@ -132,5 +135,30 @@ public class DashboardController {
     private void setVisible(Node node, boolean visible) {
         node.setVisible(visible);
         node.setManaged(visible);
+    }
+
+    @FXML
+    private void handleLogout() {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/ba/unze/drivedesk/drivedesk/login.fxml"
+                    )
+            );
+
+            Parent loginRoot = loader.load();
+
+            Stage stage = (Stage) contentArea.getScene().getWindow();
+
+            UserSession.clear();
+
+            stage.setTitle("DriveDesk - Prijava");
+            stage.setScene(new Scene(loginRoot));
+            stage.show();
+
+        } catch (IOException | RuntimeException e) {
+            e.printStackTrace();
+        }
     }
 }

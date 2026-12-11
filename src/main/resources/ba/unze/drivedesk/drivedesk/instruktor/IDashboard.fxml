@@ -159,7 +159,8 @@
             <VBox VBox.vgrow="ALWAYS"/>
 
             <HBox alignment="CENTER_LEFT"
-                  styleClass="logout-item">
+                  styleClass="logout-item"
+                  onMouseClicked="#handleLogout">
 
                 <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
                     <image>
