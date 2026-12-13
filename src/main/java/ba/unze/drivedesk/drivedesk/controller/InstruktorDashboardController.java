@@ -37,6 +37,9 @@ public class InstruktorDashboardController {
     private HBox navExams;
 
     @FXML
+    private HBox navPayments;
+
+    @FXML
     private HBox navDocuments;
 
     @FXML
@@ -51,6 +54,7 @@ public class InstruktorDashboardController {
         navSchedule.getStyleClass().remove("active");
         navLessons.getStyleClass().remove("active");
         navExams.getStyleClass().remove("active");
+        navPayments.getStyleClass().remove("active");
         navDocuments.getStyleClass().remove("active");
         navSettings.getStyleClass().remove("active");
 
@@ -91,6 +95,12 @@ public class InstruktorDashboardController {
     }
 
     @FXML
+    private void showPayments() {
+        setActive(navPayments);
+        loadPage("/ba/unze/drivedesk/drivedesk/uplate.fxml");
+    }
+
+    @FXML
     private void showDocuments() {
         setActive(navDocuments);
         loadPage("dokumentacija.fxml");
@@ -107,7 +117,9 @@ public class InstruktorDashboardController {
     private void loadPage(String fileName) {
 
         try {
-            String path = "/ba/unze/drivedesk/drivedesk/instruktor/pages/" + fileName;
+            String path = fileName.startsWith("/")
+                    ? fileName
+                    : "/ba/unze/drivedesk/drivedesk/instruktor/pages/" + fileName;
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
             Parent page = loader.load();

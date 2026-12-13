@@ -20,7 +20,7 @@
         <HBox alignment="CENTER_LEFT" spacing="12">
             <VBox spacing="4">
                 <Label text="Evidencija uplata" styleClass="page-title"/>
-                <Label text="Pregled i unos uplata kandidata" styleClass="page-subtitle"/>
+                <Label text="Pregled uplata kandidata" styleClass="page-subtitle"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
             <Button fx:id="newPaymentButton" text="+ Nova uplata"
@@ -85,7 +85,7 @@
                 <placeholder>
                     <VBox alignment="CENTER" spacing="8">
                         <Label text="Nema evidentiranih uplata" styleClass="empty-title"/>
-                        <Label text="Dodajte novu uplatu da biste je prikazali ovdje."
+                        <Label text="Uplate će se prikazati ovdje kada budu evidentirane."
                                styleClass="empty-description"/>
                     </VBox>
                 </placeholder>

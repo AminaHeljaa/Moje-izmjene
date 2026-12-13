@@ -123,6 +123,21 @@
                     <Label text="Ispiti" styleClass="nav-label"/>
                 </HBox>
 
+                <!-- UPLATE -->
+                <HBox fx:id="navPayments"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showPayments">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/uplate.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Uplate" styleClass="nav-label"/>
+                </HBox>
+
                 <!-- DOKUMENTACIJA -->
                 <HBox fx:id="navDocuments"
                       alignment="CENTER_LEFT"
