@@ -1,0 +1,227 @@
+.payments-page {
+    -fx-background-color: #F5F6FA;
+    -fx-font-family: "Segoe UI";
+}
+
+.payments-body {
+    -fx-padding: 22px 26px 20px 26px;
+    -fx-background-color: transparent;
+}
+
+.page-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #25243A;
+}
+
+.page-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #9292A5;
+}
+
+.primary-button {
+    -fx-background-color: #6540C9;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(101,64,201,0.18), 8, 0, 0, 2);
+}
+
+.primary-button:hover {
+    -fx-background-color: #5230B3;
+}
+
+.statistics-row {
+    -fx-pref-height: 100px;
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11px;
+    -fx-border-color: #ECECF2;
+    -fx-border-radius: 11px;
+    -fx-padding: 13px 16px;
+    -fx-spacing: 4px;
+    -fx-effect: dropshadow(gaussian, rgba(37,36,58,0.055), 12, 0, 0, 3);
+}
+
+.stat-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #858599;
+}
+
+.stat-number {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29283D;
+}
+
+.stat-description {
+    -fx-font-size: 10px;
+    -fx-text-fill: #A1A1B0;
+}
+
+.filter-card,
+.table-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11px;
+    -fx-border-color: #ECECF2;
+    -fx-border-radius: 11px;
+    -fx-effect: dropshadow(gaussian, rgba(37,36,58,0.045), 10, 0, 0, 2);
+}
+
+.filter-card {
+    -fx-padding: 12px 15px;
+}
+
+.filter-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #77768A;
+}
+
+.search-field,
+.filter-date {
+    -fx-background-color: #FAFAFC;
+    -fx-border-color: #E9E9F0;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-font-size: 11px;
+    -fx-pref-height: 35px;
+}
+
+.search-field:focused,
+.filter-date:focused {
+    -fx-border-color: #9B83E0;
+    -fx-background-color: white;
+}
+
+.search-field {
+    -fx-padding: 0 10px;
+    -fx-prompt-text-fill: #A4A4B2;
+}
+
+.filter-date {
+    -fx-pref-width: 135px;
+}
+
+.clear-button {
+    -fx-background-color: #F1EFF7;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 11px;
+    -fx-padding: 10px 13px;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #E8E1FA;
+}
+
+.table-card {
+    -fx-padding: 0;
+}
+
+.table-heading {
+    -fx-padding: 15px 17px;
+    -fx-border-color: transparent transparent #EEEEF3 transparent;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29283D;
+}
+
+.pagination-info {
+    -fx-font-size: 10px;
+    -fx-text-fill: #9998A8;
+}
+
+.payments-table {
+    -fx-background-color: white;
+    -fx-background-radius: 0 0 11px 11px;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: #F0F0F4;
+    -fx-padding: 0 8px 8px 8px;
+}
+
+.payments-table .column-header-background {
+    -fx-background-color: #F8F7FB;
+}
+
+.payments-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 39px;
+    -fx-border-color: transparent transparent #EEEEF3 transparent;
+}
+
+.payments-table .column-header .label {
+    -fx-text-fill: #77768A;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.payments-table .table-cell {
+    -fx-font-size: 11px;
+    -fx-text-fill: #48475B;
+    -fx-padding: 9px 8px;
+    -fx-border-color: transparent transparent #F1F1F5 transparent;
+}
+
+.payments-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 40px;
+}
+
+.payments-table .table-row-cell:filled:hover {
+    -fx-background-color: #F9F7FE;
+}
+
+.payments-table .table-row-cell:filled:selected {
+    -fx-background-color: #F0ECFB;
+}
+
+.payments-table .table-row-cell:filled:selected .text {
+    -fx-fill: #6540C9;
+}
+
+.empty-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55546A;
+}
+
+.empty-description {
+    -fx-font-size: 10px;
+    -fx-text-fill: #A1A0AF;
+}
+
+.delete-button {
+    -fx-background-color: #FCEAEC;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #D75D68;
+    -fx-font-size: 10px;
+    -fx-padding: 5px 8px;
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #F7D8DC;
+}
+
+.delete-button:focused,
+.primary-button:focused,
+.clear-button:focused {
+    -fx-border-color: #9B83E0;
+}
+
+.validation-error {
+    -fx-text-fill: #C62828;
+    -fx-font-size: 11px;
+}
