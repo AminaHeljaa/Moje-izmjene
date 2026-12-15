@@ -1,95 +1,547 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="ba.unze.drivedesk.drivedesk.controller.PaymentController"
-      styleClass="payments-page"
-      stylesheets="@css/uplate.css"
-      spacing="16">
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ba.unze.drivedesk.drivedesk.controller.PaymentController"
+           styleClass="payments-page"
+           stylesheets="@css/uplate.css"
+           maxWidth="Infinity"
+           maxHeight="Infinity">
 
-    <VBox styleClass="payments-body" spacing="16" VBox.vgrow="ALWAYS">
-        <HBox alignment="CENTER_LEFT" spacing="12">
-            <VBox spacing="4">
-                <Label text="Evidencija uplata" styleClass="page-title"/>
-                <Label text="Pregled uplata kandidata" styleClass="page-subtitle"/>
-            </VBox>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="newPaymentButton" text="+ Nova uplata"
-                    visible="false" managed="false"
-                    onAction="#showNewPaymentDialog"
-                    styleClass="primary-button"/>
-        </HBox>
+    <!-- GLAVNI SADRŽAJ MODULA UPLATE -->
+    <VBox fx:id="mainPageContent" styleClass="payments-body" spacing="14" maxWidth="Infinity" maxHeight="Infinity">
 
+        <!-- HERO HEADER BANNER -->
+        <StackPane fx:id="heroBannerCard" styleClass="hero-banner">
+            <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                <Circle radius="95" layoutX="760" layoutY="-10" styleClass="hero-decor-circle-1"/>
+                <Circle radius="58" layoutX="870" layoutY="72" styleClass="hero-decor-circle-2"/>
+                <Circle radius="42" layoutX="110" layoutY="88" styleClass="hero-decor-circle-3"/>
+            </Pane>
+
+            <HBox alignment="CENTER_LEFT" spacing="14" styleClass="hero-banner-content">
+                <StackPane styleClass="hero-icon-emblem">
+                    <SVGPath content="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                             styleClass="hero-emblem-svg" scaleX="0.95" scaleY="0.95"/>
+                </StackPane>
+
+                <VBox spacing="4">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="pageTitleLabel" text="Evidencija uplata" styleClass="hero-title"/>
+                        <Label fx:id="roleChipLabel" text="ADMIN" styleClass="hero-role-chip"/>
+                    </HBox>
+                    <Label fx:id="pageSubtitleLabel"
+                           text="Finansijski pregled svih transakcija, naplate školarina i statusa kandidata"
+                           styleClass="hero-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="newPaymentButton"
+                        text="+ Nova uplata"
+                        visible="false"
+                        managed="false"
+                        onAction="#showNewPaymentDialog"
+                        styleClass="hero-cta-button"/>
+            </HBox>
+        </StackPane>
+
+        <!-- VIBRANT GRADIENT KPI SUMMARY STRIP -->
         <HBox spacing="14" styleClass="statistics-row">
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
-                <Label text="UKUPNO UPLATA" styleClass="stat-label"/>
-                <Label fx:id="paymentsCountLabel" text="0 uplata" styleClass="stat-number"/>
-                <Label text="Broj evidentiranih transakcija" styleClass="stat-description"/>
-            </VBox>
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
-                <Label text="UKUPNO NAPLAĆENO" styleClass="stat-label"/>
-                <Label fx:id="totalAmountLabel" text="0,00 KM" styleClass="stat-number"/>
-                <Label text="Zbir svih uplata" styleClass="stat-description"/>
-            </VBox>
-            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
-                <Label text="UPLATE OVAJ MJESEC" styleClass="stat-label"/>
-                <Label fx:id="monthAmountLabel" text="0,00 KM" styleClass="stat-number"/>
-                <Label text="Ukupno u tekućem mjesecu" styleClass="stat-description"/>
-            </VBox>
+
+            <!-- KPI 1: UKUPNO UPLAĆENO (Emerald/Teal) -->
+            <StackPane fx:id="kpiTotalCard" styleClass="kpi-card, kpi-card-emerald"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="250" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="215" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="UKUPNO UPLAĆENO" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle">
+                            <SVGPath content="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                                     styleClass="kpi-svg-white" scaleX="0.7" scaleY="0.7"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="totalAmountLabel" text="0,00 KM" styleClass="kpi-number"/>
+                    <Label fx:id="paymentsCountLabel" text="0 evidentiranih uplata" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
+
+            <!-- KPI 2: NA ČEKANJU (Warm Amber/Orange) -->
+            <StackPane fx:id="kpiPendingCard" styleClass="kpi-card, kpi-card-amber"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="250" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="215" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="NA ČEKANJU" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle">
+                            <SVGPath content="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                     styleClass="kpi-svg-white" scaleX="0.72" scaleY="0.72"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="pendingAmountLabel" text="0,00 KM" styleClass="kpi-number"/>
+                    <Label fx:id="pendingDescriptionLabel" text="Preostali iznos školarina" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
+
+            <!-- KPI 3: UPLATE OVOG MJESECA (Electric Indigo/Purple) -->
+            <StackPane fx:id="kpiMonthCard" styleClass="kpi-card, kpi-card-indigo"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="250" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="215" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="UPLATE OVOG MJESECA" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle">
+                            <SVGPath content="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                     styleClass="kpi-svg-white" scaleX="0.68" scaleY="0.68"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="monthAmountLabel" text="0,00 KM" styleClass="kpi-number"/>
+                    <Label fx:id="monthDescriptionLabel" text="0 transakcija u tekućem mjesecu" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
         </HBox>
 
-        <HBox styleClass="filter-card" spacing="10" alignment="CENTER_LEFT">
-            <TextField fx:id="searchField"
-                       promptText="Pretraži kandidata ili opis..."
-                       styleClass="search-field"
-                       HBox.hgrow="ALWAYS"/>
+        <!-- INSTRUKTOR SEKCIJA: HORIZONTALNI KARUSEL NAPRETKA ŠKOLARINA -->
+        <VBox fx:id="instructorProgressSection"
+              styleClass="progress-section-card"
+              spacing="10"
+              visible="false"
+              managed="false">
+            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="progress-section-header">
+                <VBox spacing="2">
+                    <Label text="Moji kandidati — Napredak školarine" styleClass="section-title"/>
+                    <Label fx:id="instructorProgressSubtitle"
+                           text="Kliknite na karticu kandidata za brzo filtriranje uplata"
+                           styleClass="section-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="resetCandidateFilterButton"
+                        text="Svi kandidati"
+                        onAction="#resetCandidateCarouselFilter"
+                        styleClass="reset-candidate-pill, reset-candidate-pill-active"/>
+                <Label fx:id="instructorCollectionPill" text="Naplata: 0%" styleClass="collection-pill"/>
+                <HBox spacing="5" alignment="CENTER">
+                    <Button fx:id="carouselPrevButton"
+                            text="&lt;"
+                            onAction="#scrollCarouselLeft"
+                            styleClass="carousel-nav-btn"/>
+                    <Button fx:id="carouselNextButton"
+                            text="&gt;"
+                            onAction="#scrollCarouselRight"
+                            styleClass="carousel-nav-btn"/>
+                </HBox>
+            </HBox>
+            <ScrollPane fx:id="candidateProgressScroll"
+                        styleClass="progress-scroll"
+                        fitToHeight="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="NEVER"
+                        minHeight="110"
+                        prefHeight="116"
+                        maxHeight="122">
+                <HBox fx:id="candidateProgressList"
+                      spacing="12"
+                      alignment="CENTER_LEFT"
+                      styleClass="progress-list-container"/>
+            </ScrollPane>
+        </VBox>
+
+        <!-- FILTER & SEARCH BAR -->
+        <HBox fx:id="filterCard" styleClass="filter-card" spacing="10" alignment="BOTTOM_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Pretraga" styleClass="filter-label"/>
+                <HBox fx:id="searchInputBox" styleClass="search-box-inline" alignment="CENTER_LEFT" spacing="8">
+                    <SVGPath content="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                             styleClass="search-svg" scaleX="0.65" scaleY="0.65"/>
+                    <TextField fx:id="searchField"
+                               promptText="Pretraži kandidata, JMBG ili opis..."
+                               styleClass="search-field"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="instructorFilterBox" spacing="4">
+                <Label text="Instruktor" styleClass="filter-label"/>
+                <ComboBox fx:id="instructorFilter" promptText="Svi instruktori" styleClass="filter-combo"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Status" styleClass="filter-label"/>
+                <ComboBox fx:id="statusFilter" promptText="Svi statusi" styleClass="filter-combo-sm"/>
+            </VBox>
+
             <VBox spacing="4">
                 <Label text="Datum od" styleClass="filter-label"/>
                 <DatePicker fx:id="dateFromFilter" promptText="Od" styleClass="filter-date"/>
             </VBox>
+
             <VBox spacing="4">
                 <Label text="Datum do" styleClass="filter-label"/>
                 <DatePicker fx:id="dateToFilter" promptText="Do" styleClass="filter-date"/>
             </VBox>
-            <Button text="Očisti filtere"
+
+            <Button text="Očisti"
                     onAction="#clearFilters"
                     styleClass="clear-button"/>
         </HBox>
 
-        <VBox styleClass="table-card" spacing="0" VBox.vgrow="ALWAYS">
-            <HBox styleClass="table-heading" alignment="CENTER_LEFT" spacing="8">
-                <Label text="Evidentirane uplate" styleClass="section-title"/>
+        <!-- TABELA UPLATA -->
+        <VBox fx:id="tableCard" styleClass="table-card" spacing="0" VBox.vgrow="ALWAYS">
+            <HBox styleClass="table-heading" alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="1">
+                    <Label text="Evidentirane uplate" styleClass="section-title"/>
+                    <Label fx:id="tableHintLabel"
+                           text="Kliknite Detalji za pregled računa, Uredi za izmjenu ili Obriši za uklanjanje"
+                           styleClass="table-hint"/>
+                </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="paginationInfo" text="Prikazano 0 od 0 uplata"
-                       styleClass="pagination-info"/>
+                <Label fx:id="paginationInfo" text="Prikazano 0 od 0 uplata" styleClass="pagination-info"/>
             </HBox>
-            <TableView fx:id="paymentsTable" styleClass="payments-table"
-                       VBox.vgrow="ALWAYS">
+
+            <TableView fx:id="paymentsTable" styleClass="payments-table" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
                 <columns>
-                    <TableColumn fx:id="candidateColumn" text="KANDIDAT" prefWidth="220"/>
-                    <TableColumn fx:id="dateColumn" text="DATUM UPLATE" prefWidth="175"/>
-                    <TableColumn fx:id="amountColumn" text="IZNOS" prefWidth="150"/>
-                    <TableColumn fx:id="descriptionColumn" text="OPIS" prefWidth="300"/>
-                    <TableColumn fx:id="actionsColumn" text="AKCIJE" prefWidth="105"
-                                 visible="false"/>
+                    <TableColumn fx:id="candidateColumn" text="KANDIDAT" minWidth="185" prefWidth="215"/>
+                    <TableColumn fx:id="instructorColumn" text="INSTRUKTOR" minWidth="125" prefWidth="145"/>
+                    <TableColumn fx:id="methodColumn" text="NAČIN" minWidth="92" prefWidth="105"/>
+                    <TableColumn fx:id="statusColumn" text="STATUS" minWidth="110" prefWidth="120"/>
+                    <TableColumn fx:id="dateColumn" text="DATUM UPLATE" minWidth="122" prefWidth="136"/>
+                    <TableColumn fx:id="amountColumn" text="IZNOS" minWidth="108" prefWidth="124"/>
+                    <TableColumn fx:id="descriptionColumn" text="OPIS" minWidth="130" prefWidth="165"/>
+                    <TableColumn fx:id="actionsColumn" text="AKCIJE" minWidth="142" prefWidth="152"/>
                 </columns>
                 <placeholder>
-                    <VBox alignment="CENTER" spacing="8">
+                    <VBox alignment="CENTER" spacing="8" styleClass="empty-box">
+                        <StackPane styleClass="empty-icon-circle">
+                            <SVGPath content="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m9-5a9 9 0 11-18 0 9 9 0 0118 0z"
+                                     styleClass="empty-svg" scaleX="0.9" scaleY="0.9"/>
+                        </StackPane>
                         <Label text="Nema evidentiranih uplata" styleClass="empty-title"/>
-                        <Label text="Uplate će se prikazati ovdje kada budu evidentirane."
+                        <Label text="Prilagodite filtere ili dodajte novu uplatu putem dugmeta iznad."
                                styleClass="empty-description"/>
                     </VBox>
                 </placeholder>
             </TableView>
         </VBox>
     </VBox>
-</VBox>
+
+    <!-- ANIMIRANI SLIDE-OVER DRAWER / MODAL OVERLAY -->
+    <StackPane fx:id="drawerOverlay"
+               visible="false"
+               managed="false"
+               maxWidth="Infinity"
+               maxHeight="Infinity">
+
+        <Region fx:id="drawerBackdrop"
+                styleClass="drawer-backdrop"
+                onMouseClicked="#closeOverlay"
+                maxWidth="Infinity"
+                maxHeight="Infinity"/>
+
+        <StackPane alignment="CENTER_RIGHT" pickOnBounds="false">
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <StackPane fx:id="drawerCard"
+                       styleClass="drawer-card"
+                       prefWidth="460"
+                       maxWidth="460"
+                       maxHeight="Infinity">
+
+                <!-- 1. FORMA ZA NOVU UPLATU / UREĐIVANJE -->
+                <VBox fx:id="paymentFormView" spacing="0" styleClass="drawer-inner" maxHeight="Infinity">
+                    <HBox styleClass="drawer-header-gradient" alignment="CENTER_LEFT" spacing="10">
+                        <StackPane styleClass="drawer-header-badge">
+                            <SVGPath content="M12 6v12m6-6H6" styleClass="drawer-badge-svg" scaleX="0.72" scaleY="0.72"/>
+                        </StackPane>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="drawerTitleLabel" text="Nova uplata" styleClass="drawer-title-white"/>
+                            <Label fx:id="drawerSubtitleLabel"
+                                   text="Evidentirajte novu transakciju u sistem"
+                                   styleClass="drawer-subtitle-white"/>
+                        </VBox>
+                        <Button text="✕" onAction="#closeOverlay" styleClass="drawer-close-btn-light"/>
+                    </HBox>
+
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                                styleClass="drawer-scroll" VBox.vgrow="ALWAYS">
+                        <VBox spacing="14" styleClass="drawer-form-body">
+                            <!-- KANDIDAT -->
+                            <VBox spacing="6">
+                                <Label text="Kandidat *" styleClass="form-label"/>
+                                <ComboBox fx:id="candidateComboBox"
+                                          maxWidth="Infinity"
+                                          promptText="Odaberite kandidata"
+                                          styleClass="form-combo"/>
+                                <HBox fx:id="candidateBalanceBox"
+                                      styleClass="balance-hint-box"
+                                      alignment="CENTER_LEFT"
+                                      spacing="8"
+                                      visible="false"
+                                      managed="false">
+                                    <Label fx:id="candidateBalanceHint" text="" styleClass="balance-hint-text" HBox.hgrow="ALWAYS"/>
+                                    <Button fx:id="fillRemainingButton"
+                                            text="Popuni preostalo"
+                                            onAction="#fillRemainingAmount"
+                                            styleClass="chip-action-button"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- IZNOS SA REAL-TIME FORMATIRANJEM -->
+                            <VBox spacing="6">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Iznos uplate *" styleClass="form-label"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="formattedAmountPreview" text="0,00 KM" styleClass="amount-preview-pill"/>
+                                </HBox>
+                                <HBox fx:id="amountInputBox" styleClass="currency-input-box" alignment="CENTER_LEFT" spacing="8">
+                                    <TextField fx:id="amountField"
+                                               promptText="npr. 250,00"
+                                               styleClass="currency-text-field"
+                                               HBox.hgrow="ALWAYS"/>
+                                    <Label text="KM" styleClass="currency-suffix"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- NAČIN PLAĆANJA KARTICE SA SVG IKONAMA -->
+                            <VBox spacing="6">
+                                <Label text="Način plaćanja" styleClass="form-label"/>
+                                <HBox spacing="10">
+                                    <VBox fx:id="methodCashCard"
+                                          styleClass="method-card, method-card-active"
+                                          alignment="CENTER"
+                                          spacing="5"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectCashMethod">
+                                        <StackPane styleClass="method-icon-badge">
+                                            <SVGPath content="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                                                     styleClass="method-svg" scaleX="0.62" scaleY="0.62"/>
+                                        </StackPane>
+                                        <Label text="Gotovina" styleClass="method-title"/>
+                                        <Label text="Blagajna" styleClass="method-sub"/>
+                                    </VBox>
+
+                                    <VBox fx:id="methodBankCard"
+                                          styleClass="method-card"
+                                          alignment="CENTER"
+                                          spacing="5"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectBankMethod">
+                                        <StackPane styleClass="method-icon-badge">
+                                            <SVGPath content="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"
+                                                     styleClass="method-svg" scaleX="0.62" scaleY="0.62"/>
+                                        </StackPane>
+                                        <Label text="Žiralno" styleClass="method-title"/>
+                                        <Label text="Banka" styleClass="method-sub"/>
+                                    </VBox>
+
+                                    <VBox fx:id="methodCardCard"
+                                          styleClass="method-card"
+                                          alignment="CENTER"
+                                          spacing="5"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectCardMethod">
+                                        <StackPane styleClass="method-icon-badge">
+                                            <SVGPath content="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                                                     styleClass="method-svg" scaleX="0.64" scaleY="0.64"/>
+                                        </StackPane>
+                                        <Label text="Kartica" styleClass="method-title"/>
+                                        <Label text="POS terminal" styleClass="method-sub"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- DATUM UPLATE -->
+                            <VBox spacing="6">
+                                <Label text="Datum uplate *" styleClass="form-label"/>
+                                <DatePicker fx:id="paymentDatePicker" maxWidth="Infinity" styleClass="form-date-picker"/>
+                            </VBox>
+
+                            <!-- OPIS -->
+                            <VBox spacing="6">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Opis / napomena" styleClass="form-label"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="descriptionCountLabel" text="0 / 240" styleClass="char-count-label"/>
+                                </HBox>
+                                <TextArea fx:id="descriptionArea"
+                                          promptText="npr. Druga rata za B kategoriju"
+                                          prefRowCount="3"
+                                          wrapText="true"
+                                          styleClass="form-textarea"/>
+                            </VBox>
+
+                            <!-- VALIDACIJA -->
+                            <Label fx:id="formValidationLabel"
+                                   styleClass="validation-error-banner"
+                                   wrapText="true"
+                                   maxWidth="Infinity"
+                                   visible="false"
+                                   managed="false"/>
+                        </VBox>
+                    </ScrollPane>
+
+                    <HBox styleClass="drawer-footer" spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Otkaži" onAction="#closeOverlay" styleClass="secondary-button"/>
+                        <Button fx:id="savePaymentButton"
+                                text="Sačuvaj uplatu"
+                                onAction="#handleSavePayment"
+                                styleClass="primary-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 2. ANIMIRANA POTVRDA USPJEHA SA BURST PRSTENOM I KONFETAMA -->
+                <VBox fx:id="successStateView"
+                      alignment="CENTER"
+                      spacing="16"
+                      visible="false"
+                      managed="false"
+                      styleClass="drawer-inner, success-container">
+                    <StackPane prefWidth="150" prefHeight="150" maxWidth="150" maxHeight="150">
+                        <Pane fx:id="confettiLayer" prefWidth="150" prefHeight="150" mouseTransparent="true"/>
+                        <Circle fx:id="successBurstRingOuter" radius="46" styleClass="success-burst-ring-outer"/>
+                        <Circle fx:id="successBurstRing" radius="44" styleClass="success-burst-ring"/>
+                        <StackPane fx:id="successBadgeContainer" prefWidth="88" prefHeight="88" maxWidth="88" maxHeight="88">
+                            <Circle fx:id="successCircle" radius="43" styleClass="success-circle"/>
+                            <SVGPath fx:id="successCheckmark"
+                                     content="M 24 44 L 37 57 L 62 30"
+                                     styleClass="success-checkmark"/>
+                        </StackPane>
+                    </StackPane>
+                    <Label fx:id="successTitleLabel" text="Uplata uspješno evidentirana!" styleClass="success-title"/>
+                    <Label fx:id="successDetailLabel" text="" styleClass="success-detail" wrapText="true"/>
+                </VBox>
+
+                <!-- 3. DETALJI / RAČUN UPLATE -->
+                <VBox fx:id="receiptView"
+                      spacing="0"
+                      visible="false"
+                      managed="false"
+                      styleClass="drawer-inner"
+                      maxHeight="Infinity">
+                    <HBox styleClass="drawer-header-gradient" alignment="CENTER_LEFT" spacing="10">
+                        <StackPane styleClass="drawer-header-badge">
+                            <SVGPath content="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                     styleClass="drawer-badge-svg" scaleX="0.68" scaleY="0.68"/>
+                        </StackPane>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Detalji uplate" styleClass="drawer-title-white"/>
+                            <Label fx:id="receiptNumberLabel" text="#UPL-00001" styleClass="receipt-id-chip-light"/>
+                        </VBox>
+                        <Button text="✕" onAction="#closeOverlay" styleClass="drawer-close-btn-light"/>
+                    </HBox>
+
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                                styleClass="drawer-scroll" VBox.vgrow="ALWAYS">
+                        <VBox spacing="16" styleClass="drawer-form-body">
+                            <VBox styleClass="receipt-hero-card" spacing="8" alignment="CENTER_LEFT">
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="receiptStatusPill" text="Uplaćeno" styleClass="status-pill"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="receiptMethodPill" text="Gotovina" styleClass="method-pill"/>
+                                </HBox>
+                                <Label fx:id="receiptAmountLabel" text="0,00 KM" styleClass="receipt-hero-amount"/>
+                                <Label fx:id="receiptDateLabel" text="" styleClass="receipt-hero-date"/>
+                            </VBox>
+
+                            <VBox styleClass="receipt-details-card" spacing="10">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Kandidat" styleClass="receipt-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="receiptCandidateLabel" text="" styleClass="receipt-val"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="JMBG" styleClass="receipt-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="receiptJmbgLabel" text="" styleClass="receipt-val-mono"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Instruktor" styleClass="receipt-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="receiptInstructorLabel" text="" styleClass="receipt-val"/>
+                                </HBox>
+                                <VBox spacing="4" styleClass="receipt-desc-box">
+                                    <Label text="Opis transakcije" styleClass="receipt-key"/>
+                                    <Label fx:id="receiptDescriptionLabel" text="—" styleClass="receipt-val" wrapText="true"/>
+                                </VBox>
+                            </VBox>
+
+                            <VBox styleClass="receipt-details-card" spacing="8">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Status školarine kandidata" styleClass="receipt-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="receiptProgressPercentLabel" text="0%" styleClass="receipt-val-mono"/>
+                                </HBox>
+                                <ProgressBar fx:id="receiptProgressBar" progress="0" maxWidth="Infinity" styleClass="tuition-progress"/>
+                                <Label fx:id="receiptProgressSummaryLabel" text="" styleClass="stat-description"/>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+
+                    <HBox styleClass="drawer-footer" spacing="10" alignment="CENTER_RIGHT">
+                        <Button fx:id="receiptEditButton" text="Uredi uplatu" onAction="#editFromReceipt" styleClass="secondary-button"/>
+                        <Button text="Zatvori" onAction="#closeOverlay" styleClass="primary-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 4. POTVRDA BRISANJA -->
+                <VBox fx:id="deleteConfirmView"
+                      alignment="CENTER"
+                      spacing="16"
+                      visible="false"
+                      managed="false"
+                      styleClass="drawer-inner, delete-confirm-container">
+                    <StackPane styleClass="danger-icon-circle">
+                        <SVGPath content="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                 styleClass="danger-svg"/>
+                    </StackPane>
+                    <Label text="Obrisati ovu uplatu?" styleClass="drawer-title"/>
+                    <Label fx:id="deleteSummaryLabel"
+                           text=""
+                           styleClass="delete-summary-text"
+                           wrapText="true"/>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="Otkaži" onAction="#closeOverlay" styleClass="secondary-button"/>
+                        <Button text="Obriši uplatu" onAction="#confirmDeletePayment" styleClass="danger-button"/>
+                    </HBox>
+                </VBox>
+            </StackPane>
+        </StackPane>
+    </StackPane>
+</StackPane>
