@@ -94,6 +94,14 @@
                     <Label text="Izvještaji" styleClass="nav-label"/>
                 </HBox>
 
+                <HBox fx:id="statistikaNav" alignment="CENTER_LEFT" styleClass="nav-item" onMouseClicked="#openPage">
+                    <StackPane minWidth="20" prefWidth="20" maxWidth="20" minHeight="20" prefHeight="20" maxHeight="20">
+                        <SVGPath styleClass="nav-svg-icon"
+                                 content="M2 15.5 L16 15.5 M4.5 12.5 L4.5 8.5 M9 12.5 L9 3.5 M13.5 12.5 L13.5 6.5"/>
+                    </StackPane>
+                    <Label text="Statistika" styleClass="nav-label"/>
+                </HBox>
+
                 <HBox fx:id="dokumentacijaNav" alignment="CENTER_LEFT" styleClass="nav-item" onMouseClicked="#openPage">
                     <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
                         <image><Image url="@images/dokumentacija.png"/></image>
@@ -206,13 +214,13 @@
                             <Label text="Aktivni kandidati" styleClass="stat-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <StackPane styleClass="stat-icon-box, icon-purple">
-                                <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
                                     <image><Image url="@images/candidates.png"/></image>
                                 </ImageView>
                             </StackPane>
                         </HBox>
 
-                        <Label fx:id="activeCandidatesLabel" text="0" styleClass="stat-value"/>
+                        <Label text="0" styleClass="stat-value"/>
 
                         <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
                             <Label text="+0 ovog mjeseca" styleClass="stat-badge, badge-purple"/>
@@ -230,13 +238,13 @@
                             <Label text="Časovi danas" styleClass="stat-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <StackPane styleClass="stat-icon-box, icon-blue">
-                                <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
                                     <image><Image url="@images/casovi.png"/></image>
                                 </ImageView>
                             </StackPane>
                         </HBox>
 
-                        <Label fx:id="lessonsTodayLabel" text="0" styleClass="stat-value"/>
+                        <Label text="0" styleClass="stat-value"/>
 
                         <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
                             <Label text="0 u toku • 0 završeno" styleClass="stat-note"/>
@@ -254,13 +262,13 @@
                             <Label text="Ispiti ove sedmice" styleClass="stat-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <StackPane styleClass="stat-icon-box, icon-orange">
-                                <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
                                     <image><Image url="@images/ispiti.png"/></image>
                                 </ImageView>
                             </StackPane>
                         </HBox>
 
-                        <Label fx:id="examsWeekLabel" text="0" styleClass="stat-value"/>
+                        <Label text="0" styleClass="stat-value"/>
 
                         <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
                             <Label text="0 zakazanih • 0 položenih" styleClass="stat-note"/>
@@ -278,13 +286,13 @@
                             <Label text="Mjesečni prihod" styleClass="stat-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <StackPane styleClass="stat-icon-box, icon-violet">
-                                <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
                                     <image><Image url="@images/uplate.png"/></image>
                                 </ImageView>
                             </StackPane>
                         </HBox>
 
-                        <Label fx:id="monthlyRevenueLabel" text="0 KM" styleClass="stat-value"/>
+                        <Label text="0 KM" styleClass="stat-value"/>
 
                         <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
                             <Label text="+0% od prošlog mjeseca" styleClass="stat-badge, badge-green"/>
@@ -349,7 +357,13 @@
                     <!-- STATISTIKA PROLAZNOSTI -->
                     <VBox styleClass="panel" spacing="8" minWidth="0" minHeight="0"
                           GridPane.columnIndex="1" GridPane.rowIndex="0">
-                        <Label text="Statistika prolaznosti (ispiti)" styleClass="panel-title"/>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Statistika prolaznosti (ispiti)" styleClass="panel-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Otvori statistiku  →"
+                                    onAction="#openStatisticsFromHome"
+                                    styleClass="stats-shortcut-link"/>
+                        </HBox>
                         <HBox alignment="CENTER" spacing="14" VBox.vgrow="ALWAYS">
                             <StackPane minWidth="112" minHeight="112">
                                 <Circle radius="48" fill="TRANSPARENT"
