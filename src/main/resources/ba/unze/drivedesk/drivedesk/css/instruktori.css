@@ -373,3 +373,94 @@
     -fx-pref-height: 32;
     -fx-max-height: 32;
 }
+
+/* ========== BOČNE KARTICE ========== */
+.side-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-padding: 14 14 14 14;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
+}
+
+.side-title {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.summary-row {
+    -fx-background-color: #FAFAFC;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+}
+
+.summary-row-label {
+    -fx-text-fill: #55596B;
+    -fx-font-size: 12px;
+}
+
+.summary-row-value {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.dot-orange { -fx-text-fill: #F5A524; -fx-font-size: 10px; }
+.dot-blue   { -fx-text-fill: #4F8DE8; -fx-font-size: 10px; }
+.dot-green  { -fx-text-fill: #22A65A; -fx-font-size: 10px; }
+.dot-red    { -fx-text-fill: #E85B68; -fx-font-size: 10px; }
+
+.summary-title { -fx-text-fill: #55596B; -fx-font-size: 11px; }
+
+
+.avatar-circle {
+    -fx-background-color: #EDE7FB;
+    -fx-background-radius: 20;
+    -fx-min-width: 40;
+    -fx-pref-width: 40;
+    -fx-max-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+}
+
+.avatar-text {
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+
+/* ========== INSTRUKTORI ========== */
+.avatar-small {
+    -fx-background-radius: 16;
+    -fx-min-width: 32;
+    -fx-pref-width: 32;
+    -fx-max-width: 32;
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-max-height: 32;
+}
+
+.avatar-small .avatar-text {
+    -fx-font-size: 12px;
+}
+
+.role-block {
+    -fx-background-color: #FAFAFC;
+    -fx-background-radius: 9;
+    -fx-border-color: #E9EAF0;
+    -fx-border-radius: 9;
+    -fx-padding: 10 12 10 12;
+}
+
+.perm-item {
+    -fx-text-fill: #343447;
+    -fx-font-size: 11px;
+}
+
+.perm-denied {
+    -fx-text-fill: #9699A7;
+}
+
+.summary-title { -fx-text-fill: #55596B; -fx-font-size: 11px; }

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ba.unze.drivedesk.drivedesk.controller.CandidateDialogController"
+      stylesheets="@css/kandidat-dialog.css"
+      styleClass="candidate-drawer-content" spacing="0">
+    <HBox styleClass="drawer-header" alignment="CENTER_LEFT" spacing="11">
+        <StackPane styleClass="drawer-header-icon"><SVGPath content="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm12 10v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" styleClass="drawer-header-svg"/></StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS"><Label fx:id="dialogTitleLabel" text="Novi kandidat" styleClass="drawer-title"/><Label text="Unesite osnovne podatke i detalje obuke" styleClass="drawer-subtitle"/></VBox>
+        <Button text="×" onAction="#closeDialog" styleClass="drawer-close-button"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" styleClass="candidate-form-scroll" VBox.vgrow="ALWAYS">
+        <VBox spacing="12" styleClass="candidate-form-body">
+            <VBox styleClass="form-section" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="8"><StackPane styleClass="section-icon-badge"><ImageView fitWidth="17" fitHeight="17" preserveRatio="true"><image><Image url="@images/osoba.png"/></image></ImageView></StackPane><Label text="Lični podaci" styleClass="section-title"/></HBox>
+                <GridPane hgap="9" vgap="7">
+                    <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0"><Label text="Ime *" styleClass="field-label"/><TextField fx:id="firstNameField" promptText="Unesite ime" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1"><Label text="Prezime *" styleClass="field-label"/><TextField fx:id="lastNameField" promptText="Unesite prezime" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0"><Label text="JMBG *" styleClass="field-label"/><TextField fx:id="jmbgField" promptText="Unesite JMBG" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1"><Label text="Broj ugovora" styleClass="field-label"/><TextField fx:id="contractNumberField" promptText="Npr. UG-2026-001" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0"><Label text="Datum rođenja" styleClass="field-label"/><DatePicker fx:id="birthDatePicker" promptText="Odaberite datum" styleClass="form-date" maxWidth="Infinity"/></VBox>
+                </GridPane>
+            </VBox>
+
+            <VBox styleClass="form-section" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="8"><StackPane styleClass="section-icon-badge"><ImageView fitWidth="17" fitHeight="17" preserveRatio="true"><image><Image url="@images/telefon.png"/></image></ImageView></StackPane><Label text="Kontakt podaci" styleClass="section-title"/></HBox>
+                <GridPane hgap="9" vgap="7">
+                    <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0"><Label text="Telefon" styleClass="field-label"/><TextField fx:id="phoneField" promptText="Broj telefona" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1"><Label text="E-mail" styleClass="field-label"/><TextField fx:id="emailField" promptText="E-mail adresa" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2"><Label text="Adresa" styleClass="field-label"/><TextField fx:id="addressField" promptText="Adresa stanovanja" styleClass="form-field"/></VBox>
+                </GridPane>
+            </VBox>
+
+            <VBox styleClass="form-section" spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="8"><StackPane styleClass="section-icon-badge"><ImageView fitWidth="19" fitHeight="19" preserveRatio="true"><image><Image url="@images/kapa.png"/></image></ImageView></StackPane><Label text="Podaci o obuci" styleClass="section-title"/></HBox>
+                <GridPane hgap="9" vgap="7">
+                    <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0"><Label text="Kategorija *" styleClass="field-label"/><ComboBox fx:id="categoryComboBox" promptText="Odaberite kategoriju" styleClass="form-combo" maxWidth="Infinity"><items><FXCollections fx:factory="observableArrayList"><String fx:value="A"/><String fx:value="B"/><String fx:value="C"/><String fx:value="C1"/><String fx:value="D"/></FXCollections></items></ComboBox></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1"><Label text="Instruktor *" styleClass="field-label"/><ComboBox fx:id="instructorComboBox" promptText="Odaberite instruktora" styleClass="form-combo" maxWidth="Infinity"><items><FXCollections fx:factory="observableArrayList"><String fx:value="Amila Čehajić"/><String fx:value="Demo instruktor"/></FXCollections></items></ComboBox></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0"><Label text="Datum upisa *" styleClass="field-label"/><DatePicker fx:id="enrollmentDatePicker" promptText="Odaberite datum" styleClass="form-date" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1"><Label text="Ukupna cijena (KM) *" styleClass="field-label"/><TextField fx:id="priceField" promptText="Unesite iznos" styleClass="form-field"/></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0"><Label text="Teorija" styleClass="field-label"/><ComboBox fx:id="theoryStatusComboBox" value="Završena" styleClass="form-combo" maxWidth="Infinity"><items><FXCollections fx:factory="observableArrayList"><String fx:value="Nije počela"/><String fx:value="U toku"/><String fx:value="Završena"/></FXCollections></items></ComboBox></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="1"><Label text="Vožnja" styleClass="field-label"/><ComboBox fx:id="drivingStatusComboBox" value="U toku" styleClass="form-combo" maxWidth="Infinity"><items><FXCollections fx:factory="observableArrayList"><String fx:value="Nije počela"/><String fx:value="U toku"/><String fx:value="Završena"/></FXCollections></items></ComboBox></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="0"><Label text="Dokumentacija" styleClass="field-label"/><ComboBox fx:id="documentsStatusComboBox" value="Kompletna" styleClass="form-combo" maxWidth="Infinity"><items><FXCollections fx:factory="observableArrayList"><String fx:value="Kompletna"/><String fx:value="Nedostaju dokumenti"/></FXCollections></items></ComboBox></VBox>
+                    <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="1"><Label text="Status kandidata" styleClass="field-label"/><ComboBox fx:id="trainingStatusComboBox" value="Aktivan" styleClass="form-combo" maxWidth="Infinity"><items><FXCollections fx:factory="observableArrayList"><String fx:value="Aktivan"/><String fx:value="Završen"/><String fx:value="Odustao"/></FXCollections></items></ComboBox></VBox>
+                </GridPane>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+
+    <HBox styleClass="drawer-footer" alignment="CENTER_RIGHT" spacing="9">
+        <Button fx:id="dialogCancelButton" text="Odustani" onAction="#closeDialog" styleClass="secondary-button"/>
+        <Button fx:id="dialogSaveButton" text="＋  Sačuvaj kandidata" styleClass="primary-button"/>
+    </HBox>
+</VBox>

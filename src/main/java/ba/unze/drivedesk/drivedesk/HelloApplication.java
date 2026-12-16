@@ -21,10 +21,11 @@ public class HelloApplication extends Application {
 
         Scene scene = new Scene(fxmlLoader.load(), 1200, 750);
 
-        stage.setTitle("DriveDesk - Autoškola");
+        stage.setTitle("DriveDesk - Prijava");
         stage.setMinWidth(1000);
         stage.setMinHeight(650);
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 }

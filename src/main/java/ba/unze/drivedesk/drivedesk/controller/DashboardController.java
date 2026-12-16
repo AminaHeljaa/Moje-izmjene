@@ -2,6 +2,7 @@ package ba.unze.drivedesk.drivedesk.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -21,6 +22,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 public class DashboardController {
+
+    private static final Insets DEFAULT_CONTENT_PADDING = new Insets(24, 30, 40, 30);
 
     @FXML private VBox reminderForm;
     @FXML private TextField reminderField;
@@ -42,6 +45,7 @@ public class DashboardController {
         String id = clickedItem.getId();
 
         if ("pocetnaNav".equals(id)) {
+            contentArea.setPadding(DEFAULT_CONTENT_PADDING);
             contentArea.getChildren().setAll(homeContent);
             setActiveNavigation(clickedItem);
             return;
@@ -79,6 +83,10 @@ public class DashboardController {
                 region.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 VBox.setVgrow(region, Priority.ALWAYS);
             }
+            contentArea.setPadding("kandidati".equals(pageName) || "instruktori".equals(pageName)
+                    || "casovi".equals(pageName)
+                    ? new Insets(18, 28, 18, 28)
+                    : DEFAULT_CONTENT_PADDING);
             contentArea.getChildren().setAll(page);
             if (navItem != null) {
                 setActiveNavigation(navItem);

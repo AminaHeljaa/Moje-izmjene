@@ -11,53 +11,42 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
 <!-- Stranica ČASOVI - samo sadržaj (sidebar i zaglavlje ostaju u glavnom prozoru). Bez skrolanja. -->
-<VBox xmlns="http://javafx.com/javafx"
+<StackPane xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      styleClass="main-content"
+      fx:controller="ba.unze.drivedesk.drivedesk.controller.CasoviController"
+      styleClass="candidate-page"
       stylesheets="@css/casovi.css">
 
-    <VBox styleClass="casovi-body" spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
+    <VBox fx:id="pageContent" styleClass="casovi-body" spacing="12" maxWidth="Infinity" maxHeight="Infinity" minHeight="0">
 
         <!-- NASLOV + NAVIGACIJA PO DATUMU + AKCIJE (F05, F08, F14) -->
-        <HBox alignment="CENTER_LEFT" spacing="10" minHeight="-Infinity">
-            <Label text="Časovi" styleClass="page-heading"/>
-            <Label text="(0 danas)" styleClass="count-badge"/>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <HBox styleClass="date-nav" alignment="CENTER" spacing="4" minWidth="-Infinity">
-                <Button fx:id="prevDayButton" text="‹" styleClass="date-nav-button"/>
-                <Label fx:id="selectedDateLabel" text="10. decembar 2026." styleClass="date-nav-label"/>
-                <Button fx:id="nextDayButton" text="›" styleClass="date-nav-button"/>
+        <StackPane styleClass="lesson-hero">
+            <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                <Circle radius="80" layoutX="690" layoutY="-5" styleClass="hero-decor-circle-1"/>
+                <Circle radius="50" layoutX="850" layoutY="80" styleClass="hero-decor-circle-2"/>
+                <Circle radius="38" layoutX="120" layoutY="86" styleClass="hero-decor-circle-3"/>
+            </Pane>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="lesson-hero-content">
+                <StackPane styleClass="lesson-hero-icon"><SVGPath content="M4 3v3m12-3v3M3 8h14M4 5h12a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm3 6h2m3 0h2" styleClass="lesson-hero-svg"/></StackPane>
+                <VBox spacing="3"><Label text="Časovi" styleClass="page-heading"/><Label text="Raspored časova i evidencija obuke kandidata" styleClass="page-subtitle"/></VBox>
+                <Label fx:id="todayCountLabel" text="0 časova" styleClass="count-badge"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox styleClass="date-nav" alignment="CENTER" spacing="4" minWidth="-Infinity">
+                    <Button fx:id="prevDayButton" text="‹" styleClass="date-nav-button" onAction="#previousDay"/>
+                    <Label fx:id="selectedDateLabel" text="10. decembar 2026." styleClass="date-nav-label"/>
+                    <Button fx:id="nextDayButton" text="›" styleClass="date-nav-button" onAction="#nextDay"/>
+                </HBox>
+                <Button fx:id="todayButton" text="Danas" styleClass="action-button" minWidth="-Infinity" onAction="#goToToday"/>
+                <Button fx:id="newLessonButton" text="＋  Zakaži čas" styleClass="action-button, action-primary" minWidth="-Infinity" onAction="#openNewLessonDialog"/>
             </HBox>
-
-            <Button fx:id="todayButton" text="Danas" styleClass="action-button" minWidth="-Infinity"/>
-
-            <Button fx:id="newLessonButton" styleClass="action-button, action-primary" minWidth="-Infinity">
-                <graphic>
-                    <Label text="＋" styleClass="action-primary-icon"/>
-                </graphic>
-                <text>Zakaži čas</text>
-            </Button>
-
-            <Button fx:id="pdfButton" text="PDF" styleClass="action-button" minWidth="-Infinity">
-                <graphic>
-                    <SVGPath styleClass="action-icon"
-                             content="M3.5 1.5 H9.5 L12.5 4.5 V14.5 H3.5 Z M9.5 1.5 V4.5 H12.5 M5.5 8 H10.5 M5.5 10.5 H10.5"/>
-                </graphic>
-            </Button>
-
-            <Button fx:id="exportButton" text="Izvoz" styleClass="action-button" minWidth="-Infinity">
-                <graphic>
-                    <SVGPath styleClass="action-icon"
-                             content="M8 1.5 V10 M4.5 6.5 L8 10 L11.5 6.5 M2 12 V14 H14 V12"/>
-                </graphic>
-            </Button>
-        </HBox>
+        </StackPane>
 
         <!-- GLAVNI DIO: LIJEVO RASPORED, DESNO FILTERI I SAŽETAK -->
         <HBox spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
@@ -66,7 +55,7 @@
             <VBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="0">
 
                 <!-- Dani u sedmici (odabrani dan je označen) -->
-                <HBox styleClass="week-card" spacing="8" minHeight="-Infinity">
+                <HBox fx:id="weekDays" styleClass="week-card" spacing="8" minHeight="-Infinity">
                     <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
                         <Label text="Pon" styleClass="day-name"/>
                         <Label text="7" styleClass="day-number"/>
@@ -109,42 +98,44 @@
 
                     <!-- Tabovi po tipu časa -->
                     <HBox styleClass="tab-bar" spacing="6" alignment="CENTER_LEFT" minHeight="-Infinity">
-                        <Button fx:id="tabAll" text="Svi časovi" styleClass="tab-button, tab-active"/>
-                        <Button fx:id="tabTheory" text="Teorija" styleClass="tab-button"/>
-                        <Button fx:id="tabDriving" text="Vožnja" styleClass="tab-button"/>
-                        <Button fx:id="tabMoto" text="Motoristika" styleClass="tab-button"/>
+                        <Button fx:id="tabAll" text="Svi časovi" styleClass="tab-button, tab-active" onAction="#selectAllLessons"/>
+                        <Button fx:id="tabTheory" text="Teorija" styleClass="tab-button" onAction="#selectTheoryLessons"/>
+                        <Button fx:id="tabDriving" text="Vožnja" styleClass="tab-button" onAction="#selectDrivingLessons"/>
+                        <Button fx:id="tabMoto" text="Motoristika" styleClass="tab-button" onAction="#selectMotorLessons"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label text="Raspored za odabrani dan" styleClass="footer-text"/>
                     </HBox>
 
-                    <GridPane styleClass="table-header" hgap="10" minHeight="-Infinity">
+                    <GridPane styleClass="table-header" hgap="0" minHeight="-Infinity">
                         <columnConstraints>
-                            <ColumnConstraints percentWidth="11"/>
-                            <ColumnConstraints percentWidth="20"/>
-                            <ColumnConstraints percentWidth="18"/>
-                            <ColumnConstraints percentWidth="9"/>
-                            <ColumnConstraints percentWidth="8"/>
-                            <ColumnConstraints percentWidth="11"/>
-                            <ColumnConstraints percentWidth="10"/>
-                            <ColumnConstraints percentWidth="13"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="12"/>
+                            <ColumnConstraints percentWidth="16"/>
                         </columnConstraints>
-                        <Label text="Vrijeme" GridPane.columnIndex="0"/>
-                        <Label text="Kandidat" GridPane.columnIndex="1"/>
-                        <Label text="Instruktor" GridPane.columnIndex="2"/>
-                        <Label text="Tip" GridPane.columnIndex="3"/>
-                        <Label text="Kat." GridPane.columnIndex="4"/>
-                        <Label text="Vozilo" GridPane.columnIndex="5"/>
-                        <Label text="Status" GridPane.columnIndex="6"/>
-                        <Label text="Akcije" GridPane.columnIndex="7" GridPane.halignment="RIGHT"/>
+                        <Label text="Vrijeme" GridPane.columnIndex="0" GridPane.halignment="CENTER"/>
+                        <Label text="Kandidat" GridPane.columnIndex="1" GridPane.halignment="CENTER"/>
+                        <Label text="Instruktor" GridPane.columnIndex="2" GridPane.halignment="CENTER"/>
+                        <Label text="Tip časa" GridPane.columnIndex="3" GridPane.halignment="CENTER"/>
+                        <Label text="Kategorija" GridPane.columnIndex="4" GridPane.halignment="CENTER"/>
+                        <Label text="Vozilo" GridPane.columnIndex="5" GridPane.halignment="CENTER"/>
+                        <Label text="Status" GridPane.columnIndex="6" GridPane.halignment="CENTER"/>
+                        <Label text="Akcije" GridPane.columnIndex="7" GridPane.halignment="CENTER"/>
                     </GridPane>
 
                     <!-- Redovi časova se dodaju u lessonsList kad se poveže baza. -->
                     <VBox fx:id="lessonsList" styleClass="table-body" VBox.vgrow="ALWAYS" minHeight="0">
 
-                        <VBox fx:id="emptyState" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
-                            <Label text="Nema zakazanih časova" styleClass="table-empty-title"/>
-                            <Label text="Za odabrani dan trenutno nema podataka za prikaz."
+                        <VBox fx:id="emptyState" alignment="CENTER" spacing="8" VBox.vgrow="ALWAYS">
+                            <StackPane styleClass="empty-calendar-icon"><SVGPath content="M4 3v3m12-3v3M3 8h14M4 5h12a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm3 6h2m3 0h2m-7 3h2" styleClass="empty-calendar-svg"/></StackPane>
+                            <Label fx:id="emptyTitleLabel" text="Nema zakazanih časova" styleClass="table-empty-title"/>
+                            <Label fx:id="emptyDescriptionLabel" text="Za odabrani dan trenutno nema podataka za prikaz."
                                    styleClass="table-empty-description"/>
+                            <Button text="＋  Zakaži prvi čas" onAction="#openNewLessonDialog" styleClass="empty-create-button"/>
                         </VBox>
 
                         <!--
@@ -200,28 +191,28 @@
                 <VBox styleClass="side-card" spacing="10" minHeight="-Infinity">
                     <Label text="Sažetak dana" styleClass="side-title"/>
 
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                    <HBox styleClass="summary-row, summary-orange" alignment="CENTER_LEFT" spacing="8">
                         <Label text="●" styleClass="dot-orange"/>
                         <Label text="Zakazano" styleClass="summary-row-label"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="scheduledLabel" text="0" styleClass="summary-row-value"/>
                     </HBox>
 
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                    <HBox styleClass="summary-row, summary-blue" alignment="CENTER_LEFT" spacing="8">
                         <Label text="●" styleClass="dot-blue"/>
                         <Label text="U toku" styleClass="summary-row-label"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="inProgressLabel" text="0" styleClass="summary-row-value"/>
                     </HBox>
 
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                    <HBox styleClass="summary-row, summary-green" alignment="CENTER_LEFT" spacing="8">
                         <Label text="●" styleClass="dot-green"/>
                         <Label text="Održano" styleClass="summary-row-label"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="doneLabel" text="0" styleClass="summary-row-value"/>
                     </HBox>
 
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                    <HBox styleClass="summary-row, summary-red" alignment="CENTER_LEFT" spacing="8">
                         <Label text="●" styleClass="dot-red"/>
                         <Label text="Otkazano" styleClass="summary-row-label"/>
                         <Region HBox.hgrow="ALWAYS"/>
@@ -235,7 +226,7 @@
 
                     <TextField fx:id="searchField"
                                promptText="Pretraži kandidata..."
-                               styleClass="filter-search"
+                               styleClass="filter-search" onAction="#applyFilters"
                                maxWidth="Infinity"/>
 
                     <Label text="Instruktor" styleClass="filter-label"/>
@@ -280,8 +271,8 @@
                     <Region VBox.vgrow="ALWAYS"/>
 
                     <HBox spacing="8" alignment="CENTER_RIGHT">
-                        <Button fx:id="clearFiltersButton" text="Očisti" styleClass="clear-button" minWidth="-Infinity"/>
-                        <Button fx:id="applyFiltersButton" text="Primijeni" styleClass="action-button" minWidth="-Infinity">
+                        <Button fx:id="clearFiltersButton" text="Očisti" styleClass="clear-button" minWidth="-Infinity" onAction="#clearFilters"/>
+                        <Button fx:id="applyFiltersButton" text="Primijeni" styleClass="action-button" minWidth="-Infinity" onAction="#applyFilters">
                             <graphic>
                                 <SVGPath styleClass="action-icon"
                                          content="M2 2.5 H14 L9.5 8.2 V13.5 L6.5 12 V8.2 Z"/>
@@ -296,4 +287,10 @@
 
     </VBox>
 
-</VBox>
+    <StackPane fx:id="lessonOverlay" styleClass="candidate-overlay" visible="false" managed="false" maxWidth="Infinity" maxHeight="Infinity">
+        <Region styleClass="candidate-backdrop" onMouseClicked="#closeLessonDialog" maxWidth="Infinity" maxHeight="Infinity"/>
+        <HBox alignment="CENTER_RIGHT" pickOnBounds="false" maxHeight="Infinity">
+            <VBox fx:id="lessonDrawer" styleClass="lesson-drawer" maxHeight="Infinity"/>
+        </HBox>
+    </StackPane>
+</StackPane>

@@ -1,375 +1,613 @@
-/* ===== Stranica KANDIDATI (samo sadržaj, bez sidebara i zaglavlja) ===== */
-
-.main-content {
-    -fx-background-color: #F5F6FA;
+.candidate-page {
+    -fx-background-color: #F3F5FB;
+    -fx-font-family: "Segoe UI";
 }
 
-.kandidati-body {
-    -fx-background-color: #F5F6FA;
-    -fx-padding: 8 12 8 12;
+.candidate-content {
+    -fx-padding: 16px 18px 16px 18px;
+    -fx-background-color: transparent;
 }
 
-/* ========== NASLOV + AKCIJE ========== */
-.page-heading {
-    -fx-text-fill: #1B1A2E;
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
+.candidate-hero {
+    -fx-background-color: linear-gradient(to right, #1E1B4B, #312E81, #5B36B8);
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(165, 180, 252, 0.25);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 13px 18px;
+    -fx-effect: dropshadow(gaussian, rgba(30, 27, 75, 0.23), 16, 0, 0, 4);
 }
 
-.count-badge {
-    -fx-background-color: #ECEDF3;
-    -fx-background-radius: 7;
-    -fx-text-fill: #55596B;
-    -fx-font-size: 12px;
-    -fx-padding: 3 9 3 9;
+.hero-icon-badge {
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-max-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-height: 44px;
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-border-color: rgba(255, 255, 255, 0.30);
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
 }
 
-.action-button {
-    -fx-background-color: white;
-    -fx-background-radius: 9;
-    -fx-border-color: #D9DBE6;
-    -fx-border-radius: 9;
-    -fx-text-fill: #29283A;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-padding: 0 14 0 14;
-    -fx-graphic-text-gap: 8;
-    -fx-min-height: 38;
-    -fx-pref-height: 38;
-    -fx-max-height: 38;
-    -fx-cursor: hand;
-}
-
-.action-button:hover {
-    -fx-background-color: #F6F4FC;
-    -fx-border-color: #BDB0E8;
-}
-
-.action-primary {
-    -fx-background-color: #6540C9;
-    -fx-border-color: #6540C9;
-    -fx-text-fill: white;
-}
-
-.action-primary:hover {
-    -fx-background-color: #5634B4;
-    -fx-border-color: #5634B4;
-}
-
-.action-primary-icon {
-    -fx-text-fill: white;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-
-.action-icon {
+.hero-icon-svg, .table-icon-svg {
     -fx-fill: transparent;
-    -fx-stroke: #29283A;
-    -fx-stroke-width: 1.6;
+    -fx-stroke: white;
+    -fx-stroke-width: 1.8;
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
 }
 
-/* ========== FILTERI ========== */
-.filter-card {
-    -fx-background-color: white;
-    -fx-background-radius: 11;
-    -fx-padding: 12 16 12 16;
-    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
-}
+.hero-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white; }
+.hero-subtitle { -fx-font-size: 11px; -fx-text-fill: #D7D5F5; }
 
-.filter-label {
-    -fx-text-fill: #343447;
-    -fx-font-size: 11px;
-}
-
-.filter-search {
-    -fx-background-color: white;
-    -fx-background-radius: 9;
-    -fx-border-color: #D9DBE6;
-    -fx-border-radius: 9;
-    -fx-padding: 0 12 0 12;
-    -fx-font-size: 12px;
-    -fx-min-height: 36;
-    -fx-pref-height: 36;
-    -fx-max-height: 36;
-    -fx-prompt-text-fill: #8A8DA0;
-    -fx-text-fill: #1B1A2E;
-}
-
-.filter-search:focused {
-    -fx-border-color: #6540C9;
-}
-
-.filter-combo,
-.filter-date {
-    -fx-background-color: white;
-    -fx-background-radius: 9;
-    -fx-border-color: #D9DBE6;
-    -fx-border-radius: 9;
-    -fx-font-size: 12px;
-    -fx-min-height: 36;
-    -fx-pref-height: 36;
-    -fx-max-height: 36;
-    -fx-cursor: hand;
-}
-
-.filter-combo:focused,
-.filter-date:focused {
-    -fx-border-color: #6540C9;
-    -fx-background-insets: 0;
-}
-
-.filter-combo > .list-cell {
-    -fx-text-fill: #1B1A2E;
-    -fx-padding: 0 0 0 12;
-    -fx-background-color: transparent;
-}
-
-.filter-combo > .arrow-button,
-.filter-date > .arrow-button {
-    -fx-background-color: transparent;
-    -fx-padding: 0 12 0 6;
-}
-
-.filter-combo > .arrow-button > .arrow,
-.filter-date > .arrow-button > .arrow {
-    -fx-background-color: #6B6F85;
-}
-
-.filter-date > .text-field {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-padding: 0 0 0 12;
-    -fx-font-size: 12px;
-    -fx-text-fill: #1B1A2E;
-    -fx-prompt-text-fill: #8A8DA0;
-}
-
-.clear-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #6B6F85;
-    -fx-font-size: 12px;
-    -fx-padding: 0 6 0 6;
-    -fx-min-height: 36;
-    -fx-pref-height: 36;
-    -fx-cursor: hand;
-}
-
-.clear-button:hover {
-    -fx-text-fill: #6540C9;
-}
-
-/* ========== KARTICE SA BROJEVIMA ========== */
-.summary-card {
-    -fx-background-color: white;
-    -fx-background-radius: 11;
-    -fx-padding: 10 16 10 16;
-    -fx-spacing: 2;
-    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
-}
-
-.summary-title {
-    -fx-text-fill: #55596B;
-    -fx-font-size: 12px;
-}
-
-.summary-value {
-    -fx-text-fill: #1B1A2E;
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-}
-
-/* ========== TABELA ========== */
-.table-card {
-    -fx-background-color: white;
-    -fx-background-radius: 11;
-    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
-}
-
-.table-header {
-    -fx-padding: 12 18 12 18;
-    -fx-background-color: #FAFAFC;
-    -fx-background-radius: 11 11 0 0;
-    -fx-border-color: transparent transparent #E9EAF0 transparent;
-    -fx-border-width: 0 0 1 0;
-}
-
-.table-header .label {
-    -fx-text-fill: #343447;
+.hero-primary-button, .hero-secondary-button {
+    -fx-min-height: 38px;
+    -fx-background-radius: 10px;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-}
-
-.table-body {
-    -fx-background-color: white;
-}
-
-.table-empty-title {
-    -fx-text-fill: #55596B;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-
-.table-empty-description {
-    -fx-text-fill: #9699A7;
-    -fx-font-size: 12px;
-}
-
-/* ----- Redovi (za kad se poveže baza) ----- */
-.table-row {
-    -fx-padding: 8 18 8 18;
-    -fx-alignment: center-left;
-    -fx-border-color: transparent transparent #EEF0F4 transparent;
-    -fx-border-width: 0 0 1 0;
-}
-
-.table-row:hover {
-    -fx-background-color: #FAF9FE;
-}
-
-.cell-name {
-    -fx-text-fill: #1B1A2E;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-}
-
-.cell-text {
-    -fx-text-fill: #343447;
-    -fx-font-size: 12px;
-}
-
-.cell-muted {
-    -fx-text-fill: #8A8DA0;
-    -fx-font-size: 11px;
-}
-
-.category-chip {
-    -fx-background-color: #ECEDF3;
-    -fx-background-radius: 6;
-    -fx-text-fill: #343447;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-padding: 3 8 3 8;
-}
-
-.pill {
-    -fx-background-radius: 7;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-padding: 3 9 3 9;
-}
-
-.pill-green  { -fx-background-color: #DCF5E5; -fx-text-fill: #1E8E4E; }
-.pill-orange { -fx-background-color: #FDEFCF; -fx-text-fill: #B7791F; }
-.pill-blue   { -fx-background-color: #DCE9FB; -fx-text-fill: #2F6FD0; }
-.pill-purple { -fx-background-color: #EDE7FB; -fx-text-fill: #6540C9; }
-.pill-red    { -fx-background-color: #FCE1E4; -fx-text-fill: #D03A4A; }
-.pill-gray   { -fx-background-color: #ECEDF3; -fx-text-fill: #55596B; }
-
-.drive-progress {
-    -fx-pref-height: 5;
-    -fx-accent: #6540C9;
-}
-
-.drive-progress > .track {
-    -fx-background-color: #E9EAF0;
-    -fx-background-radius: 3;
-    -fx-background-insets: 0;
-}
-
-.drive-progress > .bar {
-    -fx-background-radius: 3;
-    -fx-background-insets: 0;
-    -fx-padding: 2.5;
-}
-
-.row-icon-button {
-    -fx-background-color: white;
-    -fx-background-radius: 8;
-    -fx-border-color: #D9DBE6;
-    -fx-border-radius: 8;
-    -fx-text-fill: #343447;
-    -fx-font-size: 12px;
-    -fx-min-width: 30;
-    -fx-min-height: 30;
-    -fx-pref-width: 30;
-    -fx-pref-height: 30;
-    -fx-max-width: 30;
-    -fx-max-height: 30;
-    -fx-padding: 0;
     -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 18, 59, 0.16), 8, 0, 0, 2);
 }
 
-.row-icon-button:hover {
-    -fx-background-color: #F6F4FC;
-    -fx-border-color: #BDB0E8;
+.hero-primary-button {
+    -fx-background-color: linear-gradient(to right, #FFFFFF, #EEF2FF);
+    -fx-text-fill: #312E81;
+    -fx-padding: 0 15px;
 }
-
-.row-menu-button > .arrow-button {
-    -fx-padding: 0;
-    -fx-pref-width: 0;
-    -fx-min-width: 0;
-    -fx-max-width: 0;
-}
-
-.row-menu-button > .arrow-button > .arrow {
-    -fx-padding: 0;
-    -fx-shape: "";
-}
-
-/* ========== PAGINACIJA ========== */
-.table-footer {
-    -fx-padding: 10 18 10 18;
-    -fx-border-color: #E9EAF0 transparent transparent transparent;
-    -fx-border-width: 1 0 0 0;
-}
-
-.footer-text {
-    -fx-text-fill: #55596B;
-    -fx-font-size: 12px;
-}
-
-.page-nav {
-    -fx-background-color: transparent;
-    -fx-text-fill: #55596B;
-    -fx-font-size: 12px;
-    -fx-padding: 6 8 6 8;
-    -fx-cursor: hand;
-}
-
-.page-nav:hover {
-    -fx-text-fill: #6540C9;
-}
-
-.page-nav:disabled {
-    -fx-opacity: 0.45;
-}
-
-.page-number {
-    -fx-background-color: transparent;
-    -fx-background-radius: 7;
-    -fx-text-fill: #343447;
-    -fx-font-size: 12px;
-    -fx-min-width: 30;
-    -fx-min-height: 30;
-    -fx-padding: 0;
-    -fx-cursor: hand;
-}
-
-.page-number:hover {
-    -fx-background-color: #F1EDFB;
-}
-
-.page-active,
-.page-active:hover {
-    -fx-background-color: #6540C9;
+.hero-primary-button:hover { -fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.35), 15, 0, 0, 3); }
+.hero-secondary-button {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-border-color: rgba(255,255,255,0.35);
+    -fx-border-radius: 10px;
     -fx-text-fill: white;
+    -fx-padding: 0 12px;
+}
+.hero-secondary-button:hover { -fx-background-color: rgba(255,255,255,0.22); }
+.hero-button-svg { -fx-fill: transparent; -fx-stroke: #FFFFFF; -fx-stroke-width: 1.7; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+
+.stats-row { -fx-fill-height: true; }
+.stat-card {
+    -fx-min-height: 88px;
+    -fx-pref-height: 88px;
+    -fx-max-height: 88px;
+    -fx-padding: 12px 15px;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(30, 27, 75, 0.17), 13, 0, 0, 4);
+}
+.stat-violet { -fx-background-color: linear-gradient(to bottom right, #6D3FE0, #8B5CF6); -fx-border-color: rgba(221,214,254,0.45); }
+.stat-blue { -fx-background-color: linear-gradient(to bottom right, #2563EB, #4F8DE8); -fx-border-color: rgba(191,219,254,0.5); }
+.stat-amber { -fx-background-color: linear-gradient(to bottom right, #D97706, #F59E0B); -fx-border-color: rgba(253,230,138,0.5); }
+.stat-green { -fx-background-color: linear-gradient(to bottom right, #059669, #10B981); -fx-border-color: rgba(167,243,208,0.5); }
+.stat-indigo { -fx-background-color: linear-gradient(to bottom right, #6D28D9, #A855F7); -fx-border-color: rgba(233,213,255,0.5); }
+.stat-icon-badge {
+    -fx-min-width: 42px; -fx-pref-width: 42px; -fx-max-width: 42px;
+    -fx-min-height: 42px; -fx-pref-height: 42px; -fx-max-height: 42px;
+    -fx-background-color: rgba(255,255,255,0.92);
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.14), 6, 0, 0, 2);
+}
+.stat-card ImageView { -fx-effect: dropshadow(gaussian, rgba(60,35,130,0.24), 2, 0, 0, 0); }
+.stat-value { -fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold; }
+.stat-caption { -fx-text-fill: rgba(255,255,255,0.92); -fx-font-size: 10px; -fx-font-weight: bold; }
+
+.filter-card, .table-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E5E8F3;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(30, 27, 75, 0.10), 13, 0, 0, 3);
+}
+.filter-card { -fx-padding: 10px 12px; }
+.filter-label { -fx-text-fill: #4B4B70; -fx-font-size: 10px; -fx-font-weight: bold; }
+.search-box, .filter-combo {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 9px;
+    -fx-border-color: #DCE2EE;
+    -fx-border-radius: 9px;
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+}
+.search-box { -fx-padding: 0 9px; }
+.search-svg { -fx-fill: transparent; -fx-stroke: #6366F1; -fx-stroke-width: 1.8; -fx-stroke-linecap: round; -fx-stroke-linejoin: round; }
+.filter-search-field { -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent; -fx-padding: 0; -fx-font-size: 11px; -fx-text-fill: #1E1B4B; -fx-prompt-text-fill: #8A91A8; }
+.filter-combo { -fx-font-size: 10px; -fx-text-fill: #1E1B4B; }
+.filter-combo > .list-cell { -fx-background-color: transparent; -fx-text-fill: #1E1B4B; }
+.filter-combo > .arrow-button { -fx-background-color: transparent; }
+.filter-combo > .arrow-button > .arrow { -fx-background-color: #5B36B8; }
+.search-box:focused, .filter-combo:focused { -fx-border-color: #7C3AED; }
+.clear-button { -fx-min-height: 36px; -fx-background-color: #F5F3FF; -fx-border-color: #DDD6FE; -fx-border-radius: 9px; -fx-background-radius: 9px; -fx-text-fill: #5B36B8; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 0 14px; -fx-cursor: hand; }
+.clear-button:hover { -fx-background-color: #EDE9FE; }
+
+.table-card { -fx-padding: 0; -fx-min-width: 0; -fx-min-height: 0; }
+.table-heading { -fx-padding: 10px 14px; -fx-border-color: transparent transparent #E8EAF4 transparent; -fx-border-width: 0 0 1px 0; }
+.table-icon-badge { -fx-min-width: 34px; -fx-pref-width: 34px; -fx-max-width: 34px; -fx-min-height: 34px; -fx-pref-height: 34px; -fx-max-height: 34px; -fx-background-color: linear-gradient(to bottom right, #6D3FE0, #8B5CF6); -fx-background-radius: 10px; }
+.table-title { -fx-text-fill: #1E1B4B; -fx-font-size: 14px; -fx-font-weight: bold; }
+.table-subtitle { -fx-text-fill: #8589A2; -fx-font-size: 10px; }
+.table-meta { -fx-text-fill: #626780; -fx-font-size: 10px; }
+.per-page-combo { -fx-background-color: #F8FAFC; -fx-background-radius: 9px; -fx-border-color: #DCE2EE; -fx-border-radius: 9px; -fx-min-height: 32px; -fx-pref-height: 32px; -fx-font-size: 10px; }
+.table-header { -fx-padding: 11px 12px; -fx-background-color: linear-gradient(to right, #EEF2FF, #F5F3FF); -fx-border-color: transparent transparent #DCE2F5 transparent; -fx-border-width: 0 0 1px 0; }
+.table-header .label { -fx-text-fill: #373078; -fx-font-size: 10px; -fx-font-weight: bold; -fx-wrap-text: true; -fx-padding: 0 3px; }
+.table-body { -fx-background-color: white; }
+.empty-illustration { -fx-effect: dropshadow(gaussian, rgba(79,70,229,0.10), 10, 0, 0, 2); }
+.empty-title { -fx-text-fill: #312E61; -fx-font-size: 14px; -fx-font-weight: bold; }
+.table-footer { -fx-padding: 8px 13px; -fx-border-color: #E8EAF4 transparent transparent transparent; -fx-border-width: 1px 0 0 0; }
+.page-button { -fx-background-color: #F3F4FA; -fx-background-radius: 8px; -fx-text-fill: #4B4B70; -fx-font-size: 12px; -fx-min-width: 28px; -fx-min-height: 28px; -fx-padding: 0; }
+.page-active { -fx-background-color: linear-gradient(to bottom right, #6D3FE0, #8B5CF6); -fx-text-fill: white; -fx-font-weight: bold; }
+
+.candidate-overlay { -fx-padding: 0; }
+.candidate-backdrop { -fx-background-color: rgba(16, 16, 40, 0.42); }
+.candidate-drawer { -fx-min-width: 500px; -fx-pref-width: 500px; -fx-max-width: 500px; -fx-background-color: transparent; -fx-padding: 0 16px 0 0; }
+
+.candidate-hero, .stat-card, .filter-card, .table-card { -fx-opacity: 1; }
+
+/* Zadržan je raniji raspored: naslov/akcije gore, statistike ispod,
+   vertikalni filter lijevo i tabela desno. */
+.candidate-content { -fx-padding: 0; }
+.page-toolbar { -fx-padding: 0 0 2px 0; }
+.page-heading {
+    -fx-text-fill: #1E1B4B;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
+    -fx-padding: 0 0 5px 0;
+    -fx-border-color: transparent transparent #6D3FE0 transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+.page-subtitle { -fx-text-fill: #747A98; -fx-font-size: 10px; }
+.toolbar-button {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E1E5F0;
+    -fx-border-radius: 10px;
+    -fx-text-fill: #282755;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 0 12px;
+    -fx-min-height: 36px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.09), 8, 0, 0, 2);
+}
+.toolbar-button:hover { -fx-background-color: #F7F5FF; -fx-border-color: #C4B5FD; }
+.primary-button { -fx-background-color: linear-gradient(to right, #4F46E5, #7C3AED); -fx-border-color: transparent; -fx-text-fill: white; }
+.primary-button:hover { -fx-background-color: linear-gradient(to right, #4338CA, #6D28D9); }
+.button-icon { -fx-fill: transparent; -fx-stroke: #4F46E5; -fx-stroke-width: 1.7; -fx-stroke-linecap: round; -fx-stroke-linejoin: round; }
+.primary-button .button-icon { -fx-stroke: white; }
+
+.stats-row { -fx-spacing: 10px; -fx-min-height: 84px; -fx-pref-height: 88px; -fx-max-height: 92px; }
+.stat-card { -fx-min-height: 82px; -fx-pref-height: 86px; -fx-max-height: 92px; -fx-padding: 10px 13px; -fx-spacing: 8px; -fx-background-radius: 13px; -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.17), 12, 0, 0, 3); }
+.filter-card { -fx-padding: 12px 11px; -fx-spacing: 9px; -fx-min-height: 0; }
+.filter-heading { -fx-text-fill: #282755; -fx-font-size: 13px; -fx-font-weight: bold; }
+.filter-heading-icon { -fx-fill: #6D3FE0; -fx-scale-x: 1.15; -fx-scale-y: 1.15; }
+.filter-label { -fx-text-fill: #42435F; -fx-font-size: 10px; -fx-font-weight: bold; }
+.filter-input, .filter-combo, .filter-date {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 9px;
+    -fx-border-color: #DCE2EE;
+    -fx-border-radius: 9px;
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-font-size: 10px;
+    -fx-text-fill: #1E1B4B;
+}
+.filter-input { -fx-padding: 0 9px; -fx-prompt-text-fill: #9298AD; }
+.filter-input:focused, .filter-combo:focused, .filter-date:focused { -fx-border-color: #7C3AED; }
+.filter-combo > .list-cell { -fx-background-color: transparent; -fx-text-fill: #282755; -fx-padding: 0 0 0 9px; }
+.filter-combo > .arrow-button, .filter-date > .arrow-button { -fx-background-color: transparent; }
+.filter-combo > .arrow-button > .arrow, .filter-date > .arrow-button > .arrow { -fx-background-color: #5B36B8; }
+.filter-date > .text-field { -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent; -fx-padding: 0 0 0 8px; -fx-font-size: 10px; -fx-prompt-text-fill: #9298AD; }
+.apply-filters-button, .clear-filters-button { -fx-min-height: 34px; -fx-background-radius: 10px; -fx-font-size: 10px; -fx-font-weight: bold; -fx-cursor: hand; }
+.apply-filters-button { -fx-background-color: linear-gradient(to right, #4F46E5, #7C3AED); -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(79,70,229,0.24), 8, 0, 0, 2); }
+.apply-filters-button:hover { -fx-background-color: linear-gradient(to right, #4338CA, #6D28D9); }
+.clear-filters-button { -fx-background-color: white; -fx-border-color: #DCE2EE; -fx-border-radius: 10px; -fx-text-fill: #4B4B70; }
+.clear-filters-button:hover { -fx-background-color: #F5F3FF; }
+.table-title-row { -fx-padding: 10px 13px; -fx-border-color: transparent transparent #E8EAF4 transparent; -fx-border-width: 0 0 1px 0; }
+.table-header { -fx-padding: 11px 9px; -fx-background-color: linear-gradient(to right, #EEF2FF, #F5F3FF); -fx-border-color: transparent transparent #DCE2F5 transparent; -fx-border-width: 0 0 1px 0; }
+.table-header .label { -fx-text-fill: #373078; -fx-font-size: 10px; -fx-font-weight: bold; -fx-wrap-text: true; -fx-padding: 0 2px; }
+.table-meta { -fx-text-fill: #626780; -fx-font-size: 10px; }
+.per-page-combo { -fx-background-color: #F8FAFC; -fx-background-radius: 8px; -fx-border-color: #DCE2EE; -fx-border-radius: 8px; -fx-min-height: 30px; -fx-pref-height: 30px; -fx-font-size: 10px; }
+.empty-title { -fx-text-fill: #373078; -fx-font-size: 13px; -fx-font-weight: bold; }
+.table-footer { -fx-padding: 8px 12px; -fx-border-color: #E8EAF4 transparent transparent transparent; -fx-border-width: 1px 0 0 0; }
+.candidate-drawer { -fx-min-width: 516px; -fx-pref-width: 516px; -fx-max-width: 516px; }
+
+/* Uokvireno zaglavlje prati hero banner sa stranice Uplate. */
+.candidate-hero {
+    -fx-min-height: 88px;
+    -fx-pref-height: 88px;
+    -fx-max-height: 88px;
+    -fx-background-color: linear-gradient(to right, #1E1B4B, #312E81, #4338CA);
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(165,180,252,0.25);
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.24), 16, 0, 0, 4);
+}
+.hero-content { -fx-padding: 12px 16px; }
+.hero-content .page-heading { -fx-text-fill: white; -fx-font-size: 20px; -fx-padding: 0; -fx-border-color: transparent; }
+.hero-content .page-subtitle { -fx-text-fill: #D7D5F5; -fx-font-size: 10px; }
+.hero-decor-circle-1 { -fx-fill: rgba(255,255,255,0.06); }
+.hero-decor-circle-2 { -fx-fill: rgba(124,58,237,0.26); }
+.hero-decor-circle-3 { -fx-fill: rgba(56,189,248,0.12); }
+.hero-main-button, .hero-secondary-button {
+    -fx-min-height: 35px;
+    -fx-background-radius: 9px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 6px;
+}
+.hero-main-button { -fx-background-color: linear-gradient(to right, #FFFFFF, #EEF2FF); -fx-text-fill: #312E81; -fx-padding: 0 12px; }
+.hero-main-button:hover { -fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.30), 12, 0, 0, 2); }
+.hero-secondary-button { -fx-background-color: rgba(255,255,255,0.12); -fx-border-color: rgba(255,255,255,0.35); -fx-border-radius: 9px; -fx-text-fill: white; -fx-padding: 0 10px; }
+.hero-secondary-button:hover { -fx-background-color: rgba(255,255,255,0.22); }
+.hero-secondary-button .button-icon { -fx-stroke: white; }
+.hero-icon-badge { -fx-min-width: 42px; -fx-pref-width: 42px; -fx-max-width: 42px; -fx-min-height: 42px; -fx-pref-height: 42px; -fx-max-height: 42px; -fx-background-color: rgba(255,255,255,0.14); -fx-border-color: rgba(255,255,255,0.30); -fx-border-radius: 11px; -fx-background-radius: 11px; }
+
+/* Jedna ljubičasta nijansa za svih pet statistika; ikonice sjede u bijelim kvadratima. */
+.stats-row { -fx-min-height: 70px; -fx-pref-height: 72px; -fx-max-height: 74px; }
+.stats-row .stat-card {
+    -fx-min-height: 70px;
+    -fx-pref-height: 72px;
+    -fx-max-height: 74px;
+    -fx-padding: 8px 12px;
+    -fx-background-color: linear-gradient(to bottom right, #4E2AA8, #6540C9);
+    -fx-background-radius: 12px;
+    -fx-border-color: rgba(221,214,254,0.34);
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(49,35,110,0.20), 11, 0, 0, 3);
+}
+.stats-row .stat-icon-box {
+    -fx-min-width: 38px; -fx-pref-width: 38px; -fx-max-width: 38px;
+    -fx-min-height: 38px; -fx-pref-height: 38px; -fx-max-height: 38px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 9px;
+    -fx-effect: dropshadow(gaussian, rgba(25,18,60,0.15), 5, 0, 0, 1);
+}
+.stats-row .stat-value { -fx-font-size: 21px; }
+.stats-row .stat-caption { -fx-font-size: 9px; -fx-max-width: 105px; -fx-text-alignment: right; -fx-alignment: CENTER_RIGHT; }
+
+/* Kompaktniji donji dio ostavlja dovoljno visine za uokvireno zaglavlje. */
+.candidate-content { -fx-spacing: 9px; }
+.filter-card { -fx-padding: 9px 10px; -fx-spacing: 6px; }
+.filter-card > VBox { -fx-spacing: 3px; }
+.filter-card .filter-label { -fx-font-size: 9px; }
+.filter-card .filter-input, .filter-card .filter-combo, .filter-card .filter-date {
+    -fx-min-height: 30px; -fx-pref-height: 30px; -fx-max-height: 30px;
+    -fx-font-size: 9px;
+}
+.filter-card .apply-filters-button, .filter-card .clear-filters-button { -fx-min-height: 30px; -fx-font-size: 9px; }
+.table-title-row { -fx-padding: 7px 11px; }
+.table-title { -fx-font-size: 13px; }
+.table-subtitle { -fx-font-size: 9px; }
+.table-header { -fx-padding: 8px 8px; }
+.table-header .label { -fx-font-size: 9px; }
+.table-footer { -fx-padding: 6px 10px; }
+.table-body { -fx-min-height: 0; }
+
+/* KPI kartice preuzimaju raspored, dekorativne krugove i sjene sa Uplata. */
+.stats-row { -fx-min-height: 104px; -fx-pref-height: 104px; -fx-max-height: 104px; -fx-spacing: 12px; }
+.stats-row .stat-card {
+    -fx-min-height: 102px;
+    -fx-pref-height: 102px;
+    -fx-max-height: 102px;
+    -fx-padding: 0;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+.stats-row .stat-violet { -fx-background-color: linear-gradient(to bottom right, #6D28D9, #8B5CF6); -fx-border-color: rgba(221,214,254,0.38); -fx-effect: dropshadow(gaussian, rgba(109,40,217,0.25), 14, 0, 0, 4); }
+.stats-row .stat-blue { -fx-background-color: linear-gradient(to bottom right, #2563EB, #38BDF8); -fx-border-color: rgba(191,219,254,0.42); -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.24), 14, 0, 0, 4); }
+.stats-row .stat-amber { -fx-background-color: linear-gradient(to bottom right, #D97706, #F59E0B); -fx-border-color: rgba(253,230,138,0.42); -fx-effect: dropshadow(gaussian, rgba(217,119,6,0.24), 14, 0, 0, 4); }
+.stats-row .stat-green { -fx-background-color: linear-gradient(to bottom right, #059669, #10B981); -fx-border-color: rgba(167,243,208,0.42); -fx-effect: dropshadow(gaussian, rgba(5,150,105,0.24), 14, 0, 0, 4); }
+.stats-row .stat-pink { -fx-background-color: linear-gradient(to bottom right, #BE185D, #EC4899); -fx-border-color: rgba(251,207,232,0.44); -fx-effect: dropshadow(gaussian, rgba(190,24,93,0.23), 14, 0, 0, 4); }
+.stat-card-inner { -fx-padding: 12px 15px; }
+.kpi-label { -fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: rgba(255,255,255,0.9); }
+.kpi-number { -fx-font-family: "Consolas", "Segoe UI"; -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; }
+.kpi-description { -fx-font-size: 9px; -fx-text-fill: rgba(255,255,255,0.86); }
+.stat-icon-circle {
+    -fx-min-width: 35px; -fx-pref-width: 35px; -fx-max-width: 35px;
+    -fx-min-height: 35px; -fx-pref-height: 35px; -fx-max-height: 35px;
+    -fx-background-color: rgba(255,255,255,0.91);
+    -fx-border-color: rgba(255,255,255,0.55);
+    -fx-border-radius: 999px; -fx-background-radius: 999px;
+}
+.stat-icon-circle ImageView { -fx-effect: dropshadow(gaussian, rgba(54,31,120,0.18), 2, 0, 0, 0); }
+.kpi-decor-circle { -fx-fill: rgba(255,255,255,0.12); }
+.kpi-decor-circle-soft { -fx-fill: rgba(255,255,255,0.08); }
+
+/* Stat kartice uređene kao na referentnoj slici: ikona gore lijevo,
+   broj i opis ispod, uz tanku obojenu gornju liniju. */
+.stats-row { -fx-min-height: 96px; -fx-pref-height: 96px; -fx-max-height: 96px; -fx-spacing: 11px; }
+.stats-row .stat-card {
+    -fx-min-height: 94px;
+    -fx-pref-height: 94px;
+    -fx-max-height: 94px;
+    -fx-background-color: #6D28D9, #FFFFFF;
+    -fx-background-insets: 0, 3px 0 0 0;
+    -fx-background-radius: 13px 13px 0 0, 11px;
+    -fx-border-color: #E4E6F1;
+    -fx-border-radius: 13px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.13), 11, 0, 0, 3);
+}
+.stats-row .stat-violet { -fx-background-color: #7C3AED, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 13px 13px 0 0, 11px; -fx-effect: dropshadow(gaussian, rgba(124,58,237,0.14), 11, 0, 0, 3); }
+.stats-row .stat-blue { -fx-background-color: #4F8DE8, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 13px 13px 0 0, 11px; -fx-effect: dropshadow(gaussian, rgba(79,141,232,0.14), 11, 0, 0, 3); }
+.stats-row .stat-amber { -fx-background-color: #F5A524, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 13px 13px 0 0, 11px; -fx-effect: dropshadow(gaussian, rgba(245,165,36,0.14), 11, 0, 0, 3); }
+.stats-row .stat-green { -fx-background-color: #17AE69, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 13px 13px 0 0, 11px; -fx-effect: dropshadow(gaussian, rgba(23,174,105,0.14), 11, 0, 0, 3); }
+.stats-row .stat-pink { -fx-background-color: #A855F7, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 13px 13px 0 0, 11px; -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.14), 11, 0, 0, 3); }
+.stats-row .stat-card-inner { -fx-padding: 8px 12px 7px 12px; }
+.stats-row .stat-icon-circle {
+    -fx-min-width: 28px; -fx-pref-width: 28px; -fx-max-width: 28px;
+    -fx-min-height: 28px; -fx-pref-height: 28px; -fx-max-height: 28px;
+    -fx-background-color: #F1ECFC;
+    -fx-border-color: #E6DDFB;
+    -fx-border-radius: 8px; -fx-background-radius: 8px;
+    -fx-effect: none;
+}
+.stats-row .stat-blue .stat-icon-circle { -fx-background-color: #EEF4FE; -fx-border-color: #DCE8FC; }
+.stats-row .stat-amber .stat-icon-circle { -fx-background-color: #FFF7E8; -fx-border-color: #FCE9C1; }
+.stats-row .stat-green .stat-icon-circle { -fx-background-color: #EAF8F1; -fx-border-color: #D1F0E0; }
+.stats-row .stat-pink .stat-icon-circle { -fx-background-color: #F8EEFE; -fx-border-color: #EEDBFA; }
+.stats-row .kpi-number { -fx-text-fill: #151542; -fx-font-size: 17px; }
+.stats-row .kpi-description { -fx-text-fill: #343451; -fx-font-size: 9px; -fx-font-weight: bold; }
+
+/* Lijevi filter je malo širi, tabela time dobija nešto manju širinu. */
+.filter-card { -fx-pref-width: 230px; -fx-min-width: 220px; -fx-max-width: 230px; }
+
+
+/* =========================================
+   SVIH 5 STATISTIČKIH KARTICA
+   ISTI GRADIJENT KAO GORNJA HERO KARTICA
+========================================= */
+
+.stats-row .stat-card,
+.stats-row .stat-violet,
+.stats-row .stat-blue,
+.stats-row .stat-amber,
+.stats-row .stat-green,
+.stats-row .stat-pink {
+
+    -fx-background-color: linear-gradient(
+            to right,
+            #1E1B4B,
+            #312E81,
+            #5B36B8
+    );
+
+    -fx-border-color: rgba(165, 180, 252, 0.25);
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-border-width: 1px;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(30, 27, 75, 0.23),
+            16,
+            0,
+            0,
+            4
+    );
 }
 
-.per-page-combo {
-    -fx-min-height: 32;
-    -fx-pref-height: 32;
-    -fx-max-height: 32;
+/* Uklanjanje dekorativnih krugova sa 5 malih kartica */
+
+.stats-row .stat-card::before,
+.stats-row .stat-card::after,
+.stats-row .stat-violet::before,
+.stats-row .stat-violet::after,
+.stats-row .stat-blue::before,
+.stats-row .stat-blue::after,
+.stats-row .stat-amber::before,
+.stats-row .stat-amber::after,
+.stats-row .stat-green::before,
+.stats-row .stat-green::after,
+.stats-row .stat-pink::before,
+.stats-row .stat-pink::after {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
 }
+
+/* Stat kartice prate referencu: bijela podloga, tanka obojena gornja linija,
+   naslov i ikona gore, broj sa opisom ispod. */
+.stats-row .stat-card,
+.stats-row .stat-violet,
+.stats-row .stat-blue,
+.stats-row .stat-amber,
+.stats-row .stat-green,
+.stats-row .stat-pink {
+    -fx-min-height: 82px;
+    -fx-pref-height: 82px;
+    -fx-max-height: 82px;
+    -fx-padding: 0;
+    -fx-background-color: #7C3AED, #FFFFFF;
+    -fx-background-insets: 0, 3px 0 0 0;
+    -fx-background-radius: 12px 12px 0 0, 11px;
+    -fx-border-color: #E4E6F0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(34,35,75,0.10), 9, 0, 0, 2);
+}
+.stats-row .stat-violet { -fx-background-color: #7C3AED, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 12px 12px 0 0, 11px; }
+.stats-row .stat-blue { -fx-background-color: #4F8DE8, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 12px 12px 0 0, 11px; }
+.stats-row .stat-amber { -fx-background-color: #F5A524, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 12px 12px 0 0, 11px; }
+.stats-row .stat-green { -fx-background-color: #17AE69, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 12px 12px 0 0, 11px; }
+.stats-row .stat-pink { -fx-background-color: #A855F7, #FFFFFF; -fx-background-insets: 0, 3px 0 0 0; -fx-background-radius: 12px 12px 0 0, 11px; }
+.stats-row .stat-card-inner { -fx-padding: 7px 10px 5px 10px; -fx-spacing: 2px; }
+.stats-row .stat-card-title { -fx-text-fill: #343451; -fx-font-size: 8px; -fx-font-weight: bold; }
+.stats-row .stat-card-number { -fx-text-fill: #151542; -fx-font-size: 18px; -fx-font-weight: bold; }
+.stats-row .stat-card-description { -fx-text-fill: #343451; -fx-font-size: 9px; -fx-font-weight: bold; }
+.stats-row .stat-card-footnote { -fx-text-fill: #8589A2; -fx-font-size: 8px; }
+.stats-row .stat-icon-box {
+    -fx-min-width: 27px; -fx-pref-width: 27px; -fx-max-width: 27px;
+    -fx-min-height: 27px; -fx-pref-height: 27px; -fx-max-height: 27px;
+    -fx-background-color: #F1ECFC;
+    -fx-background-radius: 7px;
+    -fx-border-color: #E6DDFB;
+    -fx-border-radius: 7px;
+    -fx-effect: none;
+}
+.stats-row .stat-blue .stat-icon-box { -fx-background-color: #EEF4FE; -fx-border-color: #DCE8FC; }
+.stats-row .stat-amber .stat-icon-box { -fx-background-color: #FFF7E8; -fx-border-color: #FCE9C1; }
+.stats-row .stat-green .stat-icon-box { -fx-background-color: #EAF8F1; -fx-border-color: #D1F0E0; }
+.stats-row .stat-pink .stat-icon-box { -fx-background-color: #F8EEFE; -fx-border-color: #EEDBFA; }
+
+/* Malo veće KPI kartice i njihov sadržaj. */
+.stats-row { -fx-min-height: 96px; -fx-pref-height: 96px; -fx-max-height: 96px; }
+.stats-row .stat-card { -fx-min-height: 96px; -fx-pref-height: 96px; -fx-max-height: 96px; }
+.stats-row .stat-card-inner { -fx-padding: 9px 12px 7px 12px; -fx-spacing: 3px; }
+.stats-row .stat-card-title { -fx-font-size: 9.5px; }
+.stats-row .stat-card-number { -fx-font-size: 20px; }
+.stats-row .stat-card-description { -fx-font-size: 10.5px; }
+.stats-row .stat-card-footnote { -fx-font-size: 9px; }
+.stats-row .stat-icon-box {
+    -fx-min-width: 29px; -fx-pref-width: 29px; -fx-max-width: 29px;
+    -fx-min-height: 29px; -fx-pref-height: 29px; -fx-max-height: 29px;
+}
+
+/* Donji dio se pomjera malo naniže; širi filteri guraju početak tabele udesno. */
+.candidate-data-row { -fx-padding: 13px 0 0 0; }
+.candidate-data-row > .filter-card { -fx-pref-width: 255px; -fx-min-width: 250px; -fx-max-width: 255px; }
+
+/* Čitljiviji red zaglavlja tabele i prostranija polja filtera. */
+.table-header { -fx-padding: 12px 10px; }
+.table-header .label { -fx-font-size: 10px; -fx-padding: 0 3px; }
+.filter-card { -fx-spacing: 7px; }
+.filter-card > VBox { -fx-spacing: 4px; }
+.filter-card .filter-label { -fx-font-size: 10px; }
+.filter-card .filter-input,
+.filter-card .filter-combo,
+.filter-card .filter-date {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
+    -fx-font-size: 10px;
+}
+.filter-card .filter-input { -fx-padding: 0 10px; }
+.filter-card .filter-combo > .list-cell { -fx-font-size: 10px; }
+.filter-card .filter-date > .text-field { -fx-font-size: 10px; }
+.filter-card .apply-filters-button,
+.filter-card .clear-filters-button { -fx-min-height: 33px; -fx-font-size: 10px; }
+
+/* Dodatno povećanje radi čitljivosti na punom prozoru. */
+.table-header { -fx-padding: 14px 11px; }
+.table-header .label { -fx-font-size: 12px; -fx-padding: 0 4px; }
+.filter-card .filter-label { -fx-font-size: 11px; }
+.filter-card .filter-input,
+.filter-card .filter-combo,
+.filter-card .filter-date {
+    -fx-min-height: 37px;
+    -fx-pref-height: 37px;
+    -fx-max-height: 37px;
+    -fx-font-size: 12px;
+}
+.filter-card .filter-input { -fx-padding: 0 11px; }
+.filter-card .filter-combo > .list-cell { -fx-font-size: 12px; }
+.filter-card .filter-date > .text-field { -fx-font-size: 12px; }
+.filter-card .apply-filters-button,
+.filter-card .clear-filters-button { -fx-min-height: 35px; -fx-font-size: 11px; }
+.table-meta { -fx-font-size: 11px; }
+
+.candidate-table-row {
+    -fx-min-height: 58px;
+    -fx-pref-height: 58px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #ECEEF5 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.candidate-table-cell { -fx-padding: 5px 4px; -fx-min-width: 0; }
+.candidate-table-cell > .label,
+.candidate-table-cell > VBox > .label { -fx-text-fill: #25254D; -fx-font-size: 10px; }
+.candidate-avatar {
+    -fx-min-width: 31px; -fx-pref-width: 31px; -fx-max-width: 31px;
+    -fx-min-height: 31px; -fx-pref-height: 31px; -fx-max-height: 31px;
+    -fx-background-color: #EEECF8;
+    -fx-background-radius: 999px;
+}
+.candidate-avatar .label { -fx-text-fill: #5B36B8; -fx-font-size: 9px; -fx-font-weight: bold; }
+.candidate-name-cell { -fx-min-width: 0; }
+.candidate-name-cell .candidate-primary-name { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #202044; }
+.candidate-name-cell .candidate-secondary-name { -fx-font-size: 8px; -fx-text-fill: #8589A2; }
+.category-badge, .complete-badge, .progress-badge, .status-badge {
+    -fx-padding: 4px 7px;
+    -fx-background-radius: 999px;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+.category-badge { -fx-min-width: 22px; -fx-alignment: center; -fx-background-color: #E8F0FF; -fx-text-fill: #3975D6; }
+.complete-badge { -fx-background-color: #E6F7EF; -fx-text-fill: #138A56; }
+.progress-badge { -fx-background-color: #FFF4DE; -fx-text-fill: #A86900; }
+.status-badge { -fx-background-color: #DFF5E9; -fx-text-fill: #138A56; }
+.row-action-button {
+    -fx-min-height: 25px;
+    -fx-pref-height: 25px;
+    -fx-background-radius: 7px;
+    -fx-padding: 0 5px;
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.details-action { -fx-background-color: #EEF2FF; -fx-text-fill: #4F46A5; }
+.details-action:hover { -fx-background-color: #E0E7FF; }
+.edit-action { -fx-background-color: #F3EEFF; -fx-text-fill: #6938B8; }
+.edit-action:hover { -fx-background-color: #E9DFFF; }
+.delete-action { -fx-background-color: #FFF0F0; -fx-text-fill: #D14343; }
+.delete-action:hover { -fx-background-color: #FFE0E0; }
+.candidate-table-cell { -fx-padding: 6px 5px; }
+.candidate-table-cell > .label,
+.candidate-table-cell > VBox > .label { -fx-font-size: 12px; }
+.candidate-name-cell .candidate-primary-name { -fx-font-size: 12px; }
+.candidate-name-cell .candidate-secondary-name { -fx-font-size: 10px; }
+.candidate-avatar { -fx-min-width: 34px; -fx-pref-width: 34px; -fx-max-width: 34px; -fx-min-height: 34px; -fx-pref-height: 34px; -fx-max-height: 34px; }
+.candidate-avatar .label { -fx-font-size: 10px; }
+.category-badge, .complete-badge, .progress-badge, .status-badge { -fx-font-size: 10px; -fx-padding: 5px 8px; }
+.row-action-button { -fx-font-size: 10px; -fx-padding: 0 9px; -fx-min-width: 58px; -fx-pref-width: 58px; -fx-min-height: 31px; -fx-pref-height: 31px; }
+
+.candidate-delete-dialog {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E5E2F0;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.24), 20, 0, 0, 7);
+}
+.candidate-delete-dialog > .content {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+.candidate-delete-dialog > .button-bar { -fx-padding: 14px 0 0 0; }
+.candidate-delete-dialog .button { -fx-background-radius: 8px; -fx-padding: 8px 14px; -fx-font-size: 11px; -fx-font-weight: bold; -fx-cursor: hand; }
+.candidate-delete-dialog .delete-dialog-cancel { -fx-background-color: #F3F4F8; -fx-text-fill: #484965; }
+.candidate-delete-dialog .delete-dialog-confirm { -fx-background-color: #D14343; -fx-text-fill: white; }
+.candidate-delete-dialog .delete-dialog-confirm:hover { -fx-background-color: #B83232; }
+.delete-dialog-content { -fx-alignment: center; -fx-padding: 8px 4px 4px 4px; -fx-text-alignment: center; }
+.delete-dialog-question { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #242344; -fx-wrap-text: true; -fx-text-alignment: center; -fx-alignment: center; }
+.delete-dialog-icon { -fx-min-width: 48px; -fx-pref-width: 48px; -fx-max-width: 48px; -fx-min-height: 48px; -fx-pref-height: 48px; -fx-max-height: 48px; -fx-background-color: #FFF0F0; -fx-background-radius: 15px; }
+.delete-dialog-svg { -fx-fill: transparent; -fx-stroke: #D14343; -fx-stroke-width: 1.8; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+
+.instructor-table-row { -fx-min-height: 62px; -fx-pref-height: 62px; -fx-background-color: #FFFFFF; -fx-border-color: transparent transparent #ECEEF5 transparent; -fx-border-width: 0 0 1px 0; }
+.instructor-avatar { -fx-min-width: 36px; -fx-pref-width: 36px; -fx-max-width: 36px; -fx-min-height: 36px; -fx-pref-height: 36px; -fx-max-height: 36px; -fx-background-color: #EEECF8; -fx-background-radius: 999px; }
+.instructor-avatar .label { -fx-text-fill: #5B36B8; -fx-font-size: 10px; -fx-font-weight: bold; }
+.instructor-cell-label { -fx-font-size: 11px; -fx-text-fill: #25254D; }
+.instructor-dialog { -fx-background-color: white; -fx-background-radius: 18px; -fx-padding: 18px 22px 16px 22px; -fx-spacing: 14px; -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.27), 28, 0, 0, 9); }
+.instructor-dialog-header { -fx-padding: 0 0 13px 0; -fx-border-color: transparent transparent #E8E6F4 transparent; -fx-border-width: 0 0 1px 0; }
+.instructor-dialog-icon { -fx-min-width: 46px; -fx-pref-width: 46px; -fx-max-width: 46px; -fx-min-height: 46px; -fx-pref-height: 46px; -fx-max-height: 46px; -fx-background-color: #EEEAFE; -fx-background-radius: 13px; }
+.instructor-dialog-icon .label { -fx-font-size: 26px; -fx-text-fill: #5B36B8; }
+.instructor-dialog-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #24214E; }
+.instructor-dialog-subtitle { -fx-font-size: 11px; -fx-text-fill: #7C7B9B; }
+.instructor-dialog-close { -fx-background-color: transparent; -fx-text-fill: #5B36B8; -fx-font-size: 24px; -fx-padding: 0 5px; -fx-cursor: hand; }
+.instructor-form-grid { -fx-padding: 4px 0 5px 0; }
+.instructor-field-label { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #343252; }
+.instructor-form-field { -fx-min-height: 38px; -fx-pref-height: 38px; -fx-background-color: #FFFFFF; -fx-background-radius: 9px; -fx-border-color: #DCE2EE; -fx-border-radius: 9px; -fx-font-size: 11px; -fx-text-fill: #25254D; -fx-prompt-text-fill: #9298AD; -fx-padding: 0 10px; }
+.instructor-form-field:focused { -fx-border-color: #7C3AED; }
+.instructor-form-field:disabled { -fx-opacity: 1; -fx-background-color: #F8F8FC; -fx-text-fill: #343451; }
+.instructor-dialog-footer { -fx-padding: 13px 0 0 0; -fx-border-color: #E8E6F4 transparent transparent transparent; -fx-border-width: 1px 0 0 0; }
+.instructor-cancel-button, .instructor-save-button { -fx-min-height: 36px; -fx-background-radius: 9px; -fx-padding: 0 15px; -fx-font-size: 11px; -fx-font-weight: bold; -fx-cursor: hand; }
+.instructor-cancel-button { -fx-background-color: white; -fx-border-color: #D8D3EB; -fx-border-radius: 9px; -fx-text-fill: #4B4B70; }
+.instructor-save-button { -fx-background-color: linear-gradient(to right, #4F46E5, #7C3AED); -fx-text-fill: white; }
