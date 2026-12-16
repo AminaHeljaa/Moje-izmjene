@@ -1,272 +1,571 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import java.lang.String?>
-<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- Stranica ISPITI - samo sadržaj (sidebar i zaglavlje ostaju u glavnom prozoru). Bez skrolanja. -->
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      styleClass="main-content"
-      stylesheets="@css/ispiti.css">
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ba.unze.drivedesk.drivedesk.controller.ExamController"
+           styleClass="exams-page"
+           stylesheets="@css/ispiti.css"
+           maxWidth="Infinity"
+           maxHeight="Infinity">
 
-    <VBox styleClass="ispiti-body" spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
+    <!-- GLAVNI SADRŽAJ MODULA ISPITI -->
+    <VBox fx:id="mainPageContent" styleClass="exams-body" spacing="14" maxWidth="Infinity" maxHeight="Infinity">
 
-        <!-- NASLOV + GLAVNE AKCIJE (F07, F08, F14) -->
-        <HBox alignment="CENTER_LEFT" spacing="10" minHeight="-Infinity">
-            <Label text="Ispiti" styleClass="page-heading"/>
-            <Label text="(0 ukupno)" styleClass="count-badge"/>
+        <!-- HERO HEADER BANNER -->
+        <StackPane fx:id="heroBannerCard" styleClass="hero-banner">
+            <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                <Circle radius="95" layoutX="760" layoutY="-10" styleClass="hero-decor-circle-1"/>
+                <Circle radius="58" layoutX="870" layoutY="72" styleClass="hero-decor-circle-2"/>
+                <Circle radius="42" layoutX="110" layoutY="88" styleClass="hero-decor-circle-3"/>
+            </Pane>
 
-            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER_LEFT" spacing="14" styleClass="hero-banner-content">
+                <StackPane styleClass="hero-icon-emblem">
+                    <SVGPath content="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                             styleClass="hero-emblem-svg" scaleX="0.95" scaleY="0.95"/>
+                </StackPane>
 
-            <Button fx:id="newExamButton" styleClass="action-button, action-primary" minWidth="-Infinity">
-                <graphic>
-                    <Label text="＋" styleClass="action-primary-icon"/>
-                </graphic>
-                <text>Novi ispitni termin</text>
-            </Button>
+                <VBox spacing="4">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="pageTitleLabel" text="Evidencija ispita" styleClass="hero-title"/>
+                        <Label fx:id="roleChipLabel" text="ADMIN" styleClass="hero-role-chip"/>
+                    </HBox>
+                    <Label fx:id="pageSubtitleLabel"
+                           text="Upravljanje ispitnim rokovima, rezultatima i prolaznošću kandidata"
+                           styleClass="hero-subtitle"/>
+                </VBox>
 
-            <Button fx:id="recordResultButton" text="Evidentiraj rezultat" styleClass="action-button" minWidth="-Infinity">
-                <graphic>
-                    <SVGPath styleClass="action-icon"
-                             content="M2.5 8.5 L6 12 L13.5 4"/>
-                </graphic>
-            </Button>
+                <Region HBox.hgrow="ALWAYS"/>
 
-            <Button fx:id="pdfButton" text="PDF izvještaj" styleClass="action-button" minWidth="-Infinity">
-                <graphic>
-                    <SVGPath styleClass="action-icon"
-                             content="M3.5 1.5 H9.5 L12.5 4.5 V14.5 H3.5 Z M9.5 1.5 V4.5 H12.5 M5.5 8 H10.5 M5.5 10.5 H10.5"/>
-                </graphic>
-            </Button>
+                <Button fx:id="newExamButton"
+                        text="+ Zakaži ispit"
+                        visible="false"
+                        managed="false"
+                        onAction="#showNewExamDialog"
+                        styleClass="hero-cta-button"/>
+            </HBox>
+        </StackPane>
 
-            <Button fx:id="exportButton" text="Izvoz" styleClass="action-button" minWidth="-Infinity">
-                <graphic>
-                    <SVGPath styleClass="action-icon"
-                             content="M8 1.5 V10 M4.5 6.5 L8 10 L11.5 6.5 M2 12 V14 H14 V12"/>
-                </graphic>
-            </Button>
+        <!-- 4 VIBRANT GRADIENT KPI KARTICE -->
+        <HBox spacing="14" styleClass="statistics-row">
+
+            <!-- KPI 1: UKUPNO ISPITA (Indigo/Purple) -->
+            <StackPane fx:id="kpiTotalCard" styleClass="kpi-card, kpi-card-indigo"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="210" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="178" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="UKUPNO ISPITA" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle, kpi-well-indigo">
+                            <SVGPath content="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                                     styleClass="kpi-svg-indigo" scaleX="0.68" scaleY="0.68"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="kpiTotalValueLabel" text="0" styleClass="kpi-number"/>
+                    <Label fx:id="kpiTotalDescLabel" text="0 teorija • 0 vožnja" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
+
+            <!-- KPI 2: POLOŽENO & PROLAZNOST -->
+            <StackPane fx:id="kpiPassedCard" styleClass="kpi-card, kpi-card-emerald"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="210" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="178" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="POLOŽENO &amp; PROLAZNOST" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle, kpi-well-emerald">
+                            <SVGPath content="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                     styleClass="kpi-svg-emerald" scaleX="0.72" scaleY="0.72"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="kpiPassedValueLabel" text="0 (0,0%)" styleClass="kpi-number"/>
+                    <Label fx:id="kpiPassedDescLabel" text="0 ocijenjenih ispita" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
+
+            <!-- KPI 3: ZAKAZANO NADOLAZEĆI -->
+            <StackPane fx:id="kpiScheduledCard" styleClass="kpi-card, kpi-card-amber"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="210" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="178" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="ZAKAZANO (NADOLAZEĆI)" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle, kpi-well-amber">
+                            <SVGPath content="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                     styleClass="kpi-svg-amber" scaleX="0.72" scaleY="0.72"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="kpiScheduledValueLabel" text="0" styleClass="kpi-number"/>
+                    <Label fx:id="kpiScheduledDescLabel" text="0 u narednih 7 dana" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
+
+            <!-- KPI 4: PALO / NA PONAVLJANJU -->
+            <StackPane fx:id="kpiFailedCard" styleClass="kpi-card, kpi-card-rose"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                    <Circle radius="48" layoutX="210" layoutY="12" styleClass="kpi-decor-circle"/>
+                    <Circle radius="28" layoutX="178" layoutY="86" styleClass="kpi-decor-circle-soft"/>
+                </Pane>
+                <VBox spacing="5" styleClass="kpi-card-inner">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="PALO / NA PONAVLJANJU" styleClass="kpi-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <StackPane styleClass="kpi-icon-circle, kpi-well-rose">
+                            <SVGPath content="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                                     styleClass="kpi-svg-rose" scaleX="0.68" scaleY="0.68"/>
+                        </StackPane>
+                    </HBox>
+                    <Label fx:id="kpiFailedValueLabel" text="0" styleClass="kpi-number"/>
+                    <Label fx:id="kpiFailedDescLabel" text="0 odgođeno" styleClass="kpi-description"/>
+                </VBox>
+            </StackPane>
         </HBox>
 
-        <!-- PRETRAGA I FILTRIRANJE (F09) -->
-        <HBox styleClass="filter-card" spacing="10" alignment="BOTTOM_LEFT" minHeight="-Infinity">
-
-            <TextField fx:id="searchField"
-                       promptText="Pretraži kandidata..."
-                       styleClass="filter-search"
-                       HBox.hgrow="ALWAYS"
-                       minWidth="110"
-                       prefWidth="190"/>
-
-            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="100" prefWidth="140">
-                <Label text="Vrsta ispita" styleClass="filter-label"/>
-                <ComboBox fx:id="typeFilter" promptText="Sve vrste" styleClass="filter-combo"
-                          maxWidth="Infinity" minWidth="0">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Sve vrste"/>
-                            <String fx:value="Teorijski"/>
-                            <String fx:value="Praktični"/>
-                        </FXCollections>
-                    </items>
-                </ComboBox>
+        <!-- NAPREDNI MULTI-KRITERIJSKI FILTER BAR -->
+        <HBox fx:id="filterCard" styleClass="filter-card" spacing="10" alignment="BOTTOM_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Pretraga" styleClass="filter-label"/>
+                <HBox fx:id="searchInputBox" styleClass="search-box-inline" alignment="CENTER_LEFT" spacing="8">
+                    <SVGPath content="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                             styleClass="search-svg" scaleX="0.65" scaleY="0.65"/>
+                    <TextField fx:id="searchField"
+                               promptText="Pretraži kandidata, JMBG ili napomenu..."
+                               styleClass="search-field"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
             </VBox>
 
-            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="80" prefWidth="100">
-                <Label text="Kategorija" styleClass="filter-label"/>
-                <ComboBox fx:id="categoryFilter" promptText="Sve" styleClass="filter-combo"
-                          maxWidth="Infinity" minWidth="0">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Sve"/>
-                            <String fx:value="A"/>
-                            <String fx:value="B"/>
-                            <String fx:value="C"/>
-                            <String fx:value="C1"/>
-                            <String fx:value="D"/>
-                        </FXCollections>
-                    </items>
-                </ComboBox>
+            <VBox spacing="4">
+                <Label text="Tip ispita" styleClass="filter-label"/>
+                <StackPane styleClass="segmented-control" alignment="CENTER_LEFT">
+                    <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+                        <Region fx:id="typeSegmentedSlider" styleClass="segmented-slider" layoutX="0" layoutY="0"/>
+                    </Pane>
+                    <HBox fx:id="typeSegmentedButtons" spacing="2" alignment="CENTER_LEFT">
+                        <Button fx:id="typeSegAllBtn" text="Svi" onAction="#selectTypeAll"
+                                styleClass="segmented-btn, segmented-btn-active"/>
+                        <Button fx:id="typeSegTheoryBtn" text="Teorija" onAction="#selectTypeTheory"
+                                styleClass="segmented-btn"/>
+                        <Button fx:id="typeSegFirstAidBtn" text="Prva pomoć" onAction="#selectTypeFirstAid"
+                                styleClass="segmented-btn"/>
+                        <Button fx:id="typeSegPracticalBtn" text="Vožnja" onAction="#selectTypePractical"
+                                styleClass="segmented-btn"/>
+                    </HBox>
+                </StackPane>
             </VBox>
 
-            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="100" prefWidth="125">
+            <VBox spacing="4">
+                <Label text="Status ispita" styleClass="filter-label"/>
+                <ComboBox fx:id="statusFilter" promptText="Svi statusi" styleClass="filter-combo-sm"/>
+            </VBox>
+
+            <VBox fx:id="instructorFilterBox" spacing="4">
+                <Label text="Instruktor" styleClass="filter-label"/>
+                <ComboBox fx:id="instructorFilter" promptText="Svi instruktori" styleClass="filter-combo"/>
+            </VBox>
+
+            <VBox spacing="4">
                 <Label text="Datum od" styleClass="filter-label"/>
-                <DatePicker fx:id="dateFromFilter" promptText="Odaberi datum" styleClass="filter-date"
-                            maxWidth="Infinity" minWidth="0"/>
+                <DatePicker fx:id="dateFromFilter" promptText="Od" styleClass="filter-date"/>
             </VBox>
 
-            <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="100" prefWidth="125">
+            <VBox spacing="4">
                 <Label text="Datum do" styleClass="filter-label"/>
-                <DatePicker fx:id="dateToFilter" promptText="Odaberi datum" styleClass="filter-date"
-                            maxWidth="Infinity" minWidth="0"/>
+                <DatePicker fx:id="dateToFilter" promptText="Do" styleClass="filter-date"/>
             </VBox>
 
-            <Button fx:id="applyFiltersButton" text="Primijeni" styleClass="action-button" minWidth="-Infinity">
-                <graphic>
-                    <SVGPath styleClass="action-icon"
-                             content="M2 2.5 H14 L9.5 8.2 V13.5 L6.5 12 V8.2 Z"/>
-                </graphic>
-            </Button>
-
-            <Button fx:id="clearFiltersButton" text="Očisti" styleClass="clear-button" minWidth="-Infinity"/>
-
+            <Button text="Poništi filtere"
+                    onAction="#clearFilters"
+                    styleClass="clear-button"/>
         </HBox>
 
-        <!-- GLAVNI DIO: LIJEVO STATISTIKA, DESNO TRI KOLONE ISPITA -->
-        <HBox spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
-
-            <!-- ===== LIJEVO: PROLAZNOST + PREGLED (F10) ===== -->
-            <VBox spacing="12" minWidth="230" prefWidth="240" maxWidth="240">
-
-                <VBox styleClass="side-card" spacing="10" alignment="TOP_LEFT" minHeight="-Infinity">
-                    <Label text="Statistika prolaznosti" styleClass="side-title"/>
-
-                    <StackPane minHeight="120" prefHeight="120">
-                        <Circle radius="48" fill="TRANSPARENT" stroke="#E9EAF0" strokeWidth="12"/>
-                        <VBox alignment="CENTER" spacing="1">
-                            <Label fx:id="passRateLabel" text="0%" styleClass="donut-value"/>
-                            <Label text="Prolaznost" styleClass="donut-caption"/>
-                        </VBox>
-                    </StackPane>
-
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
-                        <Label text="●" styleClass="dot-green"/>
-                        <Label text="Položili" styleClass="summary-row-label"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="passedLabel" text="0" styleClass="summary-row-value"/>
-                    </HBox>
-
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
-                        <Label text="●" styleClass="dot-red"/>
-                        <Label text="Pali" styleClass="summary-row-label"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="failedLabel" text="0" styleClass="summary-row-value"/>
-                    </HBox>
-
-                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
-                        <Label text="●" styleClass="dot-orange"/>
-                        <Label text="Zakazani" styleClass="summary-row-label"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="scheduledLabel" text="0" styleClass="summary-row-value"/>
-                    </HBox>
+        <!-- TABELA ISPITA -->
+        <VBox fx:id="tableCard" styleClass="table-card" spacing="0" VBox.vgrow="ALWAYS">
+            <HBox styleClass="table-heading" alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="1">
+                    <Label text="Raspored i rezultati ispita" styleClass="section-title"/>
+                    <Label fx:id="tableHintLabel"
+                           text="Kliknite Detalji za pregled ispita, Uredi za unos rezultata ili Obriši za uklanjanje"
+                           styleClass="table-hint"/>
                 </VBox>
-
-                <VBox styleClass="side-card" spacing="10" VBox.vgrow="ALWAYS" minHeight="0">
-                    <Label text="Pregled" styleClass="side-title"/>
-
-                    <VBox spacing="2">
-                        <Label text="Ispiti ove sedmice" styleClass="summary-title"/>
-                        <Label fx:id="weekExamsLabel" text="0" styleClass="summary-value"/>
-                    </VBox>
-
-                    <VBox spacing="2">
-                        <Label text="Prosječan broj bodova (teorija)" styleClass="summary-title"/>
-                        <Label fx:id="avgScoreLabel" text="0" styleClass="summary-value"/>
-                    </VBox>
-
-                    <VBox spacing="2">
-                        <Label text="Spremni za ispit" styleClass="summary-title"/>
-                        <Label fx:id="readyLabel" text="0" styleClass="summary-value"/>
-                    </VBox>
-                </VBox>
-
-            </VBox>
-
-            <!-- ===== DESNO: KOLONE ZAKAZANI / POLOŽILI / PALI (F07) ===== -->
-            <HBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="0">
-
-                <!-- ZAKAZANI -->
-                <VBox styleClass="exam-column" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" minHeight="0">
-                    <HBox styleClass="column-header, header-orange" alignment="CENTER_LEFT" spacing="8" minHeight="-Infinity">
-                        <Label text="●" styleClass="dot-orange"/>
-                        <Label text="Zakazani ispiti" styleClass="column-title"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="scheduledCount" text="0" styleClass="column-count"/>
-                    </HBox>
-
-                    <!-- Kartice zakazanih ispita se dodaju u scheduledList kad se poveže baza -->
-                    <VBox fx:id="scheduledList" styleClass="column-body" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
-                        <VBox fx:id="scheduledEmpty" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
-                            <Label text="Nema zakazanih ispita" styleClass="table-empty-title"/>
-                            <Label text="Zakažite novi ispitni termin." styleClass="table-empty-description"/>
-                        </VBox>
-
-                        <!--
-                        PRIMJER KARTICE ISPITA (za kasnije, kad se poveže baza) - kopirati u kod kontrolera:
-
-                        <VBox styleClass="exam-card" spacing="6">
-                            <HBox alignment="CENTER_LEFT" spacing="8">
-                                <Label text="Emir Hadžić" styleClass="cell-name"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="B" styleClass="category-chip"/>
-                            </HBox>
-                            <Label text="Teorijski ispit • 2. pokušaj" styleClass="cell-muted"/>
-                            <HBox alignment="CENTER_LEFT" spacing="8">
-                                <Label text="15. 12. 2026. u 10:00" styleClass="cell-text"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="82 / 100 bodova" styleClass="pill, pill-green"/>
-                                <MenuButton text="⋯" styleClass="row-icon-button, row-menu-button">
-                                    <items>
-                                        <MenuItem text="Evidentiraj rezultat"/>
-                                        <MenuItem text="Uredi termin"/>
-                                        <MenuItem text="Obriši"/>
-                                    </items>
-                                </MenuButton>
-                            </HBox>
-                        </VBox>
-                        -->
-                    </VBox>
-                </VBox>
-
-                <!-- POLOŽILI -->
-                <VBox styleClass="exam-column" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" minHeight="0">
-                    <HBox styleClass="column-header, header-green" alignment="CENTER_LEFT" spacing="8" minHeight="-Infinity">
-                        <Label text="●" styleClass="dot-green"/>
-                        <Label text="Položili" styleClass="column-title"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="passedCount" text="0" styleClass="column-count"/>
-                    </HBox>
-
-                    <VBox fx:id="passedList" styleClass="column-body" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
-                        <VBox fx:id="passedEmpty" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
-                            <Label text="Nema položenih ispita" styleClass="table-empty-title"/>
-                            <Label text="Rezultati će se prikazati ovdje." styleClass="table-empty-description"/>
-                        </VBox>
-                    </VBox>
-                </VBox>
-
-                <!-- PALI -->
-                <VBox styleClass="exam-column" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" minHeight="0">
-                    <HBox styleClass="column-header, header-red" alignment="CENTER_LEFT" spacing="8" minHeight="-Infinity">
-                        <Label text="●" styleClass="dot-red"/>
-                        <Label text="Pali / ponavljanje" styleClass="column-title"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="failedCount" text="0" styleClass="column-count"/>
-                    </HBox>
-
-                    <VBox fx:id="failedList" styleClass="column-body" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
-                        <VBox fx:id="failedEmpty" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
-                            <Label text="Nema palih ispita" styleClass="table-empty-title"/>
-                            <Label text="Rezultati će se prikazati ovdje." styleClass="table-empty-description"/>
-                        </VBox>
-                    </VBox>
-                </VBox>
-
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="paginationInfo" text="Prikazano 0 od 0 ispita" styleClass="pagination-info"/>
             </HBox>
 
-        </HBox>
-
+            <TableView fx:id="examsTable" styleClass="exams-table" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="candidateColumn" text="KANDIDAT" minWidth="180" prefWidth="210"/>
+                    <TableColumn fx:id="instructorColumn" text="INSTRUKTOR" minWidth="120" prefWidth="140"/>
+                    <TableColumn fx:id="typeColumn" text="TIP ISPITA" minWidth="120" prefWidth="140"/>
+                    <TableColumn fx:id="dateColumn" text="DATUM I VRIJEME" minWidth="126" prefWidth="140"/>
+                    <TableColumn fx:id="attemptColumn" text="POKUŠAJ" minWidth="88" prefWidth="96"/>
+                    <TableColumn fx:id="scoreColumn" text="BODOVI" minWidth="74" prefWidth="82"/>
+                    <TableColumn fx:id="statusColumn" text="STATUS" minWidth="105" prefWidth="115"/>
+                    <TableColumn fx:id="actionsColumn" text="AKCIJE" minWidth="148" prefWidth="156"/>
+                </columns>
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="8" styleClass="empty-box">
+                        <StackPane styleClass="empty-icon-circle">
+                            <SVGPath content="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                     styleClass="empty-svg" scaleX="0.9" scaleY="0.9"/>
+                        </StackPane>
+                        <Label text="Nema evidentiranih ispita" styleClass="empty-title"/>
+                        <Label text="Prilagodite filtere ili zakažite novi ispit putem dugmeta iznad."
+                               styleClass="empty-description"/>
+                    </VBox>
+                </placeholder>
+            </TableView>
+        </VBox>
     </VBox>
 
-</VBox>
+    <!-- ANIMIRANI SLIDE-OVER DRAWER / MODAL OVERLAY -->
+    <StackPane fx:id="drawerOverlay"
+               visible="false"
+               managed="false"
+               maxWidth="Infinity"
+               maxHeight="Infinity">
+
+        <Region fx:id="drawerBackdrop"
+                styleClass="drawer-backdrop"
+                onMouseClicked="#closeOverlay"
+                maxWidth="Infinity"
+                maxHeight="Infinity"/>
+
+        <StackPane alignment="CENTER_RIGHT" pickOnBounds="false">
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <StackPane fx:id="drawerCard"
+                       styleClass="drawer-card"
+                       prefWidth="480"
+                       maxWidth="480"
+                       maxHeight="Infinity">
+
+                <!-- 1. FORMA ZA ZAKAZIVANJE / UREĐIVANJE ISPITA -->
+                <VBox fx:id="examFormView" spacing="0" styleClass="drawer-inner" maxHeight="Infinity">
+                    <HBox styleClass="drawer-header-gradient" alignment="CENTER_LEFT" spacing="10">
+                        <StackPane styleClass="drawer-header-badge">
+                            <SVGPath content="M12 6v12m6-6H6" styleClass="drawer-badge-svg" scaleX="0.72" scaleY="0.72"/>
+                        </StackPane>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="drawerTitleLabel" text="Zakaži ispit" styleClass="drawer-title-white"/>
+                            <Label fx:id="drawerSubtitleLabel"
+                                   text="Unesite detalje ispitnog roka ili rezultat kandidata"
+                                   styleClass="drawer-subtitle-white"/>
+                        </VBox>
+                        <Button text="✕" onAction="#closeOverlay" styleClass="drawer-close-btn-light"/>
+                    </HBox>
+
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                                styleClass="drawer-scroll" VBox.vgrow="ALWAYS">
+                        <VBox spacing="13" styleClass="drawer-form-body">
+                            <!-- KANDIDAT -->
+                            <VBox spacing="6">
+                                <Label text="Kandidat *" styleClass="form-label"/>
+                                <ComboBox fx:id="candidateComboBox"
+                                          maxWidth="Infinity"
+                                          promptText="Odaberite kandidata"
+                                          styleClass="form-combo"/>
+                            </VBox>
+
+                            <!-- KATEGORIJA + TIP ISPITA -->
+                            <HBox spacing="10">
+                                <VBox spacing="6" prefWidth="135">
+                                    <Label text="Kategorija *" styleClass="form-label"/>
+                                    <ComboBox fx:id="categoryComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Kategorija"
+                                              styleClass="form-combo"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Tip ispita *" styleClass="form-label"/>
+                                    <ComboBox fx:id="examTypeComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Odaberite tip"
+                                              styleClass="form-combo"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- DATUM I VRIJEME -->
+                            <HBox spacing="10">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Datum ispita *" styleClass="form-label"/>
+                                    <DatePicker fx:id="examDatePicker" maxWidth="Infinity" styleClass="form-date-picker"/>
+                                </VBox>
+                                <VBox spacing="6" prefWidth="130">
+                                    <Label text="Vrijeme (HH:mm) *" styleClass="form-label"/>
+                                    <TextField fx:id="examTimeField"
+                                               promptText="09:00"
+                                               styleClass="form-text-field"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- BROJ POKUŠAJA I BODOVI -->
+                            <HBox spacing="10">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Broj pokušaja *" styleClass="form-label"/>
+                                    <TextField fx:id="attemptField"
+                                               promptText="1"
+                                               styleClass="form-text-field"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Bodovi (0 - 100)" styleClass="form-label"/>
+                                    <TextField fx:id="scoreField"
+                                               promptText="npr. 85,50"
+                                               styleClass="form-text-field"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- INTERAKTIVNE STATUS KARTICE -->
+                            <VBox spacing="6">
+                                <Label text="Status ispita *" styleClass="form-label"/>
+                                <HBox spacing="8">
+                                    <VBox fx:id="statusScheduledCard"
+                                          styleClass="status-select-card, status-select-card-active"
+                                          alignment="CENTER"
+                                          spacing="4"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectScheduledStatus">
+                                        <StackPane styleClass="status-icon-badge">
+                                            <SVGPath content="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                     styleClass="status-card-svg" scaleX="0.62" scaleY="0.62"/>
+                                        </StackPane>
+                                        <Label text="Zakazan" styleClass="status-card-title"/>
+                                    </VBox>
+
+                                    <VBox fx:id="statusPassedCard"
+                                          styleClass="status-select-card"
+                                          alignment="CENTER"
+                                          spacing="4"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectPassedStatus">
+                                        <StackPane styleClass="status-icon-badge">
+                                            <SVGPath content="M5 13l4 4L19 7"
+                                                     styleClass="status-card-svg" scaleX="0.65" scaleY="0.65"/>
+                                        </StackPane>
+                                        <Label text="Položio" styleClass="status-card-title"/>
+                                    </VBox>
+
+                                    <VBox fx:id="statusFailedCard"
+                                          styleClass="status-select-card"
+                                          alignment="CENTER"
+                                          spacing="4"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectFailedStatus">
+                                        <StackPane styleClass="status-icon-badge">
+                                            <SVGPath content="M6 18L18 6M6 6l12 12"
+                                                     styleClass="status-card-svg" scaleX="0.62" scaleY="0.62"/>
+                                        </StackPane>
+                                        <Label text="Pao" styleClass="status-card-title"/>
+                                    </VBox>
+
+                                    <VBox fx:id="statusPostponedCard"
+                                          styleClass="status-select-card"
+                                          alignment="CENTER"
+                                          spacing="4"
+                                          HBox.hgrow="ALWAYS"
+                                          prefWidth="0"
+                                          onMouseClicked="#selectPostponedStatus">
+                                        <StackPane styleClass="status-icon-badge">
+                                            <SVGPath content="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                     styleClass="status-card-svg" scaleX="0.62" scaleY="0.62"/>
+                                        </StackPane>
+                                        <Label text="Odgođen" styleClass="status-card-title"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- NAPOMENA -->
+                            <VBox spacing="6">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Napomena" styleClass="form-label"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="notesCountLabel" text="0 / 255" styleClass="char-count-label"/>
+                                </HBox>
+                                <TextArea fx:id="notesArea"
+                                          promptText="npr. Kandidat spreman, ispit u 09:00 ispred centra..."
+                                          prefRowCount="3"
+                                          wrapText="true"
+                                          styleClass="form-textarea"/>
+                            </VBox>
+
+                            <!-- VALIDACIJA -->
+                            <Label fx:id="formValidationLabel"
+                                   styleClass="validation-error-banner"
+                                   wrapText="true"
+                                   maxWidth="Infinity"
+                                   visible="false"
+                                   managed="false"/>
+                        </VBox>
+                    </ScrollPane>
+
+                    <HBox styleClass="drawer-footer" spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Otkaži" onAction="#closeOverlay" styleClass="secondary-button"/>
+                        <Button fx:id="saveExamButton"
+                                text="Sačuvaj ispit"
+                                onAction="#handleSaveExam"
+                                styleClass="primary-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 2. ANIMIRANA POTVRDA USPJEHA SA EMERALD PRSTENOM -->
+                <VBox fx:id="successStateView"
+                      alignment="CENTER"
+                      spacing="16"
+                      visible="false"
+                      managed="false"
+                      styleClass="drawer-inner, success-container">
+                    <StackPane prefWidth="150" prefHeight="150" maxWidth="150" maxHeight="150">
+                        <Pane fx:id="confettiLayer" prefWidth="150" prefHeight="150" mouseTransparent="true"/>
+                        <Circle fx:id="successBurstRingOuter" radius="46" styleClass="success-burst-ring-outer"/>
+                        <Circle fx:id="successBurstRing" radius="44" styleClass="success-burst-ring"/>
+                        <StackPane fx:id="successBadgeContainer" prefWidth="88" prefHeight="88" maxWidth="88" maxHeight="88">
+                            <Circle fx:id="successCircle" radius="43" styleClass="success-circle"/>
+                            <SVGPath fx:id="successCheckmark"
+                                     content="M 24 44 L 37 57 L 62 30"
+                                     styleClass="success-checkmark"/>
+                        </StackPane>
+                    </StackPane>
+                    <Label fx:id="successTitleLabel" text="Ispit uspješno sačuvan!" styleClass="success-title"/>
+                    <Label fx:id="successDetailLabel" text="" styleClass="success-detail" wrapText="true"/>
+                </VBox>
+
+                <!-- 3. DETALJI ISPITA -->
+                <VBox fx:id="detailsView"
+                      spacing="0"
+                      visible="false"
+                      managed="false"
+                      styleClass="drawer-inner"
+                      maxHeight="Infinity">
+                    <HBox styleClass="drawer-header-gradient" alignment="CENTER_LEFT" spacing="10">
+                        <StackPane styleClass="drawer-header-badge">
+                            <SVGPath content="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"
+                                     styleClass="drawer-badge-svg" scaleX="0.68" scaleY="0.68"/>
+                        </StackPane>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Detalji ispita" styleClass="drawer-title-white"/>
+                            <Label fx:id="detailNumberLabel" text="#ISP-00001" styleClass="detail-id-chip-light"/>
+                        </VBox>
+                        <Button text="✕" onAction="#closeOverlay" styleClass="drawer-close-btn-light"/>
+                    </HBox>
+
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                                styleClass="drawer-scroll" VBox.vgrow="ALWAYS">
+                        <VBox spacing="14" styleClass="drawer-form-body">
+                            <VBox styleClass="detail-hero-card" spacing="8" alignment="CENTER_LEFT">
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="detailStatusPill" text="Zakazan" styleClass="status-pill"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailTypePill" text="Teorija" styleClass="exam-type-pill"/>
+                                </HBox>
+                                <Label fx:id="detailCandidateHeroLabel" text="—" styleClass="detail-hero-name"/>
+                                <Label fx:id="detailDateLabel" text="—" styleClass="detail-hero-date"/>
+                            </VBox>
+
+                            <VBox styleClass="detail-card" spacing="10">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="JMBG kandidata" styleClass="detail-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailJmbgLabel" text="—" styleClass="detail-val-mono"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Kategorija" styleClass="detail-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailCategoryLabel" text="—" styleClass="detail-val"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Instruktor" styleClass="detail-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailInstructorLabel" text="—" styleClass="detail-val"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Broj pokušaja" styleClass="detail-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailAttemptLabel" text="1. pokušaj" styleClass="detail-val"/>
+                                </HBox>
+                                <VBox spacing="4" styleClass="detail-notes-box">
+                                    <Label text="Napomena" styleClass="detail-key"/>
+                                    <Label fx:id="detailNotesLabel" text="Nema dodatne napomene" styleClass="detail-val" wrapText="true"/>
+                                </VBox>
+                            </VBox>
+
+                            <VBox styleClass="detail-card" spacing="8">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Ostvareni bodovi" styleClass="detail-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailScoreLabel" text="Nije ocijenjeno" styleClass="detail-val-mono"/>
+                                </HBox>
+                                <ProgressBar fx:id="detailScoreBar" progress="0" maxWidth="Infinity" styleClass="score-progress"/>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+
+                    <HBox styleClass="drawer-footer" spacing="10" alignment="CENTER_RIGHT">
+                        <Button fx:id="detailEditButton" text="Uredi ispit" onAction="#editFromDetails" styleClass="secondary-button"/>
+                        <Button text="Zatvori" onAction="#closeOverlay" styleClass="primary-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 4. POTVRDA BRISANJA -->
+                <VBox fx:id="deleteConfirmView"
+                      alignment="CENTER"
+                      spacing="16"
+                      visible="false"
+                      managed="false"
+                      styleClass="drawer-inner, delete-confirm-container">
+                    <StackPane styleClass="danger-icon-circle">
+                        <SVGPath content="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                 styleClass="danger-svg"/>
+                    </StackPane>
+                    <Label text="Obrisati ovaj ispit?" styleClass="drawer-title"/>
+                    <Label fx:id="deleteSummaryLabel"
+                           text=""
+                           styleClass="delete-summary-text"
+                           wrapText="true"/>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="Otkaži" onAction="#closeOverlay" styleClass="secondary-button"/>
+                        <Button text="Obriši ispit" onAction="#confirmDeleteExam" styleClass="danger-button"/>
+                    </HBox>
+                </VBox>
+            </StackPane>
+        </StackPane>
+    </StackPane>
+</StackPane>

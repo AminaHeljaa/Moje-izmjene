@@ -224,7 +224,7 @@
 
 .kpi-number {
     -fx-font-family: "Consolas", "Segoe UI";
-    -fx-font-size: 22px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
     -fx-text-fill: #FFFFFF;
 }
@@ -489,10 +489,10 @@
 .filter-card,
 .table-card {
     -fx-background-color: #FFFFFF;
-    -fx-background-radius: 13px;
-    -fx-border-color: #E3E7F5;
-    -fx-border-radius: 13px;
-    -fx-effect: dropshadow(gaussian, rgba(30, 27, 75, 0.055), 14, 0, 0, 4);
+    -fx-background-radius: 14px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.055), 14, 0, 0, 4);
 }
 
 .filter-card {
@@ -528,7 +528,7 @@
     -fx-border-color: transparent;
     -fx-padding: 0;
     -fx-font-size: 12px;
-    -fx-text-fill: #1E1B4B;
+    -fx-text-fill: #0F172A;
     -fx-prompt-text-fill: #94A3B8;
 }
 
@@ -552,9 +552,9 @@
 .filter-combo-sm:focused,
 .filter-date:focused,
 .focused-input {
-    -fx-border-color: #6366F1;
+    -fx-border-color: #4F46E5;
     -fx-background-color: #FFFFFF;
-    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.18), 10, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.16), 10, 0, 0, 0);
 }
 
 .clear-button {
@@ -581,19 +581,19 @@
 
 .table-heading {
     -fx-padding: 14px 18px;
-    -fx-border-color: transparent transparent #EAEFF8 transparent;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
     -fx-border-width: 0 0 1px 0;
 }
 
 .section-title {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1E1B4B;
+    -fx-text-fill: #0F172A;
 }
 
 .table-hint {
     -fx-font-size: 11px;
-    -fx-text-fill: #8892A8;
+    -fx-text-fill: #64748B;
 }
 
 .pagination-info {

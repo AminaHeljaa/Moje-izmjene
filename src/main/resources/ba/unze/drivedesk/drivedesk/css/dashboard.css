@@ -40,6 +40,19 @@
     -fx-text-fill: white;
 }
 
+.nav-svg-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #D8D3EE;
+    -fx-stroke-width: 1.9;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-item:hover .nav-svg-icon,
+.nav-item.active .nav-svg-icon {
+    -fx-stroke: #FFFFFF;
+}
+
 /* ODJAVA */
 .logout-item {
     -fx-padding: 13 21 10 21;
@@ -166,14 +179,14 @@
     -fx-background-radius: 12, 0 0 12 12;
     -fx-background-insets: 0, 5 0 0 0;
     -fx-padding: 15 16 9 16;
-    -fx-spacing: 4;
-    -fx-min-height: 126;
-    -fx-pref-height: 126;
-    -fx-max-height: 126;
+    -fx-spacing: 3;
+    -fx-min-height: 124;
+    -fx-pref-height: 124;
+    -fx-max-height: 124;
     -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.08), 12, 0, 0, 3);
 }
 
-/* Prva boja = gornji obojeni dio, druga = bijela kartica */
+/* Prva boja = gornja traka, druga = bijela kartica */
 .stat-purple { -fx-background-color: #7C3AED, white; }
 .stat-blue   { -fx-background-color: #4F8DE8, white; }
 .stat-orange { -fx-background-color: #F5A524, white; }
@@ -192,12 +205,12 @@
 }
 
 .stat-footer {
-    -fx-min-height: 26;
-    -fx-pref-height: 26;
-    -fx-max-height: 26;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-max-height: 24;
 }
 
-/* IKONA U KVADRATU */
+/* IKONA U OBOJENOJ KOCKICI */
 .stat-icon-box {
     -fx-background-radius: 9;
     -fx-min-width: 32;
@@ -374,6 +387,20 @@
     -fx-text-fill: #6540C9;
     -fx-font-size: 10px;
     -fx-font-weight: bold;
+}
+
+.stats-shortcut-link {
+    -fx-background-color: #EDE7FB;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+}
+
+.stats-shortcut-link:hover {
+    -fx-background-color: #DFD5F7;
 }
 
 /* BRZE AKCIJE */

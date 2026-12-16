@@ -27,6 +27,7 @@ public class DashboardController {
     @FXML private VBox reminderList;
     @FXML private Label emptyReminders;
     @FXML private VBox contentArea;
+    @FXML private HBox statistikaNav;
 
     private List<Node> homeContent;
 
@@ -53,6 +54,7 @@ public class DashboardController {
             case "uplateNav" -> "uplate";
             case "ispitiNav" -> "ispiti";
             case "izvjestajiNav" -> "izvjestaji";
+            case "statistikaNav" -> "statistika";
             case "dokumentacijaNav" -> "dokumentacija";
             case "korisniciNav" -> "korisnici";
             case "postavkeNav" -> "postavke";
@@ -60,7 +62,15 @@ public class DashboardController {
         };
 
         if (pageName == null) return;
+        loadPageIntoContentArea(pageName, clickedItem);
+    }
 
+    @FXML
+    private void openStatisticsFromHome() {
+        loadPageIntoContentArea("statistika", statistikaNav);
+    }
+
+    private void loadPageIntoContentArea(String pageName, Node navItem) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(
                     "/ba/unze/drivedesk/drivedesk/" + pageName + ".fxml"));
@@ -69,11 +79,10 @@ public class DashboardController {
                 region.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 VBox.setVgrow(region, Priority.ALWAYS);
             }
-            if (page instanceof javafx.scene.layout.Region region) {
-                VBox.setVgrow(region, Priority.ALWAYS);
-            }
             contentArea.getChildren().setAll(page);
-            setActiveNavigation(clickedItem);
+            if (navItem != null) {
+                setActiveNavigation(navItem);
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
