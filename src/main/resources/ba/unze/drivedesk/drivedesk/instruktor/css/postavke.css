@@ -1,0 +1,212 @@
+
+/* ===== POSTAVKE INSTRUKTORA ===== */
+
+.main-content {
+    -fx-background-color: #F5F6FA;
+}
+
+.settings-body {
+    -fx-background-color: #F5F6FA;
+    -fx-padding: 4 12 6 12;
+}
+
+/* NASLOV */
+
+.page-heading {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #8A8DA0;
+    -fx-font-size: 11px;
+}
+
+.role-badge {
+    -fx-background-color: #EDE7FB;
+    -fx-background-radius: 7;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10 6 10;
+}
+
+/* NASLOVI SEKCIJA */
+
+.section-title {
+    -fx-text-fill: #8A8DA0;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 0 0 4;
+}
+
+/* KARTICE */
+
+.options-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-effect: dropshadow(gaussian, rgba(25, 23, 47, 0.06), 10, 0, 0, 2);
+}
+
+.option-row {
+    -fx-padding: 10 18 10 18;
+    -fx-border-color: transparent transparent #EEF0F4 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-min-height: 58;
+}
+
+.option-row-last {
+    -fx-border-width: 0;
+}
+
+.option-row:hover {
+    -fx-background-color: #FAF9FE;
+}
+
+.option-title {
+    -fx-text-fill: #1B1A2E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.option-desc {
+    -fx-text-fill: #8A8DA0;
+    -fx-font-size: 11px;
+}
+
+/* DUGMAD ZA OPCIJE */
+
+.option-action {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 8;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 12 7 12;
+    -fx-cursor: hand;
+}
+
+.option-action:hover {
+    -fx-background-color: #F1EDFB;
+    -fx-border-color: #BDB0E8;
+}
+
+/* COMBO BOX */
+
+.option-combo {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D9DBE6;
+    -fx-border-radius: 8;
+    -fx-font-size: 12px;
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-max-height: 32;
+    -fx-cursor: hand;
+}
+
+.option-combo:focused {
+    -fx-border-color: #6540C9;
+    -fx-background-insets: 0;
+}
+
+.option-combo > .list-cell {
+    -fx-text-fill: #1B1A2E;
+    -fx-padding: 0 0 0 12;
+    -fx-background-color: transparent;
+}
+
+.option-combo > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 6;
+}
+
+.option-combo > .arrow-button > .arrow {
+    -fx-background-color: #6B6F85;
+}
+
+/* SWITCH */
+
+.option-switch > .box {
+    -fx-background-color: #D9DBE6;
+    -fx-background-radius: 20;
+    -fx-padding: 0;
+    -fx-pref-width: 36;
+    -fx-pref-height: 20;
+    -fx-min-width: 36;
+    -fx-min-height: 20;
+    -fx-max-width: 36;
+    -fx-max-height: 20;
+}
+
+.option-switch > .box > .mark {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-shape: "M7,0 A7,7 0 1,1 7,14 A7,7 0 1,1 7,0 Z";
+    -fx-padding: 0;
+    -fx-min-width: 14;
+    -fx-min-height: 14;
+    -fx-pref-width: 14;
+    -fx-pref-height: 14;
+    -fx-max-width: 14;
+    -fx-max-height: 14;
+    -fx-translate-x: -8;
+}
+
+.option-switch:selected > .box {
+    -fx-background-color: #6540C9;
+}
+
+.option-switch:selected > .box > .mark {
+    -fx-translate-x: 8;
+}
+
+/* DONJA DUGMAD */
+
+.clear-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6B6F85;
+    -fx-font-size: 11px;
+    -fx-padding: 8 12 8 12;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-text-fill: #6540C9;
+}
+
+.save-button {
+    -fx-background-color: #6540C9;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+
+.save-button:hover {
+    -fx-background-color: #5634B4;
+}
+
+/* INFO TRAKA */
+
+.settings-info {
+    -fx-background-color: #F0EDFA;
+    -fx-background-radius: 8;
+    -fx-padding: 9 12 9 12;
+}
+
+.info-icon {
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.info-text {
+    -fx-text-fill: #6B6385;
+    -fx-font-size: 11px;
+}

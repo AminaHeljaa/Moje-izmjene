@@ -1,0 +1,282 @@
+
+.page-scroll {
+    -fx-background-color: #F5F6FA;
+    -fx-background: #F5F6FA;
+    -fx-border-color: transparent;
+}
+
+.page-container {
+    -fx-background-color: #F5F6FA;
+}
+
+.page-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #20243A;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #85899B;
+}
+
+.primary-button {
+    -fx-background-color: #6540C9;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px 19px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #5231AD;
+}
+
+/* STATISTIKA */
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 13px;
+    -fx-padding: 19px;
+    -fx-effect: dropshadow(gaussian, rgba(35, 35, 70, 0.045), 12, 0, 0, 3);
+}
+
+.stat-caption {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9295A5;
+}
+
+.stat-number {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292D43;
+}
+
+.stat-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: #A0A2B0;
+}
+
+/* MJESEČNI PREGLED */
+
+.monthly-card {
+    -fx-background-color: white;
+    -fx-background-radius: 13px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(35, 35, 70, 0.045), 12, 0, 0, 3);
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292D43;
+}
+
+.section-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #9295A5;
+}
+
+.month-badge {
+    -fx-background-color: #F0EBFC;
+    -fx-text-fill: #6540C9;
+    -fx-padding: 7px 12px;
+    -fx-background-radius: 7px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.progress-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9295A5;
+}
+
+.progress-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292D43;
+}
+
+.monthly-progress {
+    -fx-accent: #6540C9;
+    -fx-pref-height: 9px;
+    -fx-background-radius: 10px;
+}
+
+.monthly-progress > .track {
+    -fx-background-color: #EEEAF6;
+    -fx-background-radius: 10px;
+}
+
+.monthly-progress > .bar {
+    -fx-background-radius: 10px;
+    -fx-background-insets: 0;
+}
+
+.progress-note {
+    -fx-font-size: 11px;
+    -fx-text-fill: #A0A2B0;
+}
+
+/* INFO KARTICA */
+
+.info-card {
+    -fx-background-color: #EEE9FB;
+    -fx-background-radius: 13px;
+    -fx-padding: 20px;
+}
+
+.info-icon {
+    -fx-font-size: 22px;
+    -fx-text-fill: #6540C9;
+}
+
+.info-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #453184;
+}
+
+.info-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6F6490;
+    -fx-line-spacing: 4px;
+}
+
+/* TABELA */
+
+.table-section {
+    -fx-background-color: white;
+    -fx-background-radius: 13px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(35, 35, 70, 0.045), 12, 0, 0, 3);
+}
+
+.record-badge {
+    -fx-background-color: #F1EFF7;
+    -fx-text-fill: #6540C9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 12px;
+    -fx-background-radius: 7px;
+}
+
+.search-field,
+.filter-field {
+    -fx-background-color: #F8F8FB;
+    -fx-border-color: #E9E9F0;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-font-size: 12px;
+    -fx-pref-height: 38px;
+}
+
+.search-field {
+    -fx-prompt-text-fill: #A0A2B0;
+}
+
+.search-field:focused,
+.filter-field:focused {
+    -fx-border-color: #9B83DF;
+}
+
+.clear-button {
+    -fx-background-color: #F1EFF7;
+    -fx-text-fill: #6540C9;
+    -fx-background-radius: 7px;
+    -fx-padding: 10px 15px;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.lesson-table {
+    -fx-background-color: white;
+    -fx-border-color: #EEEEF3;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-table-cell-border-color: #F0F0F4;
+}
+
+.lesson-table .column-header-background {
+    -fx-background-color: #F8F8FB;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.lesson-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 42px;
+    -fx-border-color: transparent transparent #EEEEF3 transparent;
+}
+
+.lesson-table .column-header .label {
+    -fx-text-fill: #85899B;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.lesson-table .table-cell {
+    -fx-text-fill: #45495C;
+    -fx-font-size: 11px;
+    -fx-padding: 12px 8px;
+}
+
+.lesson-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 43px;
+}
+
+.lesson-table .table-row-cell:odd {
+    -fx-background-color: #FCFCFE;
+}
+
+.lesson-table .table-row-cell:selected {
+    -fx-background-color: #F0EBFC;
+}
+
+.lesson-table .filler {
+    -fx-background-color: #F8F8FB;
+}
+
+/* PRAZNA TABELA */
+
+.empty-icon {
+    -fx-font-size: 35px;
+    -fx-text-fill: #C5B8E8;
+}
+
+.empty-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55596D;
+}
+
+.empty-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: #A0A2B0;
+}
+
+/* PAGINACIJA */
+
+.pagination-info {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9295A5;
+}
+
+.pagination-button {
+    -fx-background-color: #F5F3FA;
+    -fx-text-fill: #6540C9;
+    -fx-background-radius: 6px;
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+}
+
+.current-page {
+    -fx-background-color: #6540C9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 11px;
+    -fx-background-radius: 6px;
+}

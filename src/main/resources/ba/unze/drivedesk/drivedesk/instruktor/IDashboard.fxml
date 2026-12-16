@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.paint.ImagePattern?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ba.unze.drivedesk.drivedesk.controller.InstruktorDashboardController"
+            prefWidth="1200"
+            prefHeight="750"
+            stylesheets="@css/Idashboard.css">
+
+    <!-- LIJEVI SIDEBAR -->
+    <left>
+        <VBox prefWidth="210"
+              styleClass="sidebar"
+              spacing="8">
+
+            <!-- LOGO -->
+            <VBox alignment="CENTER"
+                  prefHeight="125"
+                  styleClass="logo-container">
+
+                <ImageView fitWidth="190"
+                           fitHeight="105"
+                           preserveRatio="true">
+                    <image>
+                        <Image url="@images/logo.png"/>
+                    </image>
+                </ImageView>
+
+            </VBox>
+
+            <!-- NAVIGACIJA -->
+            <VBox spacing="5" styleClass="navigation">
+
+                <!-- POČETNA -->
+                <HBox fx:id="navHome"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item, active"
+                      onMouseClicked="#showHome">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/home.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Početna" styleClass="nav-label"/>
+                </HBox>
+
+                <!-- MOJI KANDIDATI -->
+                <HBox fx:id="navCandidates"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showCandidates">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/candidates.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Moji kandidati" styleClass="nav-label"/>
+                </HBox>
+
+                <!-- RASPORED ČASOVA -->
+                <HBox fx:id="navSchedule"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showSchedule">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/casovi.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Raspored časova" styleClass="nav-label"/>
+                </HBox>
+
+                <!-- EVIDENCIJA ČASOVA -->
+                <HBox fx:id="navLessons"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showLessons">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/casovi.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Evidencija časova" styleClass="nav-label"/>
+                </HBox>
+
+                <!-- UPLATE -->
+                <HBox fx:id="navPayments"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showPayments">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/uplate.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Uplate" styleClass="nav-label"/>
+                </HBox>
+
+                <!-- DOKUMENTACIJA -->
+                <HBox fx:id="navDocuments"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showDocuments">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/dokumentacija.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Dokumentacija" styleClass="nav-label"/>
+                </HBox>
+
+                <!-- POSTAVKE -->
+                <HBox fx:id="navSettings"
+                      alignment="CENTER_LEFT"
+                      styleClass="nav-item"
+                      onMouseClicked="#showSettings">
+
+                    <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                        <image>
+                            <Image url="@images/postavke.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Label text="Postavke" styleClass="nav-label"/>
+                </HBox>
+
+            </VBox>
+
+            <!-- PROSTOR I ODJAVA -->
+            <VBox VBox.vgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="logout-item"
+                  onMouseClicked="#handleLogout">
+
+                <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                    <image>
+                        <Image url="@images/odjava.png"/>
+                    </image>
+                </ImageView>
+
+                <Label text="Odjava" styleClass="nav-label"/>
+
+            </HBox>
+
+        </VBox>
+    </left>
+
+    <!-- DESNI DIO -->
+    <center>
+        <VBox styleClass="main-content">
+
+            <!-- ZAGLAVLJE -->
+            <HBox styleClass="header"
+                  alignment="CENTER_LEFT"
+                  spacing="16">
+
+                <VBox spacing="4">
+
+                    <Label text="Dobrodošli, Instruktore"
+                           styleClass="header-title"/>
+
+                    <Label text="Pregled Vaših kandidata i časova"
+                           styleClass="header-subtitle"/>
+
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- PRETRAGA -->
+                <HBox styleClass="search-box"
+                      alignment="CENTER_LEFT">
+
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <image>
+                            <Image url="@images/search.png"/>
+                        </image>
+                    </ImageView>
+
+                    <TextField promptText="Pretraži kandidate i časove..."
+                               styleClass="search-field"
+                               HBox.hgrow="ALWAYS"/>
+
+                </HBox>
+
+                <!-- OBAVIJESTI -->
+                <StackPane styleClass="icon-button">
+
+                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                        <image>
+                            <Image url="@images/bell.png"/>
+                        </image>
+                    </ImageView>
+
+                    <Region styleClass="notification-dot"
+                            StackPane.alignment="TOP_RIGHT"
+                            mouseTransparent="true">
+
+                        <StackPane.margin>
+                            <Insets top="9" right="10"/>
+                        </StackPane.margin>
+
+                    </Region>
+
+                </StackPane>
+
+                <!-- PROFIL -->
+                <HBox styleClass="profile-box"
+                      alignment="CENTER_LEFT"
+                      spacing="10">
+
+                    <Circle radius="16">
+                        <fill>
+                            <ImagePattern>
+                                <image>
+                                    <Image url="@images/avatar.png"/>
+                                </image>
+                            </ImagePattern>
+                        </fill>
+                    </Circle>
+
+                    <VBox spacing="1">
+
+                        <Label text="Ime instruktora"
+                               styleClass="profile-name"/>
+
+                        <Label text="Instruktor"
+                               styleClass="profile-role"/>
+
+                    </VBox>
+
+                    <ImageView fitWidth="12" fitHeight="12" preserveRatio="true">
+                        <image>
+                            <Image url="@images/chevron-down.png"/>
+                        </image>
+                    </ImageView>
+
+                </HBox>
+
+            </HBox>
+
+            <!-- PROSTOR ZA PROMJENU STRANICA -->
+            <StackPane fx:id="contentArea"
+                       VBox.vgrow="ALWAYS">
+
+                <!-- POČETNA STRANICA -->
+                <VBox fx:id="homeContent"
+                      styleClass="dashboard-body"
+                      spacing="20">
+
+                    <!-- STATISTIČKE KARTICE -->
+                    <HBox spacing="20">
+
+                        <!-- MOJI KANDIDATI -->
+                        <VBox styleClass="stat-card, stat-purple"
+                              HBox.hgrow="ALWAYS"
+                              maxWidth="Infinity"
+                              prefWidth="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label text="Moji kandidati"
+                                       styleClass="stat-title"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <StackPane styleClass="stat-icon-box, icon-purple">
+                                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                                        <image><Image url="@images/candidates.png"/></image>
+                                    </ImageView>
+                                </StackPane>
+
+                            </HBox>
+
+                            <Label text="0" styleClass="stat-value"/>
+
+                            <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
+                                <Label text="Nema još podataka" styleClass="stat-note"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- ČASOVI DANAS -->
+                        <VBox styleClass="stat-card, stat-blue"
+                              HBox.hgrow="ALWAYS"
+                              maxWidth="Infinity"
+                              prefWidth="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label text="Časovi danas"
+                                       styleClass="stat-title"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <StackPane styleClass="stat-icon-box, icon-blue">
+                                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                                        <image><Image url="@images/casovi.png"/></image>
+                                    </ImageView>
+                                </StackPane>
+
+                            </HBox>
+
+                            <Label text="0" styleClass="stat-value"/>
+
+                            <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
+                                <Label text="Nema zakazanih časova" styleClass="stat-note"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- ODRŽANI ČASOVI -->
+                        <VBox styleClass="stat-card, stat-orange"
+                              HBox.hgrow="ALWAYS"
+                              maxWidth="Infinity"
+                              prefWidth="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label text="Održani časovi"
+                                       styleClass="stat-title"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <StackPane styleClass="stat-icon-box, icon-orange">
+                                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                                        <image><Image url="@images/casovi.png"/></image>
+                                    </ImageView>
+                                </StackPane>
+
+                            </HBox>
+
+                            <Label text="0" styleClass="stat-value"/>
+
+                            <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
+                                <Label text="Nema još podataka" styleClass="stat-note"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- PREDSTOJEĆI TERMINI -->
+                        <VBox styleClass="stat-card, stat-violet"
+                              HBox.hgrow="ALWAYS"
+                              maxWidth="Infinity"
+                              prefWidth="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label text="Predstojeći termini"
+                                       styleClass="stat-title"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <StackPane styleClass="stat-icon-box, icon-violet">
+                                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                                        <image><Image url="@images/ispiti.png"/></image>
+                                    </ImageView>
+                                </StackPane>
+
+                            </HBox>
+
+                            <Label text="0" styleClass="stat-value"/>
+
+                            <HBox alignment="CENTER_LEFT" styleClass="stat-footer">
+                                <Label text="Nema predstojećih termina" styleClass="stat-note"/>
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- DONJI DIO DASHBOARDA -->
+                    <GridPane hgap="16"
+                              vgap="20"
+                              VBox.vgrow="ALWAYS">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="58" minWidth="0"/>
+                            <ColumnConstraints percentWidth="42" minWidth="0"/>
+                        </columnConstraints>
+
+                        <rowConstraints>
+                            <RowConstraints minHeight="215"
+                                            prefHeight="215"
+                                            maxHeight="215"
+                                            vgrow="NEVER"/>
+
+                            <RowConstraints minHeight="210"
+                                            prefHeight="210"
+                                            vgrow="ALWAYS"/>
+                        </rowConstraints>
+
+                        <!-- DANAŠNJI RASPORED -->
+                        <VBox styleClass="panel"
+                              spacing="10"
+                              minWidth="0"
+                              minHeight="0"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <VBox spacing="2">
+                                    <Label text="Današnji raspored" styleClass="panel-title"/>
+                                    <Label text="Pregled Vaših zakazanih časova" styleClass="panel-subtitle"/>
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="Svi časovi" styleClass="panel-link"/>
+
+                            </HBox>
+
+                            <GridPane styleClass="schedule-header" hgap="10">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="16"/>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="27"/>
+                                    <ColumnConstraints percentWidth="27"/>
+                                </columnConstraints>
+
+                                <Label text="Vrijeme" GridPane.columnIndex="0"/>
+                                <Label text="Kandidat" GridPane.columnIndex="1"/>
+                                <Label text="Vrsta časa" GridPane.columnIndex="2"/>
+                                <Label text="Status" GridPane.columnIndex="3"/>
+
+                            </GridPane>
+
+                            <StackPane styleClass="empty-table"
+                                       VBox.vgrow="ALWAYS"
+                                       minHeight="0">
+
+                                <VBox alignment="CENTER" spacing="7">
+                                    <Label text="Nema zakazanih časova" styleClass="empty-title"/>
+                                    <Label text="Trenutno nema termina za prikaz." styleClass="empty-description"/>
+                                </VBox>
+
+                            </StackPane>
+
+                        </VBox>
+
+                        <!-- MOJI KANDIDATI -->
+                        <VBox styleClass="panel"
+                              spacing="10"
+                              minWidth="0"
+                              minHeight="0"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <VBox spacing="2">
+                                    <Label text="Moji kandidati" styleClass="panel-title"/>
+                                    <Label text="Kandidati dodijeljeni Vama" styleClass="panel-subtitle"/>
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="Prikaži sve" styleClass="panel-link"/>
+
+                            </HBox>
+
+                            <StackPane styleClass="empty-table"
+                                       VBox.vgrow="ALWAYS"
+                                       minHeight="0">
+
+                                <VBox alignment="CENTER" spacing="7">
+                                    <Label text="Još nemate dodijeljenih kandidata"
+                                           styleClass="empty-title"
+                                           wrapText="true"/>
+
+                                    <Label text="Lista Vaših kandidata bit će prikazana ovdje."
+                                           styleClass="empty-description"
+                                           wrapText="true"/>
+                                </VBox>
+
+                            </StackPane>
+
+                        </VBox>
+
+                        <!-- BRZE AKCIJE -->
+                        <VBox styleClass="panel"
+                              spacing="10"
+                              minWidth="0"
+                              minHeight="0"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Brze akcije" styleClass="panel-title"/>
+
+                            <Label text="Najčešće aktivnosti instruktora"
+                                   styleClass="panel-subtitle"/>
+
+                            <GridPane hgap="8" vgap="8">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50"/>
+                                </columnConstraints>
+
+                                <Button text="＋  Evidentiraj čas"
+                                        styleClass="quick-button, quick-primary"
+                                        maxWidth="Infinity"
+                                        GridPane.columnIndex="0"
+                                        GridPane.rowIndex="0"/>
+
+                                <Button text="Moji kandidati"
+                                        styleClass="quick-button, quick-blue"
+                                        maxWidth="Infinity"
+                                        GridPane.columnIndex="1"
+                                        GridPane.rowIndex="0"
+                                        onAction="#showCandidates"/>
+
+                                <Button text="Raspored časova"
+                                        styleClass="quick-button"
+                                        maxWidth="Infinity"
+                                        GridPane.columnIndex="0"
+                                        GridPane.rowIndex="1"
+                                        onAction="#showSchedule"/>
+
+                                <Button text="Dokumentacija"
+                                        styleClass="quick-button"
+                                        maxWidth="Infinity"
+                                        GridPane.columnIndex="1"
+                                        GridPane.rowIndex="1"
+                                        onAction="#showDocuments"/>
+
+                            </GridPane>
+
+                            <Region VBox.vgrow="ALWAYS"/>
+
+                            <Label text="Brz pristup najčešćim aktivnostima."
+                                   styleClass="empty-description"/>
+
+                        </VBox>
+
+                        <!-- PODSJETNICI -->
+                        <VBox styleClass="panel"
+                              spacing="10"
+                              minWidth="0"
+                              minHeight="0"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <HBox alignment="CENTER_LEFT">
+
+                                <Label text="Podsjetnici" styleClass="panel-title"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label text="0" styleClass="stat-badge, badge-purple"/>
+
+                            </HBox>
+
+                            <VBox styleClass="reminders-panel"
+                                  alignment="CENTER"
+                                  spacing="8"
+                                  VBox.vgrow="ALWAYS">
+
+                                <Label text="Nema podsjetnika" styleClass="empty-title"/>
+
+                                <Label text="Predstojeći časovi i važni termini prikazivat će se ovdje."
+                                       styleClass="empty-description"
+                                       wrapText="true"
+                                       maxWidth="250"/>
+
+                            </VBox>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+            </StackPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

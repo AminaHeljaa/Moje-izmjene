@@ -1,11 +1,56 @@
-<div align="center">
+# DriveDesk
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+DriveDesk je desktop aplikacija namijenjena autoškoli **INSTRUKTORICA AMILA**. Cilj aplikacije je digitalizacija evidencije kandidata, instruktora, časova vožnje, uplata i ispita.
 
-  <h1>Built with AI Studio</h2>
+## Tehnologije
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Java 25
+- JavaFX
+- FXML
+- CSS
+- Maven
+- MySQL (baza podataka)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Struktura projekta
 
-</div>
+```text
+DriveDesk/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── ba/unze/drivedesk/
+│   │   │       ├── controller/
+│   │   │       ├── model/
+│   │   │       ├── dao/
+│   │   │       ├── service/
+│   │   │       └── util/
+│   │   └── resources/
+│   │       └── ba/unze/drivedesk/
+│   │           ├── css/
+│   │           └── images/
+│   └── test/
+├── pom.xml
+└── README.md
+```
+
+## Opis paketa
+
+- **controller** – upravljanje ekranima i korisničkim interfejsom.
+- **model** – klase koje predstavljaju podatke aplikacije.
+- **dao** – pristup bazi podataka i izvršavanje SQL operacija.
+- **service** – poslovna logika aplikacije.
+- **util** – pomoćne klase i funkcije.
+- **css** – stilizovanje izgleda aplikacije.
+- **images** – slike, logotipi i ikone.
+
+## Pokretanje projekta
+
+1. Preuzeti ili klonirati projekat sa GitHub-a.
+2. Otvoriti projekat u IntelliJ IDEA.
+3. Sačekati da Maven preuzme potrebne zavisnosti.
+4. Pokrenuti aplikaciju preko JavaFX konfiguracije.
+
+## Razvojni tim
+
+DriveDesk razvija tim od tri člana u okviru studentskog projekta.
+

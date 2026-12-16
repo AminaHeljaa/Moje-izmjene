@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../css/ispiti.css">
+
+    <children>
+        <VBox spacing="16"
+              AnchorPane.topAnchor="22"
+              AnchorPane.rightAnchor="26"
+              AnchorPane.bottomAnchor="20"
+              AnchorPane.leftAnchor="26">
+
+            <!-- NASLOV STRANICE -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4">
+                    <Label text="Ispiti" styleClass="page-title"/>
+                    <Label text="Pregled i praćenje ispita kandidata"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="+ Evidentiraj ispit"
+                        styleClass="primary-button"/>
+            </HBox>
+
+            <!-- STATISTIKE -->
+            <HBox spacing="14" styleClass="statistics-row">
+
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="UKUPNO ISPITA" styleClass="stat-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="▤" styleClass="stat-icon purple-icon"/>
+                    </HBox>
+                    <Label text="0" styleClass="stat-number"/>
+                    <Label text="Do sada evidentirano" styleClass="stat-description"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="PREDSTOJEĆI ISPITI" styleClass="stat-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="◷" styleClass="stat-icon orange-icon"/>
+                    </HBox>
+                    <Label text="0" styleClass="stat-number"/>
+                    <Label text="Zakazani ispiti" styleClass="stat-description"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="POLOŽENI ISPITI" styleClass="stat-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="✓" styleClass="stat-icon green-icon"/>
+                    </HBox>
+                    <Label text="0" styleClass="stat-number"/>
+                    <Label text="Uspješno završeni" styleClass="stat-description"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="NIJE POLOŽENO" styleClass="stat-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="!" styleClass="stat-icon red-icon"/>
+                    </HBox>
+                    <Label text="0" styleClass="stat-number"/>
+                    <Label text="Neuspješni ispiti" styleClass="stat-description"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- NAREDNI ISPIT -->
+            <HBox styleClass="upcoming-card"
+                  alignment="CENTER_LEFT"
+                  spacing="20">
+
+                <VBox styleClass="upcoming-icon-box"
+                      alignment="CENTER">
+                    <Label text="◷" styleClass="upcoming-clock"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="NAREDNI ISPIT"
+                           styleClass="upcoming-overline"/>
+                    <Label text="Trenutno nema zakazanih ispita"
+                           styleClass="upcoming-title"/>
+                    <Label text="Kada evidentirate novi ispit, njegovi detalji će biti prikazani ovdje."
+                           styleClass="upcoming-description"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER_RIGHT" spacing="5">
+                    <Label text="DATUM I VRIJEME"
+                           styleClass="upcoming-overline"/>
+                    <Label text="—" styleClass="upcoming-date"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- TABELA I PREGLED ISPITA -->
+            <VBox styleClass="table-card"
+                  spacing="13"
+                  VBox.vgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT">
+                    <VBox spacing="4">
+                        <Label text="Evidencija ispita"
+                               styleClass="section-title"/>
+                        <Label text="Pregled svih ispita vaših kandidata"
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label text="0 evidentiranih"
+                           styleClass="count-badge"/>
+                </HBox>
+
+                <!-- FILTERI -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+
+                    <TextField promptText="Pretraži kandidata..."
+                               styleClass="search-field"
+                               HBox.hgrow="ALWAYS"/>
+
+                    <ComboBox promptText="Kategorija"
+                              styleClass="filter-combo"
+                              prefWidth="135"/>
+
+                    <ComboBox promptText="Vrsta ispita"
+                              styleClass="filter-combo"
+                              prefWidth="145"/>
+
+                    <ComboBox promptText="Rezultat"
+                              styleClass="filter-combo"
+                              prefWidth="125"/>
+
+                    <Button text="Očisti"
+                            styleClass="clear-button"/>
+
+                </HBox>
+
+                <!-- TABELA -->
+                <TableView styleClass="exam-table"
+                           VBox.vgrow="ALWAYS">
+
+                    <columns>
+                        <TableColumn text="KANDIDAT" prefWidth="155"/>
+                        <TableColumn text="KATEGORIJA" prefWidth="85"/>
+                        <TableColumn text="VRSTA ISPITA" prefWidth="115"/>
+                        <TableColumn text="DATUM" prefWidth="105"/>
+                        <TableColumn text="VRIJEME" prefWidth="80"/>
+                        <TableColumn text="MJESTO ISPITA" prefWidth="125"/>
+                        <TableColumn text="REZULTAT" prefWidth="100"/>
+                        <TableColumn text="AKCIJE" prefWidth="75"/>
+                    </columns>
+
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="9">
+                            <Label text="▤" styleClass="empty-icon"/>
+                            <Label text="Nema evidentiranih ispita"
+                                   styleClass="empty-title"/>
+                            <Label text="Ispiti vaših kandidata bit će prikazani u ovoj tabeli."
+                                   styleClass="empty-description"/>
+                        </VBox>
+                    </placeholder>
+
+                </TableView>
+
+                <!-- PAGINACIJA -->
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Prikazano 0 od 0 ispita"
+                           styleClass="pagination-info"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button text="‹"
+                            styleClass="page-button"
+                            disable="true"/>
+                    <Button text="1"
+                            styleClass="page-button page-button-active"
+                            disable="true"/>
+                    <Button text="›"
+                            styleClass="page-button"
+                            disable="true"/>
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </children>
+</AnchorPane>

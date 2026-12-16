@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Stranica ČASOVI - samo sadržaj (sidebar i zaglavlje ostaju u glavnom prozoru). Bez skrolanja. -->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      styleClass="main-content"
+      stylesheets="@css/casovi.css">
+
+    <VBox styleClass="casovi-body" spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
+
+        <!-- NASLOV + NAVIGACIJA PO DATUMU + AKCIJE (F05, F08, F14) -->
+        <HBox alignment="CENTER_LEFT" spacing="10" minHeight="-Infinity">
+            <Label text="Časovi" styleClass="page-heading"/>
+            <Label text="(0 danas)" styleClass="count-badge"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox styleClass="date-nav" alignment="CENTER" spacing="4" minWidth="-Infinity">
+                <Button fx:id="prevDayButton" text="‹" styleClass="date-nav-button"/>
+                <Label fx:id="selectedDateLabel" text="10. decembar 2026." styleClass="date-nav-label"/>
+                <Button fx:id="nextDayButton" text="›" styleClass="date-nav-button"/>
+            </HBox>
+
+            <Button fx:id="todayButton" text="Danas" styleClass="action-button" minWidth="-Infinity"/>
+
+            <Button fx:id="newLessonButton" styleClass="action-button, action-primary" minWidth="-Infinity">
+                <graphic>
+                    <Label text="＋" styleClass="action-primary-icon"/>
+                </graphic>
+                <text>Zakaži čas</text>
+            </Button>
+
+            <Button fx:id="pdfButton" text="PDF" styleClass="action-button" minWidth="-Infinity">
+                <graphic>
+                    <SVGPath styleClass="action-icon"
+                             content="M3.5 1.5 H9.5 L12.5 4.5 V14.5 H3.5 Z M9.5 1.5 V4.5 H12.5 M5.5 8 H10.5 M5.5 10.5 H10.5"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="exportButton" text="Izvoz" styleClass="action-button" minWidth="-Infinity">
+                <graphic>
+                    <SVGPath styleClass="action-icon"
+                             content="M8 1.5 V10 M4.5 6.5 L8 10 L11.5 6.5 M2 12 V14 H14 V12"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- GLAVNI DIO: LIJEVO RASPORED, DESNO FILTERI I SAŽETAK -->
+        <HBox spacing="12" VBox.vgrow="ALWAYS" minHeight="0">
+
+            <!-- ===== LIJEVO: SEDMICA + LISTA ČASOVA ===== -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="0">
+
+                <!-- Dani u sedmici (odabrani dan je označen) -->
+                <HBox styleClass="week-card" spacing="8" minHeight="-Infinity">
+                    <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Pon" styleClass="day-name"/>
+                        <Label text="7" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                    <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Uto" styleClass="day-name"/>
+                        <Label text="8" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                    <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Sri" styleClass="day-name"/>
+                        <Label text="9" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                    <VBox styleClass="day-chip, day-active" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Čet" styleClass="day-name"/>
+                        <Label text="10" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                    <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Pet" styleClass="day-name"/>
+                        <Label text="11" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                    <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Sub" styleClass="day-name"/>
+                        <Label text="12" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                    <VBox styleClass="day-chip" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0" alignment="CENTER">
+                        <Label text="Ned" styleClass="day-name"/>
+                        <Label text="13" styleClass="day-number"/>
+                        <Label text="0 časova" styleClass="day-count"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Lista časova za odabrani dan -->
+                <VBox styleClass="table-card" VBox.vgrow="ALWAYS" minHeight="0">
+
+                    <!-- Tabovi po tipu časa -->
+                    <HBox styleClass="tab-bar" spacing="6" alignment="CENTER_LEFT" minHeight="-Infinity">
+                        <Button fx:id="tabAll" text="Svi časovi" styleClass="tab-button, tab-active"/>
+                        <Button fx:id="tabTheory" text="Teorija" styleClass="tab-button"/>
+                        <Button fx:id="tabDriving" text="Vožnja" styleClass="tab-button"/>
+                        <Button fx:id="tabMoto" text="Motoristika" styleClass="tab-button"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Raspored za odabrani dan" styleClass="footer-text"/>
+                    </HBox>
+
+                    <GridPane styleClass="table-header" hgap="10" minHeight="-Infinity">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="11"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="18"/>
+                            <ColumnConstraints percentWidth="9"/>
+                            <ColumnConstraints percentWidth="8"/>
+                            <ColumnConstraints percentWidth="11"/>
+                            <ColumnConstraints percentWidth="10"/>
+                            <ColumnConstraints percentWidth="13"/>
+                        </columnConstraints>
+                        <Label text="Vrijeme" GridPane.columnIndex="0"/>
+                        <Label text="Kandidat" GridPane.columnIndex="1"/>
+                        <Label text="Instruktor" GridPane.columnIndex="2"/>
+                        <Label text="Tip" GridPane.columnIndex="3"/>
+                        <Label text="Kat." GridPane.columnIndex="4"/>
+                        <Label text="Vozilo" GridPane.columnIndex="5"/>
+                        <Label text="Status" GridPane.columnIndex="6"/>
+                        <Label text="Akcije" GridPane.columnIndex="7" GridPane.halignment="RIGHT"/>
+                    </GridPane>
+
+                    <!-- Redovi časova se dodaju u lessonsList kad se poveže baza. -->
+                    <VBox fx:id="lessonsList" styleClass="table-body" VBox.vgrow="ALWAYS" minHeight="0">
+
+                        <VBox fx:id="emptyState" alignment="CENTER" spacing="6" VBox.vgrow="ALWAYS">
+                            <Label text="Nema zakazanih časova" styleClass="table-empty-title"/>
+                            <Label text="Za odabrani dan trenutno nema podataka za prikaz."
+                                   styleClass="table-empty-description"/>
+                        </VBox>
+
+                        <!--
+                        PRIMJER JEDNOG REDA (za kasnije, kad se poveže baza) - kopirati u kod kontrolera:
+
+                        <GridPane styleClass="table-row" hgap="10">
+                            <columnConstraints> ...iste kao u zaglavlju... </columnConstraints>
+
+                            <VBox GridPane.columnIndex="0" spacing="1">
+                                <Label text="09:00" styleClass="cell-name"/>
+                                <Label text="60 min" styleClass="cell-muted"/>
+                            </VBox>
+                            <Label GridPane.columnIndex="1" text="Emir Hadžić" styleClass="cell-name"/>
+                            <Label GridPane.columnIndex="2" text="Adnan Mešić" styleClass="cell-text"/>
+                            <Label GridPane.columnIndex="3" text="Vožnja" styleClass="pill, pill-blue"/>
+                            <Label GridPane.columnIndex="4" text="B" styleClass="category-chip"/>
+                            <Label GridPane.columnIndex="5" text="VW Golf" styleClass="cell-text"/>
+                            <Label GridPane.columnIndex="6" text="Zakazan" styleClass="pill, pill-orange"/>
+                            <HBox GridPane.columnIndex="7" spacing="6" alignment="CENTER_RIGHT">
+                                <Button text="✎" styleClass="row-icon-button"/>
+                                <MenuButton text="⋯" styleClass="row-icon-button, row-menu-button">
+                                    <items>
+                                        <MenuItem text="Označi kao održan"/>
+                                        <MenuItem text="Otkaži čas"/>
+                                        <MenuItem text="Obriši"/>
+                                    </items>
+                                </MenuButton>
+                            </HBox>
+                        </GridPane>
+                        -->
+                    </VBox>
+
+                    <!-- PODNOŽJE -->
+                    <HBox styleClass="table-footer" alignment="CENTER_LEFT" minHeight="-Infinity">
+                        <Label fx:id="pageInfoLabel" text="Prikazano 0 od 0 časova" styleClass="footer-text"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <HBox alignment="CENTER" spacing="6">
+                            <Button fx:id="prevPageButton" text="‹  Prethodna" styleClass="page-nav" disable="true"/>
+                            <Button text="1" styleClass="page-number, page-active"/>
+                            <Button fx:id="nextPageButton" text="Sljedeća  ›" styleClass="page-nav" disable="true"/>
+                        </HBox>
+                    </HBox>
+
+                </VBox>
+            </VBox>
+
+            <!-- ===== DESNO: SAŽETAK DANA + FILTERI ===== -->
+            <VBox spacing="12" minWidth="250" prefWidth="260" maxWidth="260">
+
+                <!-- Sažetak dana (F10) -->
+                <VBox styleClass="side-card" spacing="10" minHeight="-Infinity">
+                    <Label text="Sažetak dana" styleClass="side-title"/>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-orange"/>
+                        <Label text="Zakazano" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="scheduledLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-blue"/>
+                        <Label text="U toku" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="inProgressLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-green"/>
+                        <Label text="Održano" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="doneLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+
+                    <HBox styleClass="summary-row" alignment="CENTER_LEFT" spacing="8">
+                        <Label text="●" styleClass="dot-red"/>
+                        <Label text="Otkazano" styleClass="summary-row-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="cancelledLabel" text="0" styleClass="summary-row-value"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Filteri (F09) -->
+                <VBox styleClass="side-card" spacing="8" VBox.vgrow="ALWAYS" minHeight="0">
+                    <Label text="Pretraga i filteri" styleClass="side-title"/>
+
+                    <TextField fx:id="searchField"
+                               promptText="Pretraži kandidata..."
+                               styleClass="filter-search"
+                               maxWidth="Infinity"/>
+
+                    <Label text="Instruktor" styleClass="filter-label"/>
+                    <ComboBox fx:id="instructorFilter" promptText="Svi instruktori" styleClass="filter-combo"
+                              maxWidth="Infinity">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Svi instruktori"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Label text="Kategorija" styleClass="filter-label"/>
+                    <ComboBox fx:id="categoryFilter" promptText="Sve" styleClass="filter-combo"
+                              maxWidth="Infinity">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Sve"/>
+                                <String fx:value="A"/>
+                                <String fx:value="B"/>
+                                <String fx:value="C"/>
+                                <String fx:value="C1"/>
+                                <String fx:value="D"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Label text="Status časa" styleClass="filter-label"/>
+                    <ComboBox fx:id="statusFilter" promptText="Svi statusi" styleClass="filter-combo"
+                              maxWidth="Infinity">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Svi statusi"/>
+                                <String fx:value="Zakazan"/>
+                                <String fx:value="U toku"/>
+                                <String fx:value="Održan"/>
+                                <String fx:value="Otkazan"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <HBox spacing="8" alignment="CENTER_RIGHT">
+                        <Button fx:id="clearFiltersButton" text="Očisti" styleClass="clear-button" minWidth="-Infinity"/>
+                        <Button fx:id="applyFiltersButton" text="Primijeni" styleClass="action-button" minWidth="-Infinity">
+                            <graphic>
+                                <SVGPath styleClass="action-icon"
+                                         content="M2 2.5 H14 L9.5 8.2 V13.5 L6.5 12 V8.2 Z"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+</VBox>

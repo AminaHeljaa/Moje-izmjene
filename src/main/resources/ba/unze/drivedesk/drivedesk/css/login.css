@@ -1,0 +1,155 @@
+/* Osnovni kontejner ekrana */
+.root-container {
+    -fx-background-color: #F8FAFC;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+}
+
+/* Lijeva traka sa slikom */
+.left-pane {
+    -fx-background-color: #191630;
+}
+
+/* Desni panel u kom se nalazi kartica */
+.right-pane {
+    -fx-background-color: #F8FAFC;
+}
+
+/* Kartica za prijavu */
+.login-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 15, 0, 0, 4);
+    -fx-border-color: #F1F5F9;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+/* Kružni/kvadratni bedž za auto ikonu na vrhu */
+.icon-badge {
+    -fx-background-color: #6366F1;
+    -fx-background-radius: 12px;
+    -fx-min-width: 46px;
+    -fx-max-width: 46px;
+    -fx-min-height: 46px;
+    -fx-max-height: 46px;
+}
+
+/* Naslov forme */
+.title-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+/* Podnaslov forme */
+.subtitle-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+/* Labele iznad polja */
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+/* Kutija za unos (ikona + polje) */
+.input-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+}
+
+.input-box:focused-within {
+    -fx-border-color: #6366F1;
+    -fx-effect: dropshadow(three-pass-box, rgba(99, 102, 241, 0.15), 4, 0, 0, 0);
+}
+
+/* Tekstualna polja unutar kutije */
+.text-field-custom {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0px 0px 0px 10px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E293B;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.text-field-custom:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Ikona oka za lozinku */
+.eye-icon {
+    -fx-cursor: hand;
+}
+
+/* Checkbox (Zapamti me) */
+.custom-checkbox {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+}
+
+.custom-checkbox .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.custom-checkbox:selected .box {
+    -fx-background-color: #6366F1;
+    -fx-border-color: #6366F1;
+}
+
+.custom-checkbox:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Link (Zaboravili ste lozinku?) */
+.forgot-link {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 12px;
+    -fx-underline: false;
+    -fx-padding: 0;
+}
+
+.forgot-link:hover {
+    -fx-text-fill: #4F46E5;
+}
+
+/* Dugme "Prijavi se" */
+.login-button {
+    -fx-background-color: #5D54D7;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.login-button:hover {
+    -fx-background-color: #4C44C2;
+}
+
+.login-button:pressed {
+    -fx-background-color: #3B349E;
+}
+
+/* Footer tekstovi */
+.footer-help {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.footer-copyright {
+    -fx-font-size: 10px;
+    -fx-text-fill: #94A3B8;
+}
