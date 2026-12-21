@@ -866,3 +866,49 @@
 .side-card .summary-row .dot-blue,
 .side-card .summary-row .dot-green,
 .side-card .summary-row .dot-red { -fx-text-fill: white; }
+
+.lesson-hero {
+    -fx-padding: 0;
+    -fx-background-color: linear-gradient(to right, #1E1B4B, #312E81, #4338CA);
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-color: rgba(165,180,252,0.25);
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(30,27,75,0.24), 16, 0, 0, 4);
+}
+
+.candidate-page { -fx-font-family: "Segoe UI"; }
+.lesson-list-heading { -fx-padding: 12px 16px; }
+.lesson-list-icon {
+    -fx-min-width: 42px; -fx-pref-width: 42px; -fx-max-width: 42px;
+    -fx-min-height: 42px; -fx-pref-height: 42px; -fx-max-height: 42px;
+    -fx-background-color: linear-gradient(to bottom right, #6D3FE0, #8B5CF6);
+    -fx-background-radius: 10px;
+}
+.lesson-list-svg {
+    -fx-fill: transparent; -fx-stroke: white; -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round; -fx-stroke-line-join: round;
+    -fx-scale-x: 1.2; -fx-scale-y: 1.2;
+}
+.lesson-list-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E1B4B; }
+.table-header .label { -fx-font-size: 12px; }
+.table-row .cell-name { -fx-font-size: 14px; }
+.table-row .cell-text { -fx-font-size: 13px; }
+.table-row .cell-muted { -fx-font-size: 12px; }
+.table-row .pill, .table-row .category-chip { -fx-font-size: 12px; }
+.side-card .summary-row-label { -fx-font-size: 13px; }
+.side-card .summary-row-value { -fx-font-family: "Consolas", "Segoe UI"; -fx-font-size: 16px; }
+.side-card .filter-label, .side-card .filter-search, .side-card .filter-combo { -fx-font-size: 12px; }
+.day-name { -fx-font-size: 13px; }
+.day-number { -fx-font-family: "Consolas", "Segoe UI"; -fx-font-size: 24px; }
+.day-count { -fx-font-size: 11px; }
+
+.week-card .day-chip { -fx-padding: 12px 6px; -fx-min-height: 86px; }
+.side-card .summary-row { -fx-padding: 12px 14px; -fx-min-height: 44px; }
+.side-card .summary-row-label { -fx-font-size: 14px; }
+.side-card .summary-row-value { -fx-font-size: 18px; }
+
+.week-card .day-chip { -fx-min-height: 116px; -fx-pref-height: 116px; -fx-padding: 12px 4px; -fx-spacing: 5px; }
+.week-card .day-name { -fx-font-size: 14px; }
+.week-card .day-number { -fx-font-size: 32px; }
+.week-card .day-count { -fx-font-size: 12px; -fx-padding: 3px 8px; }

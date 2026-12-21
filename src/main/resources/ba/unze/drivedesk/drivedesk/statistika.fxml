@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
@@ -24,7 +25,7 @@
            maxHeight="Infinity">
 
     <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="statistics-scroll">
-        <VBox fx:id="bentoRoot" styleClass="statistics-body" spacing="16" maxWidth="Infinity">
+        <VBox fx:id="bentoRoot" styleClass="statistics-body" spacing="12" maxWidth="Infinity">
 
             <!-- RED 1: HERO BANNER + UI-ONLY PERIOD FILTER -->
             <StackPane fx:id="heroBannerCard" styleClass="hero-banner">
@@ -35,21 +36,23 @@
                     <Circle radius="42" layoutX="110" layoutY="88" styleClass="hero-decor-circle-3"/>
                 </Pane>
 
-                <HBox alignment="CENTER_LEFT" spacing="14" styleClass="hero-banner-content">
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="hero-banner-content">
+                    <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS" minWidth="0">
                     <StackPane styleClass="hero-icon-emblem">
                         <SVGPath content="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
                                  styleClass="hero-emblem-svg" scaleX="0.92" scaleY="0.92"/>
                     </StackPane>
 
-                    <VBox spacing="4">
+                    <VBox spacing="3" minWidth="0">
                         <HBox alignment="CENTER_LEFT" spacing="10">
                             <Label text="Statistika i analitika" styleClass="hero-title"/>
                             <Label text="ADMIN" styleClass="hero-role-chip"/>
                         </HBox>
                         <Label text="Pregled ključnih pokazatelja poslovanja, prolaznosti i finansijske strukture"
-                               styleClass="hero-subtitle"/>
+                               styleClass="hero-subtitle" wrapText="true"/>
                     </VBox>
 
+                    </HBox>
                     <Region HBox.hgrow="ALWAYS"/>
 
                     <!-- UI-only vremenski filter dugmad -->

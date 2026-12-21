@@ -206,7 +206,7 @@
             <VBox fx:id="contentArea" styleClass="dashboard-body" spacing="20" VBox.vgrow="ALWAYS">
 
                 <!-- STATISTIKA KARTICE -->
-                <HBox spacing="20">
+                <HBox fx:id="dashboardStatsRow" spacing="20">
 
                     <!-- AKTIVNI KANDIDATI -->
                     <VBox styleClass="stat-card, stat-purple" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
@@ -423,25 +423,20 @@
                     <!-- BRZE AKCIJE -->
                     <VBox styleClass="panel" spacing="10" minWidth="0" minHeight="0"
                           GridPane.columnIndex="1" GridPane.rowIndex="1">
-                        <Label text="Brze akcije" styleClass="panel-title"/>
-
-                        <GridPane hgap="8" vgap="8">
-                            <columnConstraints>
-                                <ColumnConstraints percentWidth="50"/>
-                                <ColumnConstraints percentWidth="50"/>
-                            </columnConstraints>
-                            <Button text="＋  Novi kandidat" styleClass="quick-button, quick-primary"
-                                    maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                            <Button text="＋  Zakaži čas" styleClass="quick-button, quick-blue"
-                                    maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                            <Button text="＋  Evidentiraj uplatu" styleClass="quick-button"
-                                    maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                            <Button text="▣  Novi ispitni termin" styleClass="quick-button"
-                                    maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                        </GridPane>
-
+                        <HBox spacing="14" VBox.vgrow="ALWAYS" minHeight="0">
+                            <VBox styleClass="quick-actions-list" spacing="8" minWidth="110" prefWidth="175" maxWidth="200">
+                                <Label text="Brze akcije" styleClass="panel-title"/>
+                                <Button text="＋  Novi kandidat" styleClass="quick-button, quick-primary"
+                                    maxWidth="Infinity"/>
+                                <Button text="＋  Zakaži čas" styleClass="quick-button, quick-blue"
+                                    maxWidth="Infinity"/>
+                                <Button text="＋  Evidentiraj uplatu" styleClass="quick-button"
+                                    maxWidth="Infinity"/>
+                                <Button text="▣  Novi ispitni termin" styleClass="quick-button"
+                                    maxWidth="Infinity"/>
+                            </VBox>
                         <!-- PODSJETNICI -->
-                        <VBox styleClass="reminders-panel" spacing="8" minHeight="0" prefHeight="0" VBox.vgrow="ALWAYS">
+                        <VBox styleClass="reminders-panel" spacing="8" minHeight="0" minWidth="0" HBox.hgrow="ALWAYS">
 
                             <HBox alignment="CENTER_LEFT">
                                 <Label text="Podsjetnici" styleClass="notification-title"/>
@@ -472,6 +467,8 @@
                             </ScrollPane>
 
                         </VBox>
+
+                        </HBox>
                     </VBox>
 
                 </GridPane>

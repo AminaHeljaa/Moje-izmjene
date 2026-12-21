@@ -273,6 +273,7 @@ public class LoginController implements Initializable {
 
             stage.setTitle(title);
             stage.setScene(new Scene(root));
+            stage.setMaximized(true);
             stage.show();
             return true;
         } catch (IOException | RuntimeException e) {
@@ -300,5 +301,15 @@ public class LoginController implements Initializable {
         alert.setContentText(message);
 
         alert.showAndWait();
+    }
+
+    @javafx.fxml.FXML
+    private void showFeatureNotice() {
+        javafx.scene.control.Alert notice = new javafx.scene.control.Alert(
+                javafx.scene.control.Alert.AlertType.WARNING);
+        notice.setTitle("Potrebna je prijava");
+        notice.setHeaderText("Prvo popunite polja za prijavu.");
+        notice.setContentText("Prijavite se da biste pristupili odabranoj stranici.");
+        notice.showAndWait();
     }
 }

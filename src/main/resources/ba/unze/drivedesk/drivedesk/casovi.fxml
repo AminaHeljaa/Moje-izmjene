@@ -28,11 +28,6 @@
 
         <!-- NASLOV + NAVIGACIJA PO DATUMU + AKCIJE (F05, F08, F14) -->
         <StackPane styleClass="lesson-hero">
-            <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
-                <Circle radius="80" layoutX="690" layoutY="-5" styleClass="hero-decor-circle-1"/>
-                <Circle radius="50" layoutX="850" layoutY="80" styleClass="hero-decor-circle-2"/>
-                <Circle radius="38" layoutX="120" layoutY="86" styleClass="hero-decor-circle-3"/>
-            </Pane>
             <HBox alignment="CENTER_LEFT" spacing="10" styleClass="lesson-hero-content">
                 <StackPane styleClass="lesson-hero-icon"><SVGPath content="M4 3v3m12-3v3M3 8h14M4 5h12a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm3 6h2m3 0h2" styleClass="lesson-hero-svg"/></StackPane>
                 <VBox spacing="3"><Label text="Časovi" styleClass="page-heading"/><Label text="Raspored časova i evidencija obuke kandidata" styleClass="page-subtitle"/></VBox>
@@ -95,6 +90,13 @@
 
                 <!-- Lista časova za odabrani dan -->
                 <VBox styleClass="table-card" VBox.vgrow="ALWAYS" minHeight="0">
+                    <HBox styleClass="lesson-list-heading" alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="lesson-list-icon">
+                            <SVGPath content="M4 3v3m12-3v3M3 8h14M4 5h12a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm3 6h2m3 0h2" styleClass="lesson-list-svg"/>
+                        </StackPane>
+                        <Label text="Lista časova" styleClass="lesson-list-title"/>
+                    </HBox>
+
 
                     <!-- Tabovi po tipu časa -->
                     <HBox styleClass="tab-bar" spacing="6" alignment="CENTER_LEFT" minHeight="-Infinity">

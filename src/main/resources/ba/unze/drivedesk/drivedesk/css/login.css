@@ -1,155 +1,170 @@
-/* Osnovni kontejner ekrana */
 .root-container {
-    -fx-background-color: #F8FAFC;
-    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-background-color: #19172F;
+    -fx-font-family: "Segoe UI", sans-serif;
 }
-
-/* Lijeva traka sa slikom */
-.left-pane {
-    -fx-background-color: #191630;
+.hero-pane {
+    -fx-background-color: #19172F;
+    -fx-background-image: url("../images/login-pic.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
 }
-
-/* Desni panel u kom se nalazi kartica */
-.right-pane {
-    -fx-background-color: #F8FAFC;
-}
-
-/* Kartica za prijavu */
+.right-pane { -fx-background-color: transparent; }
 .login-card {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 12px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 15, 0, 0, 4);
-    -fx-border-color: #F1F5F9;
-    -fx-border-width: 1px;
-    -fx-border-radius: 12px;
+    -fx-background-color: linear-gradient(to bottom right, rgba(39, 35, 66, 0.97), rgba(22, 20, 43, 0.98));
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(180, 164, 255, 0.32);
+    -fx-border-radius: 26;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(9, 7, 25, 0.48), 36, 0.12, 0, 14);
 }
-
-/* Kružni/kvadratni bedž za auto ikonu na vrhu */
-.icon-badge {
-    -fx-background-color: #6366F1;
-    -fx-background-radius: 12px;
-    -fx-min-width: 46px;
-    -fx-max-width: 46px;
-    -fx-min-height: 46px;
-    -fx-max-height: 46px;
+.accent-line {
+    -fx-background-color: linear-gradient(to right, #B7A2FF, #7453ED);
+    -fx-background-radius: 8;
 }
-
-/* Naslov forme */
-.title-label {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #0F172A;
-}
-
-/* Podnaslov forme */
-.subtitle-label {
-    -fx-font-size: 13px;
-    -fx-text-fill: #64748B;
-}
-
-/* Labele iznad polja */
-.field-label {
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1E293B;
-}
-
-/* Kutija za unos (ikona + polje) */
-.input-box {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #CBD5E1;
-    -fx-border-width: 1px;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
-    -fx-padding: 8px 12px;
-}
-
-.input-box:focused-within {
-    -fx-border-color: #6366F1;
-    -fx-effect: dropshadow(three-pass-box, rgba(99, 102, 241, 0.15), 4, 0, 0, 0);
-}
-
-/* Tekstualna polja unutar kutije */
-.text-field-custom {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-padding: 0px 0px 0px 10px;
-    -fx-font-size: 13px;
-    -fx-text-fill: #1E293B;
-    -fx-prompt-text-fill: #94A3B8;
-}
-
-.text-field-custom:focused {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-}
-
-/* Ikona oka za lozinku */
-.eye-icon {
-    -fx-cursor: hand;
-}
-
-/* Checkbox (Zapamti me) */
-.custom-checkbox {
-    -fx-text-fill: #475569;
-    -fx-font-size: 12px;
-}
-
-.custom-checkbox .box {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #CBD5E1;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-}
-
-.custom-checkbox:selected .box {
-    -fx-background-color: #6366F1;
-    -fx-border-color: #6366F1;
-}
-
-.custom-checkbox:selected .mark {
-    -fx-background-color: white;
-}
-
-/* Link (Zaboravili ste lozinku?) */
-.forgot-link {
-    -fx-text-fill: #1E293B;
-    -fx-font-size: 12px;
-    -fx-underline: false;
-    -fx-padding: 0;
-}
-
-.forgot-link:hover {
-    -fx-text-fill: #4F46E5;
-}
-
-/* Dugme "Prijavi se" */
-.login-button {
-    -fx-background-color: #5D54D7;
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-background-radius: 8px;
-    -fx-padding: 12px 24px;
-    -fx-cursor: hand;
-    -fx-alignment: center;
-}
-
-.login-button:hover {
-    -fx-background-color: #4C44C2;
-}
-
-.login-button:pressed {
-    -fx-background-color: #3B349E;
-}
-
-/* Footer tekstovi */
-.footer-help {
+.eyebrow-label {
+    -fx-text-fill: #C1B1FF;
     -fx-font-size: 11px;
-    -fx-text-fill: #64748B;
+    -fx-font-weight: bold;
+}
+.title-label {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+.subtitle-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #BDBBD2;
+}
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E5E2F5;
+}
+.input-box {
+    -fx-alignment: center-left;
+    -fx-spacing: 10;
+    -fx-min-height: 50;
+    -fx-pref-height: 50;
+    -fx-max-height: 50;
+    -fx-padding: 0 14;
+    -fx-background-color: #302C4B;
+    -fx-background-radius: 12;
+    -fx-border-color: #50496D;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+.input-box:hover { -fx-border-color: #7867B1; }
+.input-box .text-field-custom {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 14px;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #A6A2BC;
+    -fx-highlight-fill: #7453ED;
+}
+.input-box .text-field-custom:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.input-box:focused {
+    -fx-border-color: #A48DFF;
+}
+.input-box SVGPath { -fx-fill: #B3AACF; }
+.eye-icon { -fx-cursor: hand; }
+.eye-icon:hover { -fx-fill: #D0C3FF; }
+.custom-checkbox {
+    -fx-text-fill: #DDD9EE;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+.custom-checkbox .box {
+    -fx-background-color: #302C4B;
+    -fx-background-radius: 5;
+    -fx-border-color: #6A6287;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+}
+.custom-checkbox:selected .box { -fx-background-color: #7453ED; -fx-border-color: #A48DFF; }
+.custom-checkbox:selected .mark { -fx-background-color: white; }
+.custom-checkbox:hover .box { -fx-border-color: #B7A2FF; }
+.forgot-link {
+    -fx-text-fill: #C1B1FF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-underline: false;
+    -fx-padding: 2 0;
+}
+.forgot-link:hover { -fx-text-fill: white; -fx-underline: true; }
+.login-button {
+    -fx-min-height: 50;
+    -fx-pref-height: 50;
+    -fx-background-color: linear-gradient(to right, #805CF2, #6540C9);
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(113, 76, 233, 0.4), 16, 0.05, 0, 5);
+}
+.login-button:hover {
+    -fx-background-color: linear-gradient(to right, #9678FF, #7650E2);
+    -fx-effect: dropshadow(gaussian, rgba(140, 105, 255, 0.48), 20, 0.08, 0, 6);
+}
+.login-button:pressed { -fx-background-color: #5633AF; -fx-effect: null; }
+.login-button:focused { -fx-border-color: #C1B1FF; -fx-border-radius: 12; -fx-border-width: 2; }
+.footer-box { -fx-border-color: #47415F transparent transparent transparent; -fx-border-width: 1 0 0 0; -fx-padding: 14 0 0 0; }
+.footer-help { -fx-font-size: 11px; -fx-text-fill: #BDBBD2; }
+.footer-copyright { -fx-font-size: 10px; -fx-text-fill: #9691AE; }
+
+
+
+.hero-accent-line {
+    -fx-background-color: linear-gradient(to right, #8058ff, #6540c9);
+    -fx-background-radius: 8;
+}
+.hero-heading { -fx-padding: 0; }
+.hero-text, .hero-text-accent {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 58px;
+    -fx-font-weight: bold;
+}
+.hero-text { -fx-fill: #11183e; }
+.hero-text-accent { -fx-fill: #6940e8; }
+.hero-subtitle {
+    -fx-font-size: 24px;
+    -fx-text-fill: #292d56;
 }
 
-.footer-copyright {
-    -fx-font-size: 10px;
-    -fx-text-fill: #94A3B8;
+
+.brand-logo-frame {
+    -fx-opacity: 0.90;
+    -fx-padding: 10 20;
+    -fx-background-color: linear-gradient(to bottom right, rgba(39, 35, 66, 0.97), rgba(22, 20, 43, 0.98));
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(180, 164, 255, 0.32);
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(9, 7, 25, 0.30), 16, 0.10, 0, 5);
+}
+
+.feature-card:hover {
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+    -fx-view-order: -1;
+}
+
+.feature-card, .feature-card:hover, .feature-card:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-effect: null;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
 }

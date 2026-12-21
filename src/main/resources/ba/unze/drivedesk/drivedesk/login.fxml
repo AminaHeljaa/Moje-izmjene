@@ -2,6 +2,7 @@
 
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Hyperlink?>
@@ -14,52 +15,34 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
 
 <HBox fx:id="mainContainer" alignment="CENTER_LEFT" prefHeight="700.0" prefWidth="1200.0" styleClass="root-container" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ba.unze.drivedesk.drivedesk.controller.LoginController">
-    <stylesheets>
-        <URL value="@css/login.css" />
-    </stylesheets>
+    <stylesheets><URL value="@css/login.css" /></stylesheets>
     <children>
-
-        <!-- LIJEVA STRANA: Slika sa očuvanim proporcijama -->
-        <StackPane fx:id="leftPane" alignment="CENTER" HBox.hgrow="NEVER" styleClass="left-pane">
+        <StackPane fx:id="leftPane" HBox.hgrow="ALWAYS" styleClass="hero-pane">
             <children>
-                <ImageView fx:id="bgImageView" pickOnBounds="true" preserveRatio="true" smooth="true">
-                    <image>
-                        <!-- Ako se fajl zove loging.jpeg, promijenite ispod u @images/loging.jpeg -->
-                        <Image url="@images/login.jpeg" />
-                    </image>
+                <ImageView fx:id="bgImageView" preserveRatio="true" smooth="true" visible="false" managed="false">
+                    <image><Image url="@images/login-pic.png" /></image>
                 </ImageView>
-            </children>
-        </StackPane>
-
-        <!-- DESNA STRANA: Forma za prijavu -->
-        <StackPane fx:id="rightPane" alignment="CENTER" HBox.hgrow="ALWAYS" styleClass="right-pane">
-            <padding>
-                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
-            </padding>
-            <children>
-                <VBox alignment="CENTER" maxWidth="480.0" prefWidth="480.0" styleClass="login-card">
+                <StackPane fx:id="rightPane" alignment="CENTER_RIGHT" styleClass="right-pane">
+                    <padding><Insets top="20" right="56" bottom="20" left="20" /></padding>
                     <children>
-
-                        <!-- Ikona automobila na vrhu -->
-                        <StackPane styleClass="icon-badge">
-                            <VBox.margin>
-                                <Insets bottom="20.0" />
-                            </VBox.margin>
+                        <VBox alignment="CENTER_LEFT" maxWidth="420" prefWidth="420" maxHeight="-Infinity" scaleX="${1 + (mainContainer.width - 1000) / 6000}" scaleY="${1 + (mainContainer.width - 1000) / 6000}" translateX="${50 - mainContainer.width * 0.095}" styleClass="login-card">
+                            <padding><Insets top="28" right="30" bottom="24" left="30" /></padding>
                             <children>
-                                <SVGPath content="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.27-3.82c.14-.4.52-.68.96-.68h9.54c.44 0 .82.28.96.68L19 11H5z" fill="WHITE" scaleX="1.3" scaleY="1.3" />
-                            </children>
-                        </StackPane>
-
-                        <!-- Naslovi -->
-                        <Label styleClass="title-label" text="Prijava na sistem" />
-                        <Label styleClass="subtitle-label" text="Dobrodošli nazad! Unesite vaše podatke za pristup." wrapText="true" textAlignment="CENTER">
-                            <VBox.margin>
-                                <Insets bottom="28.0" top="6.0" />
-                            </VBox.margin>
-                        </Label>
-
+                                <HBox alignment="CENTER_LEFT" spacing="9">
+                                    <children>
+                                        <StackPane minWidth="22" prefWidth="22" maxWidth="22" minHeight="4" prefHeight="4" maxHeight="4" styleClass="accent-line" />
+                                        <Label styleClass="eyebrow-label" text="DRIVEDESK / PORTAL" />
+                                    </children>
+                                    <VBox.margin><Insets bottom="14" /></VBox.margin>
+                                </HBox>
+                                <Label styleClass="title-label" text="Dobro došli nazad" />
+                                <Label styleClass="subtitle-label" text="Prijavite se za pristup radnom prostoru." wrapText="true">
+                                    <VBox.margin><Insets top="5" bottom="22" /></VBox.margin>
+                                </Label>
                         <!-- Polje: Korisničko ime ili E-mail -->
                         <VBox spacing="6.0" styleClass="input-group">
                             <children>
@@ -116,17 +99,74 @@
                         </Button>
 
                         <!-- Footer u dnu kartice -->
-                        <VBox alignment="CENTER" spacing="4.0" styleClass="footer-box">
+                        <VBox alignment="CENTER_LEFT" spacing="4.0" styleClass="footer-box">
                             <children>
                                 <Label styleClass="footer-help" text="Potrebna vam je pomoć? Kontaktirajte administratora" />
                                 <Label styleClass="footer-copyright" text="© 2026 DriveDesk. Sva prava zadržana." />
                             </children>
                         </VBox>
 
+                            </children>
+                        </VBox>
                     </children>
-                    <padding>
-                        <Insets bottom="32.0" left="36.0" right="36.0" top="36.0" />
-                    </padding>
+                </StackPane>
+                <VBox fx:id="heroContent" alignment="CENTER_LEFT" prefWidth="${mainContainer.width * 0.72 - 305}" minWidth="-Infinity" maxWidth="-Infinity" maxHeight="-Infinity" translateX="${mainContainer.width * 0.06}" translateY="-24" StackPane.alignment="CENTER_LEFT" mouseTransparent="false">
+                    <children>
+                        <StackPane minWidth="60" prefWidth="60" maxWidth="60" minHeight="5" prefHeight="5" maxHeight="5" styleClass="hero-accent-line">
+                            <VBox.margin><Insets bottom="14" /></VBox.margin>
+                        </StackPane>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <children>
+                                <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="2" minWidth="0">
+                                    <children>
+                                        <TextFlow styleClass="hero-heading">
+                                            <children>
+                                                <Text text="Radni prostor " styleClass="hero-text" />
+                                                <Text text="autoškole." styleClass="hero-text-accent" />
+                                            </children>
+                                        </TextFlow>
+                                        <Label text="Kandidati, časovi i izvještaji." wrapText="true" styleClass="hero-subtitle" />
+                                    </children>
+                                </VBox>
+                                <StackPane prefWidth="${heroContent.width / 3}" maxWidth="-Infinity" alignment="CENTER_RIGHT">
+                                    <padding><Insets right="12" /></padding>
+                                    <StackPane prefWidth="${heroContent.width * 0.22 + 40}" prefHeight="125" maxWidth="-Infinity" maxHeight="-Infinity" styleClass="brand-logo-frame">
+                                        <ImageView fitWidth="${heroContent.width * 0.17}" fitHeight="65" preserveRatio="true" smooth="true" accessibleText="DriveDesk">
+                                            <viewport><Rectangle2D minX="140" minY="275" width="1280" height="450" /></viewport>
+                                            <image><Image url="@images/logo.png" /></image>
+                                        </ImageView>
+                                    </StackPane>
+                                </StackPane>
+                            </children>
+                            <VBox.margin><Insets bottom="8" /></VBox.margin>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <VBox.margin><Insets top="12" /></VBox.margin>
+                            <children>
+                                <Button styleClass="feature-card" accessibleText="Kandidati" onAction="#showFeatureNotice">
+                                    <graphic>
+                                        <ImageView fitWidth="${(heroContent.width - 16) / 3}" preserveRatio="true" smooth="true" mouseTransparent="true" accessibleText="Kandidati">
+                                            <image><Image url="@images/login-card-candidates.png" /></image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="feature-card" accessibleText="Časovi" onAction="#showFeatureNotice">
+                                    <graphic>
+                                        <ImageView fitWidth="${(heroContent.width - 16) / 3}" preserveRatio="true" smooth="true" mouseTransparent="true" accessibleText="Časovi">
+                                            <image><Image url="@images/login-card-lessons.png" /></image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                                <Button styleClass="feature-card" accessibleText="Izvještaji" onAction="#showFeatureNotice">
+                                    <graphic>
+                                        <ImageView fitWidth="${(heroContent.width - 16) / 3}" preserveRatio="true" smooth="true" mouseTransparent="true" accessibleText="Izvještaji">
+                                            <image><Image url="@images/login-card-reports.png" /></image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+                    </children>
                 </VBox>
             </children>
         </StackPane>

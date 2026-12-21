@@ -551,3 +551,9 @@
     -fx-text-fill: #6B6F85;
     -fx-font-size: 14px;
 }
+
+.quick-actions-list .quick-button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 7px 10px;
+}
+.quick-actions-list { -fx-padding: 2px 0 0 0; }

@@ -39,11 +39,12 @@ import java.util.List;
 import java.util.Locale;
 
 public class CasoviController {
-    private static final String[] DAY_NAMES = {"Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"};
+    private static final String[] DAY_NAMES = {"Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota", "Nedjelja"};
     private static final String[] MONTH_NAMES = {"januar", "februar", "mart", "april", "maj", "juni",
             "juli", "august", "septembar", "oktobar", "novembar", "decembar"};
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
+    @FXML private VBox pageContent;
     @FXML private HBox weekDays;
     @FXML private StackPane lessonOverlay;
     @FXML private VBox lessonDrawer;
@@ -87,6 +88,28 @@ public class CasoviController {
         }
         selectDate(selectedDate);
         setActiveTab(tabAll);
+        playEntranceAnimation();
+    }
+
+    private void playEntranceAnimation() {
+        if (pageContent == null) return;
+        List<Node> children = pageContent.getChildren().stream().toList();
+        for (int index = 0; index < children.size(); index++) {
+            Node node = children.get(index);
+            node.setOpacity(0);
+            node.setTranslateY(10);
+            FadeTransition fade = new FadeTransition(Duration.millis(280), node);
+            fade.setFromValue(0);
+            fade.setToValue(1);
+            fade.setInterpolator(Interpolator.EASE_OUT);
+            TranslateTransition rise = new TranslateTransition(Duration.millis(280), node);
+            rise.setFromY(10);
+            rise.setToY(0);
+            rise.setInterpolator(Interpolator.EASE_OUT);
+            ParallelTransition entrance = new ParallelTransition(fade, rise);
+            entrance.setDelay(Duration.millis(index * 55L));
+            entrance.play();
+        }
     }
 
     @FXML private void previousDay() { selectDate(selectedDate.minusDays(1)); }

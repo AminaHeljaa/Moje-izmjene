@@ -11,6 +11,7 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
@@ -27,15 +28,10 @@
            maxHeight="Infinity">
 
     <!-- GLAVNI SADRŽAJ MODULA ISPITI -->
-    <VBox fx:id="mainPageContent" styleClass="exams-body" spacing="14" maxWidth="Infinity" maxHeight="Infinity">
+    <VBox fx:id="mainPageContent" styleClass="exams-body" spacing="10" minHeight="0" maxWidth="Infinity" maxHeight="Infinity">
 
         <!-- HERO HEADER BANNER -->
         <StackPane fx:id="heroBannerCard" styleClass="hero-banner">
-            <Pane mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
-                <Circle radius="95" layoutX="760" layoutY="-10" styleClass="hero-decor-circle-1"/>
-                <Circle radius="58" layoutX="870" layoutY="72" styleClass="hero-decor-circle-2"/>
-                <Circle radius="42" layoutX="110" layoutY="88" styleClass="hero-decor-circle-3"/>
-            </Pane>
 
             <HBox alignment="CENTER_LEFT" spacing="14" styleClass="hero-banner-content">
                 <StackPane styleClass="hero-icon-emblem">
@@ -50,7 +46,7 @@
                     </HBox>
                     <Label fx:id="pageSubtitleLabel"
                            text="Upravljanje ispitnim rokovima, rezultatima i prolaznošću kandidata"
-                           styleClass="hero-subtitle"/>
+                           styleClass="hero-subtitle" wrapText="true"/>
                 </VBox>
 
                 <Region HBox.hgrow="ALWAYS"/>
@@ -153,7 +149,8 @@
         </HBox>
 
         <!-- NAPREDNI MULTI-KRITERIJSKI FILTER BAR -->
-        <HBox fx:id="filterCard" styleClass="filter-card" spacing="10" alignment="BOTTOM_LEFT">
+        <HBox fx:id="filterCard" styleClass="filter-card" alignment="BOTTOM_LEFT">
+            <FlowPane hgap="10" vgap="8" rowValignment="BOTTOM" HBox.hgrow="ALWAYS" minWidth="0">
             <VBox spacing="4" HBox.hgrow="ALWAYS">
                 <Label text="Pretraga" styleClass="filter-label"/>
                 <HBox fx:id="searchInputBox" styleClass="search-box-inline" alignment="CENTER_LEFT" spacing="8">
@@ -208,6 +205,7 @@
             <Button text="Poništi filtere"
                     onAction="#clearFilters"
                     styleClass="clear-button"/>
+        </FlowPane>
         </HBox>
 
         <!-- TABELA ISPITA -->
